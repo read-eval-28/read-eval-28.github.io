@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>匿名对比阅读｜广州水荫路</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #181a1f;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+    line-height: 1.82;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top anonymous switcher bar */
+  .bb-bar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e6e9ef;
+  }
+  .bb-bar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 52px;
+  }
+  .bb-brand {
+    font-size: 13px;
+    font-weight: 700;
+    color: #181a1f;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .bb-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .bb-tabs::-webkit-scrollbar { display: none; }
+  .bb-tab {
+    appearance: none;
+    border: 1px solid #dde2e9;
+    background: #f7f8fa;
+    color: #3a424c;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+  .bb-tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #e6f3ec;
+    color: #1f6b45;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .bb-tab-badge[hidden] { display: none !important; }
+  .bb-tab.is-active .bb-tab-badge {
+    background: rgba(255,255,255,0.22);
+    color: #ffffff;
+  }
+  .bb-tab.is-active {
+    background: #181a1f;
+    color: #ffffff;
+    border-color: #181a1f;
+  }
+  .bb-tab-fb {
+    border-color: #d9b6b2;
+    color: #9e3125;
+    background: #fdf6f5;
+  }
+  .bb-tab-fb.is-active {
+    background: #b83d2e;
+    border-color: #b83d2e;
+    color: #ffffff;
+  }
+
+  /* Shared prompt banner */
+  .bb-prompt-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+  }
+  .bb-prompt {
+    background: #f7f8fa;
+    border: 1px solid #e6e9ef;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #4a535e;
+  }
+  .bb-prompt summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #252930;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .bb-prompt summary::-webkit-details-marker { display: none; }
+  .bb-prompt-q {
+    margin: 8px 0 0;
+    padding-top: 8px;
+    border-top: 1px dashed #dde2e9;
+    color: #2d343d;
+  }
+
+  .bb-panel[hidden] { display: none !important; }
+
+  /* Standard clean reading view for text/table/timeline panels */
+  .ba-article {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  .ba-hero {
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e6e9ef;
+  }
+  .ba-kicker {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: #646c76;
+    margin-bottom: 8px;
+  }
+  .ba-hero h1 {
+    margin: 0;
+    font-size: clamp(23px, 3.8vw, 34px);
+    line-height: 1.28;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #181a1f;
+  }
+  .ba-article h2 {
+    margin: 28px 0 12px;
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #181a1f;
+  }
+  .ba-article p {
+    margin: 0 0 14px;
+    font-size: 15.8px;
+    color: #252930;
+  }
+  .ba-list {
+    margin: 0 0 16px;
+    padding-left: 20px;
+    font-size: 15.5px;
+    color: #252930;
+  }
+  .ba-list li { margin-bottom: 10px; }
+  .ba-cite {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #f1f3f6;
+    color: #646c76;
+    font-size: 11.5px;
+    line-height: 1.6;
+    vertical-align: 1px;
+  }
+  .ba-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0 20px;
+  }
+  .ba-card {
+    padding: 14px 15px;
+    background: #f8f9fb;
+    border: 1px solid #e6e9ef;
+    border-radius: 8px;
+  }
+  .ba-card-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #181a1f;
+    margin-bottom: 6px;
+  }
+  .ba-card p {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.68;
+    color: #3a424c;
+  }
+  .ba-timeline {
+    margin: 16px 0 22px;
+    padding-left: 18px;
+    border-left: 2px dashed #d5dce5;
+  }
+  .ba-tl-item {
+    position: relative;
+    margin-bottom: 18px;
+    padding-left: 10px;
+  }
+  .ba-tl-dot {
+    position: absolute;
+    left: -25px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #2f5d7c;
+  }
+  .ba-tl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .ba-tl-head strong { font-size: 15.5px; color: #181a1f; }
+  .ba-tl-head span { font-size: 12.5px; color: #646c76; font-weight: 600; }
+  .ba-tl-item p { margin: 0; font-size: 14.8px; color: #363e47; }
+  .ba-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 14px 0 20px;
+    border: 1px solid #e6e9ef;
+    border-radius: 8px;
+  }
+  .ba-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 13.8px;
+    line-height: 1.6;
+  }
+  .ba-table th, .ba-table td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #ebeff4;
+  }
+  .ba-table th {
+    background: #f7f8fa;
+    font-weight: 700;
+    color: #181a1f;
+    white-space: nowrap;
+  }
+
+  /* Per-sample top compact rating bar & bottom rating card */
+  .rt-top-wrap {
+    max-width: 1180px;
+    margin: 10px auto 0;
+    padding: 0 16px;
+  }
+  .rt-top-bar {
+    background: #f8f9fb;
+    border: 1px solid #e6e9ef;
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+  .rt-top-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+  .rt-top-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #252930;
+  }
+  .rt-top-label small {
+    font-weight: 400;
+    color: #6a737f;
+    font-size: 12px;
+  }
+  .rt-score-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .rt-score-btn {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #cfd6e0;
+    background: #ffffff;
+    color: #252930;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.14s ease;
+  }
+  .rt-score-btn.is-selected {
+    background: #181a1f;
+    border-color: #181a1f;
+    color: #ffffff;
+  }
+  .rt-more-btn {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #4a535e;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .rt-quick-drawer {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #dde2e9;
+  }
+  .rt-drawer-title {
+    font-size: 12px;
+    color: #646c76;
+    margin-bottom: 6px;
+  }
+  .rt-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rt-pill {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #363e47;
+    font: inherit;
+    font-size: 12.5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .rt-pill.is-selected {
+    background: #2f5d7c;
+    border-color: #2f5d7c;
+    color: #ffffff;
+  }
+
+  .rc-wrap {
+    max-width: 740px;
+    margin: 12px auto 22px;
+    padding: 0 16px;
+  }
+  .rc-card {
+    background: #f8f9fb;
+    border: 1px solid #dfe4ec;
+    border-radius: 12px;
+    padding: 18px 16px;
+  }
+  .rc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e6e9ef;
+  }
+  .rc-head strong {
+    font-size: 15.5px;
+    color: #181a1f;
+  }
+  .rc-sync-note {
+    font-size: 12px;
+    color: #646c76;
+  }
+  .rc-sync-note.is-done {
+    color: #1f6b45;
+    font-weight: 600;
+  }
+  .rc-block {
+    margin-bottom: 14px;
+  }
+  .rc-block:last-child {
+    margin-bottom: 0;
+  }
+  .rc-q {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #252930;
+    margin-bottom: 8px;
+  }
+  .rc-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .rc-choice {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #252930;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 9px 10px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .rc-choice.is-selected {
+    background: #2f5d7c;
+    border-color: #2f5d7c;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .rc-score-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .rc-score-btn {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #181a1f;
+    font: inherit;
+    padding: 8px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: all 0.14s ease;
+  }
+  .rc-score-num {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .rc-score-hint {
+    font-size: 11px;
+    color: #6a737f;
+    line-height: 1.1;
+  }
+  .rc-score-btn.is-selected {
+    background: #181a1f;
+    border-color: #181a1f;
+    color: #ffffff;
+  }
+  .rc-score-btn.is-selected .rc-score-hint {
+    color: rgba(255,255,255,0.78);
+  }
+  .rc-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .rc-tag {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #363e47;
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .rc-tag.is-selected {
+    background: #eef4f8;
+    border-color: #2f5d7c;
+    color: #1d4662;
+    font-weight: 600;
+  }
+
+  /* Summary feedback panel (tap-only) */
+  .fb-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 22px 16px 72px;
+  }
+  .fb-wrap h1 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    line-height: 1.35;
+  }
+  .fb-sub {
+    margin: 0 0 18px;
+    font-size: 13.8px;
+    color: #5a636e;
+  }
+  .fb-card {
+    background: #f8f9fb;
+    border: 1px solid #e6e9ef;
+    border-radius: 12px;
+    padding: 15px 14px;
+    margin-bottom: 14px;
+  }
+  .fb-card-title {
+    font-size: 14.8px;
+    font-weight: 700;
+    color: #181a1f;
+    margin: 0 0 4px;
+  }
+  .fb-card-hint {
+    font-size: 12.5px;
+    color: #646c76;
+    margin: 0 0 10px;
+  }
+  .fb-sum-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fb-sum-row {
+    background: #ffffff;
+    border: 1px solid #e4e8ef;
+    border-radius: 8px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .fb-sum-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .fb-sum-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #181a1f;
+  }
+  .fb-sum-meta {
+    font-size: 12px;
+    color: #646c76;
+    line-height: 1.5;
+  }
+  .fb-rank-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .fb-rank-btn {
+    appearance: none;
+    border: 1px solid #cfd6e0;
+    background: #ffffff;
+    color: #181a1f;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .fb-rank-btn.is-ranked {
+    background: #181a1f;
+    border-color: #181a1f;
+    color: #ffffff;
+  }
+  .fb-rank-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .fb-rank-result {
+    font-size: 13.5px;
+    color: #252930;
+    background: #ffffff;
+    border: 1px dashed #cfd6e0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+  .fb-rank-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .fb-mini-btn {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #3a424c;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .fb-opt-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fb-opt-btn {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #252930;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .fb-opt-btn.is-selected {
+    background: #2f5d7c;
+    border-color: #2f5d7c;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .fb-subpick {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #d5dce5;
+  }
+  .fb-subpick-label {
+    font-size: 12.8px;
+    color: #4a535e;
+    margin-bottom: 6px;
+  }
+  .fb-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .fb-chip {
+    appearance: none;
+    border: 1px solid #cfd6e0;
+    background: #ffffff;
+    color: #252930;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .fb-chip.is-selected {
+    background: #181a1f;
+    border-color: #181a1f;
+    color: #ffffff;
+  }
+  .fb-note-input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    color: #181a1f;
+    background: #ffffff;
+  }
+  .fb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .fb-btn {
+    appearance: none;
+    border: 0;
+    border-radius: 9px;
+    background: #181a1f;
+    color: #ffffff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 20px;
+    cursor: pointer;
+  }
+  .fb-status {
+    font-size: 13px;
+    color: #1f6b45;
+    font-weight: 600;
+  }
+  .fb-output {
+    margin-top: 12px;
+    width: 100%;
+    min-height: 150px;
+    padding: 10px 12px;
+    border: 1px dashed #c8d1dc;
+    border-radius: 8px;
+    background: #f8f9fb;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #252930;
+  }
+
+  /* Bottom next-sample helper */
+  .bb-bottom-nav {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 20px 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .bb-nav-btn {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #f7f8fa;
+    color: #181a1f;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 680px) {
+    .bb-brand { display: none; }
+    .bb-bar-inner { padding: 8px 6px; justify-content: center; }
+    .bb-tabs { gap: 4px; }
+    .bb-tab { font-size: 12px; padding: 5px 7px; gap: 3px; }
+    .bb-tab-badge { min-width: 15px; height: 15px; padding: 0 3px; font-size: 10.5px; }
+    .ba-card-grid { grid-template-columns: 1fr; }
+    .ba-article { padding: 18px 16px 28px; }
+    .rt-top-wrap { padding: 0 12px; }
+    .rt-top-label small { display: none; }
+    .rc-choice-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Embedded interactive variant styles */
+  
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f8fa;
+    --ink: #181a1f;
+    --muted: #646c76;
+    --line: #e6e9ef;
+    --accent: #c44536;
+    --slate: #2f5d7c;
+    --slate-soft: #f1f6fa;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  
+  .exp-scope {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--line);
+    z-index: 50;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 25%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+
+  .hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 52px 28px 34px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-kicker {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(26px, 3.6vw, 40px);
+    line-height: 1.24;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    max-width: 760px;
+  }
+  .hero-lead {
+    margin: 0;
+    max-width: 680px;
+    font-size: 16.5px;
+    color: #424a53;
+    line-height: 1.8;
+  }
+  .hero-cue {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .hero-cue-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .scrolly {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(320px, 0.92fr);
+    gap: 36px;
+    align-items: start;
+  }
+
+  /* Sticky Map Column (Desktop Left / Narrow & Mobile Top) */
+  .map-col {
+    position: sticky;
+    top: 66px;
+    padding-top: 18px;
+    min-width: 0;
+  }
+  .map-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 14px rgba(24, 26, 31, 0.04);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .map-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    min-width: 0;
+  }
+  .map-badge {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: #3d4550;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1;
+  }
+  .step-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .step-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    padding: 0;
+    background: var(--bg);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .step-dot.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .step-dot:focus-visible {
+    outline: 2px solid var(--slate);
+    outline-offset: 2px;
+  }
+
+  .map-caption-bar {
+    padding: 8px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 500;
+    color: #363e47;
+    line-height: 1.5;
+  }
+
+  .map-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    max-height: calc(100vh - 190px);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  #story-map {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Screen-Space HTML Label Layer */
+  .map-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .ml {
+    position: absolute;
+    z-index: 3;
+    max-width: none;
+    transition: opacity 0.22s ease;
+    will-change: left, top;
+  }
+  .ml.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ml-inner {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.93);
+    border: 1px solid rgba(24, 26, 31, 0.12);
+    box-shadow: 0 1px 4px rgba(24, 26, 31, 0.08);
+    line-height: 1.28;
+    white-space: nowrap;
+  }
+  .ml-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .ml-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: #555f6b;
+    margin-top: 1px;
+  }
+  .ml.tone-accent .ml-inner {
+    border-color: rgba(196, 69, 54, 0.36);
+    background: rgba(255, 252, 251, 0.96);
+  }
+  .ml.tone-accent .ml-title { color: #9c2f23; }
+  .ml.tone-accent-subtle .ml-inner {
+    padding: 2px 6px;
+    border-color: rgba(196, 69, 54, 0.28);
+    background: rgba(255, 255, 255, 0.88);
+  }
+  .ml.tone-accent-subtle .ml-title { font-size: 12.5px; color: #b53a2c; }
+  .ml.tone-slate .ml-inner {
+    border-color: rgba(47, 93, 124, 0.34);
+    background: rgba(250, 253, 255, 0.96);
+  }
+  .ml.tone-slate .ml-title { color: #1d3f57; }
+  .ml.tone-dashed-tag .ml-inner {
+    padding: 3px 8px;
+    border: 1px dashed rgba(196, 69, 54, 0.5);
+    background: rgba(247, 236, 234, 0.94);
+  }
+  .ml.tone-dashed-tag .ml-title { color: #9c2f23; font-size: 12.5px; }
+  .ml.tone-muted-pill .ml-inner {
+    padding: 2px 7px;
+    background: rgba(255, 255, 255, 0.90);
+    border-color: rgba(24, 26, 31, 0.14);
+  }
+  .ml.tone-muted-pill .ml-title { font-size: 12.5px; font-weight: 600; color: #4a535e; }
+  .ml.tone-subtle .ml-inner {
+    padding: 2px 6px;
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(24, 26, 31, 0.10);
+  }
+  .ml.tone-subtle .ml-title { font-size: 12.5px; font-weight: 600; color: #5b6470; }
+  .ml.tone-park .ml-inner {
+    padding: 2px 6px;
+    background: rgba(235, 243, 233, 0.92);
+    border-color: rgba(130, 163, 126, 0.35);
+  }
+  .ml.tone-park .ml-title { font-size: 12.5px; font-weight: 600; color: #4a6647; }
+  .ml.tone-river .ml-inner {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .ml.tone-river .ml-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #5b829e;
+    letter-spacing: 0.25em;
+  }
+
+  /* Anchor transforms */
+  .ml.anc-center { transform: translate(-50%, -50%); }
+  .ml.anc-top-center { transform: translate(-50%, 0); }
+  .ml.anc-bottom-center { transform: translate(-50%, -100%); }
+  .ml.anc-center-left { transform: translate(0, -50%); }
+  .ml.anc-center-right { transform: translate(-100%, -50%); }
+  .ml.anc-top-left { transform: translate(0, 0); }
+  .ml.anc-top-right { transform: translate(-100%, 0); }
+  .ml.anc-bottom-left { transform: translate(0, -100%); }
+  .ml.anc-bottom-right { transform: translate(-100%, -100%); }
+
+  /* Narrow container (<500px): keep 12.5px main title crisp, hide subtitles and secondary labels */
+  .map-frame.is-narrow .ml-title { font-size: 12.5px; }
+  .map-frame.is-narrow .ml-sub { display: none; }
+  .map-frame.is-narrow .ml.prio-2 { display: none; }
+  .map-frame.is-narrow .ml-inner { padding: 2px 6px; }
+
+  .map-footer {
+    padding: 7px 14px;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .scale-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .scale-bar {
+    height: 6px;
+    border-left: 1.5px solid #4d5560;
+    border-right: 1.5px solid #4d5560;
+    border-bottom: 1.5px solid #4d5560;
+    transition: width 0.35s ease;
+  }
+
+  .map-layer {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+  .map-layer.is-visible {
+    opacity: 1;
+  }
+  .lod-local-roads {
+    opacity: 0.28;
+    transition: opacity 0.5s ease;
+  }
+  .lod-local-roads.is-detailed {
+    opacity: 1;
+  }
+  .commute-arc {
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    transition: stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #layer-step2.is-visible .commute-arc {
+    stroke-dashoffset: 0;
+  }
+  .commute-arc-flow {
+    animation: march 1.4s linear infinite;
+  }
+  .flow-dash {
+    animation: march 1.6s linear infinite;
+  }
+  @keyframes march {
+    to { stroke-dashoffset: -28; }
+  }
+
+  .steps-col {
+    padding: 24px 0 96px;
+    min-width: 0;
+  }
+  .step {
+    min-height: 66vh;
+    padding: 24px 0 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-top: 1px solid var(--line);
+    opacity: 0.34;
+    transition: opacity 0.35s ease;
+  }
+  .step:first-child {
+    border-top: none;
+    padding-top: 14px;
+  }
+  .step.is-active {
+    opacity: 1;
+  }
+  .step-index {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .step h2 {
+    margin: 0 0 14px;
+    font-size: 21px;
+    line-height: 1.38;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .step p {
+    margin: 0 0 14px;
+    font-size: 15.8px;
+    color: #252930;
+  }
+  .step p:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .note-trigger {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 1.5px dashed #8a95a3;
+    padding: 0 1px;
+    margin: 0;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .note-trigger:hover,
+  .note-trigger[aria-expanded="true"] {
+    background: var(--slate-soft);
+    border-bottom-color: var(--slate);
+    color: var(--slate);
+  }
+  .note-panel {
+    display: none;
+    margin: 12px 0 16px;
+    padding: 12px 14px;
+    border-left: 2px solid var(--slate);
+    background: var(--surface);
+    font-size: 13.8px;
+    line-height: 1.72;
+    color: #3d4550;
+  }
+  .note-panel.is-open {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+  .note-panel strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .note-hint {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .contrast-chart {
+    margin: 18px 0 14px;
+    padding: 14px 16px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+  }
+  .contrast-chart-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    margin-bottom: 12px;
+  }
+  .contrast-row {
+    margin-bottom: 10px;
+  }
+  .contrast-row:last-of-type {
+    margin-bottom: 0;
+  }
+  .contrast-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 4px;
+  }
+  .contrast-label {
+    color: #363e47;
+  }
+  .contrast-val {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .contrast-val.is-accent {
+    color: var(--accent);
+  }
+  .contrast-track {
+    width: 100%;
+    height: 7px;
+    background: #e9edf2;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .contrast-fill {
+    height: 100%;
+    border-radius: 3px;
+  }
+  .contrast-fill.is-muted { background: #8a95a3; }
+  .contrast-fill.is-slate { background: var(--slate); }
+  .contrast-fill.is-accent { background: var(--accent); }
+  .contrast-extra {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.5px;
+    color: #363e47;
+    line-height: 1.55;
+  }
+  .contrast-extra strong {
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .contrast-foot {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .outro {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 28px 72px;
+    border-top: 1px solid var(--line);
+  }
+  .outro-kicker {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .outro h2 {
+    margin: 0 0 14px;
+    font-size: 21px;
+    line-height: 1.38;
+    font-weight: 700;
+  }
+  .outro p {
+    margin: 0 0 16px;
+    font-size: 15.2px;
+    color: #3a424c;
+  }
+  .missing-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+  }
+  .missing-list li {
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: #424a53;
+    line-height: 1.65;
+  }
+  .missing-list strong {
+    display: block;
+    color: var(--ink);
+    font-size: 14.5px;
+    margin-bottom: 3px;
+  }
+  .colophon {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* Narrow desktop / split-screen & Mobile Responsive */
+  @media (max-width: 900px) {
+    .hero {
+      padding: 28px 18px 20px;
+    }
+    .scrolly {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 0 16px;
+    }
+    .map-col {
+      position: sticky;
+      top: 52px;
+      z-index: 20;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding-top: 6px;
+      margin-bottom: 6px;
+      background: var(--bg);
+    }
+    .map-frame {
+      aspect-ratio: auto;
+      height: clamp(240px, 37vh, 320px);
+      max-height: none;
+    }
+    .steps-col {
+      padding: 4px 0 48px;
+      width: 100%;
+      min-width: 0;
+    }
+    .step {
+      min-height: auto;
+      padding: 22px 0 30px;
+      opacity: 1;
+      scroll-margin-top: 465px;
+    }
+    .missing-list {
+      grid-template-columns: 1fr;
+    }
+    .outro {
+      padding: 36px 18px 52px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .scrolly {
+      padding: 0 14px;
+    }
+    .map-header {
+      padding: 8px 12px;
+    }
+    .map-caption-bar {
+      padding: 7px 12px;
+      font-size: 12.2px;
+    }
+    .map-frame {
+      height: 225px;
+    }
+    .map-footer {
+      font-size: 11px;
+      padding: 6px 12px;
+    }
+    .step {
+      scroll-margin-top: 375px;
+    }
+  }
+
+</style>
+</head>
+<body>
+<nav class="bb-bar" id="blindBar" aria-label="切换匿名样本">
+  <div class="bb-bar-inner">
+    <div class="bb-brand">广州水荫路｜匿名对比</div>
+    <div class="bb-tabs" role="tablist">
+      <button type="button" class="bb-tab" data-tab="A" aria-selected="false"><span class="bb-tab-text">样本 A</span><span class="bb-tab-badge" data-tab-badge="A" hidden></span></button><button type="button" class="bb-tab" data-tab="B" aria-selected="false"><span class="bb-tab-text">样本 B</span><span class="bb-tab-badge" data-tab-badge="B" hidden></span></button><button type="button" class="bb-tab" data-tab="C" aria-selected="false"><span class="bb-tab-text">样本 C</span><span class="bb-tab-badge" data-tab-badge="C" hidden></span></button><button type="button" class="bb-tab" data-tab="D" aria-selected="false"><span class="bb-tab-text">样本 D</span><span class="bb-tab-badge" data-tab-badge="D" hidden></span></button><button type="button" class="bb-tab bb-tab-fb" data-tab="FB" aria-selected="false">总评</button>
+    </div>
+  </div>
+</nav>
+
+<div class="bb-prompt-wrap" id="promptWrap">
+  <details class="bb-prompt">
+    <summary><span id="promptSummaryTitle">共同提问（点击展开查看这几个版本回答的同一个问题）</span><span>▾</span></summary>
+    <p class="bb-prompt-q">我在广州水荫路附近闲逛，看着就像一条普通老旧街道，但地图上看到附近有十九路军陵园、省歌舞剧院、广东现代舞团，北边又是沙河服装批发市场。这条街背后有什么值得了解的故事？它怎么会变成今天这个样子？请用普通人三分钟能读完的篇幅讲清楚。</p>
+  </details>
+</div>
+
+<div class="bb-panel" id="panel-A" data-panel="A" hidden>
+  <div class="rt-top-wrap">
+    <div class="rt-top-bar" data-rate-top="A">
+      <div class="rt-top-main">
+        <span class="rt-top-label">样本 A 评分 <small>（1最差–5最好，文末同步）</small></span>
+        <div class="rt-score-row" role="group" aria-label="样本 A 快速评分"><button type="button" class="rt-score-btn" data-rate-score="A" data-val="1" aria-label="给样本 A 打 1 分">1</button><button type="button" class="rt-score-btn" data-rate-score="A" data-val="2" aria-label="给样本 A 打 2 分">2</button><button type="button" class="rt-score-btn" data-rate-score="A" data-val="3" aria-label="给样本 A 打 3 分">3</button><button type="button" class="rt-score-btn" data-rate-score="A" data-val="4" aria-label="给样本 A 打 4 分">4</button><button type="button" class="rt-score-btn" data-rate-score="A" data-val="5" aria-label="给样本 A 打 5 分">5</button></div>
+        <button type="button" class="rt-more-btn" data-toggle-quick="A" aria-expanded="false">读完情况 ▾</button>
+      </div>
+      <div class="rt-quick-drawer" data-quick-drawer="A" hidden>
+        <div class="rt-drawer-title">中途划走也能直接点一下：</div>
+        <div class="rt-pill-row"><button type="button" class="rt-pill" data-rate-read="A" data-val="quit">看开头就不想读</button><button type="button" class="rt-pill" data-rate-read="A" data-val="skim">跳着扫完了</button><button type="button" class="rt-pill" data-rate-read="A" data-val="smooth">顺畅读完了</button><button type="button" class="rt-pill" data-rate-read="A" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+    </div>
+  </div>
+
+<article class="ba-article">
+  <header class="ba-hero">
+    <div class="ba-kicker">城市街道 · 3 分钟阅读</div>
+    <h1>水荫路的前世今生</h1>
+  </header>
+  <p>你脚下这条看起来灰扑扑、满是老居民楼和快餐店的水荫路，其实是广州最“反差感拉满”的街道之一。它之所以把抗战陵园、顶级舞团和超级批发市场挤在步行十几分钟的半径里，并不是一张图纸规划出来的，而是近百年来被<strong>抗战纪念、文艺院团落户、民间商贸</strong>一层层“叠”出来的城市切片。</p>
+  <p>仔细看凯旋门后面——庄重肃穆的花岗岩牌楼背后，紧挨着就是晾满衣物的老式住宅楼。从这道门沿水荫路往里走约200米便是陵园北门，这种“宏大历史嵌进市井烟火”的气质，正是水荫路的底色。</p>
+
+  <h2>一条郊外土路，怎么长成今天这个模样？</h2>
+  <p>一百多年前，这里还只是广州东郊一片几乎没人住的农田和山岗，老地图上标着“猫儿岗”“鸭舌岗”“水荫岗”之类的土名。后来的几个关键年份，把这条路推成了今天的混搭现场：</p>
+
+  <div class="ba-timeline">
+    <div class="ba-tl-item">
+      <div class="ba-tl-dot"></div>
+      <div class="ba-tl-head"><strong>先有坟园，后有马路</strong><span>1933年</span></div>
+      <p>1932年“一·二八”淞沪抗战中，以广东子弟为主的十九路军在上海浴血奋战。次年，海内外华侨捐资、由留美建筑师杨锡宗设计监造，在广州东郊建起十九路军抗日阵亡将士坟园（1995年更名为现名）。配套修通的那条长约2000米、宽6米的小路，最初直白地叫做“十九路军坟场路”——这就是水荫路的前身。</p>
+    </div>
+    <div class="ba-tl-item">
+      <div class="ba-tl-dot"></div>
+      <div class="ba-tl-head"><strong>文艺大院与工厂宿舍落脚</strong><span>1960年代末—1970年代</span></div>
+      <p>城市往东扩，原本在城里的文艺力量和老企业开始找地落脚。1969年底，广东歌舞剧院的前身（原华南歌舞团重组后的广东省歌舞团）移址沙河顶；木材厂、汽车厂、电力局等一批老单位也陆续在附近盖起宿舍大院。冷清的陵园路边，渐渐住满了排练的演员和下班的工人。</p>
+    </div>
+    <div class="ba-tl-item">
+      <div class="ba-tl-dot"></div>
+      <div class="ba-tl-head"><strong>告别“坟场路”，改名水荫路</strong><span>1982年</span></div>
+      <p>这一年，“十九路军坟场路”正式改名为<strong>水荫路</strong>，得名很可能源于附近老地名“水荫岗”或“双淹岗”（早年这里一遇暴雨确实黄泥水横流，老街坊还笑称改得贴切）。也是在这几年里，文艺气息开始冒头，1979年创刊的先锋文学杂志《花城》和1982年创立的广州画院等文化印记都在这片街区留下足迹。</p>
+    </div>
+    <div class="ba-tl-item">
+      <div class="ba-tl-dot"></div>
+      <div class="ba-tl-head"><strong>一场大火“烧出”沙河服装市场</strong><span>1985年</span></div>
+      <p>北边的沙河自清代起就是广州东郊哨卡，清末因驻军带旺成了“沙河墟”。改革开放后村民自发在农贸市场里卖衣服，没想到1985年一场大火几乎烧掉整个市场，灾后媒体报道首次喊出了“沙河服装市场”的名字。政府顺势改造建起格子铺，“天光墟”的吆喝声一路滚雪球，长成了华南著名的服装批发集散地。</p>
+    </div>
+    <div class="ba-tl-item">
+      <div class="ba-tl-dot"></div>
+      <div class="ba-tl-head"><strong>中国首个现代舞团诞生与“舞服街”成型</strong><span>1992年</span></div>
+      <p>1992年4月，中国内地第一个专业现代舞团——广东实验现代舞团（今广东现代舞团）在这里正式成立，创团团长为杨美琦，首任艺术总监是曹诚渊。加上周边的广东舞蹈学校、广州艺校和各大院团，街边很快长出<strong>20多家演出服出租门店</strong>，“租演出服，去水荫路”成了广州人的共同记忆。同一时期，这里才首次通了公交始发站（192路、199路）。</p>
+    </div>
+    <div class="ba-tl-item">
+      <div class="ba-tl-dot"></div>
+      <div class="ba-tl-head"><strong>旧街巷里的新旧并行</strong><span>今天（2026年）</span></div>
+      <p>如今沙河顶—水荫路一带聚集着18家文化团体，涵盖广东歌舞剧院、广东现代舞团、广州歌舞剧院、广州话剧团、广州杂技团等。就在2026年1月，扎根沙河的广东歌舞剧院1974剧院刚刚焕新亮相；北边沙河的老批发市场也开始加装中央T台和智能照明，从传统格子铺往展示体验空间转型。</p>
+    </div>
+  </div>
+
+  <h2>为什么走起来还是觉得“又旧又混搭”？</h2>
+  <p>如果只用一句话总结，就是“土地先分好了块，生活自己长出了缝”。</p>
+  <p>水荫路南接环市东路、西北接先烈东路，恰巧横跨越秀和天河两区交界。早期因为是东郊老单位宿舍群和国有文艺大院集中地，没有像旁边珠江新城那样推倒重来，于是保留了密集的老楼、大树和街角小店。与此同时，这里形成了一种在广州独一份的“雅俗共生”：台上是国内顶尖的现代舞与话剧排练场（如沙河顶新二街的十三号剧院、文化大院旁的1974剧院），走出院门几十米就是租借演出服的小老板、送货的电动车和拖着大黑袋的服装批发客。</p>
+  <p>看似各过各的，其实骨子里共用着同一种广州逻辑——<strong>不端着</strong>。烈士陵园可以是周边街坊散步乘凉的公园，先锋艺术团的隔壁就能飘出沙河粉的香味。你今天闲逛看到的“普通旧街”，正是它最真实的包浆。</p>
+</article>
+
+  <section class="rc-wrap" aria-label="样本 A 文末评分">
+    <div class="rc-card" data-rate-bottom="A">
+      <div class="rc-head">
+        <strong>看完样本 A 了？顺手点一下</strong>
+        <span class="rc-sync-note" data-sync-note="A">与页首评分实时同步，自动带入总评</span>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">1. 读完情况（单选）</div>
+        <div class="rc-choice-grid"><button type="button" class="rc-choice" data-rate-read="A" data-val="quit">看开头就不想读</button><button type="button" class="rc-choice" data-rate-read="A" data-val="skim">跳着扫完了</button><button type="button" class="rc-choice" data-rate-read="A" data-val="smooth">顺畅读完了</button><button type="button" class="rc-choice" data-rate-read="A" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">2. 整体打分（1 分最差，5 分最好）</div>
+        <div class="rc-score-grid"><button type="button" class="rc-score-btn" data-rate-score="A" data-val="1"><span class="rc-score-num">1</span><span class="rc-score-hint">最差</span></button><button type="button" class="rc-score-btn" data-rate-score="A" data-val="2"><span class="rc-score-num">2</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="A" data-val="3"><span class="rc-score-num">3</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="A" data-val="4"><span class="rc-score-num">4</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="A" data-val="5"><span class="rc-score-num">5</span><span class="rc-score-hint">最好</span></button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">3. 最有感的点（可多选，也可不选）</div>
+        <div class="rc-tag-row"><button type="button" class="rc-tag" data-rate-tag="A" data-val="newfact">有以前不知道的新事实</button><button type="button" class="rc-tag" data-rate-tag="A" data-val="lookagain">下次路过会多看一眼</button><button type="button" class="rc-tag" data-rate-tag="A" data-val="visual">图表或结构一眼看懂</button><button type="button" class="rc-tag" data-rate-tag="A" data-val="curious">读完想继续追问别的问题</button><button type="button" class="rc-tag" data-rate-tag="A" data-val="generic">偏常见，平时一搜就有</button><button type="button" class="rc-tag" data-rate-tag="A" data-val="dense">读着有点累或太密</button></div>
+      </div>
+    </div>
+  </section>
+</div><div class="bb-panel" id="panel-B" data-panel="B" hidden>
+  <div class="rt-top-wrap">
+    <div class="rt-top-bar" data-rate-top="B">
+      <div class="rt-top-main">
+        <span class="rt-top-label">样本 B 评分 <small>（1最差–5最好，文末同步）</small></span>
+        <div class="rt-score-row" role="group" aria-label="样本 B 快速评分"><button type="button" class="rt-score-btn" data-rate-score="B" data-val="1" aria-label="给样本 B 打 1 分">1</button><button type="button" class="rt-score-btn" data-rate-score="B" data-val="2" aria-label="给样本 B 打 2 分">2</button><button type="button" class="rt-score-btn" data-rate-score="B" data-val="3" aria-label="给样本 B 打 3 分">3</button><button type="button" class="rt-score-btn" data-rate-score="B" data-val="4" aria-label="给样本 B 打 4 分">4</button><button type="button" class="rt-score-btn" data-rate-score="B" data-val="5" aria-label="给样本 B 打 5 分">5</button></div>
+        <button type="button" class="rt-more-btn" data-toggle-quick="B" aria-expanded="false">读完情况 ▾</button>
+      </div>
+      <div class="rt-quick-drawer" data-quick-drawer="B" hidden>
+        <div class="rt-drawer-title">中途划走也能直接点一下：</div>
+        <div class="rt-pill-row"><button type="button" class="rt-pill" data-rate-read="B" data-val="quit">看开头就不想读</button><button type="button" class="rt-pill" data-rate-read="B" data-val="skim">跳着扫完了</button><button type="button" class="rt-pill" data-rate-read="B" data-val="smooth">顺畅读完了</button><button type="button" class="rt-pill" data-rate-read="B" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+    </div>
+  </div>
+
+<article class="ba-article">
+  <header class="ba-hero">
+    <div class="ba-kicker">城市街道 · 3 分钟阅读</div>
+    <h1>水荫路：一层层叠出来的普通旧街</h1>
+  </header>
+  <p>你现在看到的水荫路，像一条安静甚至有点旧的普通街道，但它其实是广州城市变迁中一层层“叠”出来的结果。今天这种“文艺院团、抗战陵园、批发市场”挤在一处的奇特面貌，是大约九十年里不同时代各走各的路，最后碰巧汇合到了一起。</p>
+
+  <h2>名字背后：它原本不叫“水荫路”</h2>
+  <p>水荫路最初的名字很直白，叫<strong>“十九路军坟场路”</strong>，因为路本身就是绕着陵园发展起来的。1932年“一·二八”淞沪抗战后，为了让广东籍阵亡将士魂归故里，1933年主要由华侨捐资，在水荫路113号建成了十九路军淞沪抗日阵亡将士陵园。水荫路最初只有陵园附近短短一段，后来才逐步打通、扩宽，连到了环市东路。</p>
+  <p>直到<strong>1982年</strong>，它才改名为“水荫路”。“水”是说这里下雨容易积水，“荫”是说路旁种满了树。所以你今天看到的路名，本身就覆盖掉了它最沉重的那段来历。</p>
+
+  <h2>文艺的注入：从“陵园”旁边长出了一条“文艺街”</h2>
+  <p>水荫路的文艺基因，是新中国成立后一层层加上去的。</p>
+  <p><strong>1957年</strong>是一个关键节点：星海音乐学院的前身“广州音乐学校”在水荫路正式招生。此后，广州交响乐团、广东民乐团、中国唱片广州分社等音乐机构陆续聚集，陈明、林依轮、李春波等歌手的作品也从这里的唱片公司走向全国。到了八九十年代，水荫路一带已经集中了广东歌舞剧院、广州话剧团、广州画院、广东舞蹈学校等一大批文艺单位。</p>
+  <p>其中最具标志性的一件事发生在<strong>1992年</strong>：<strong>中国第一个现代舞专业表演团体——广东现代舞团</strong>在水荫路成立。当时舞团连排练场地都不宽裕，舞者们就到一旁的十九路军陵园里排练。因为舞蹈团体扎堆，水荫横路一带还自然长出了一条“舞服舞鞋一条街”，大型比赛前，租演出服的队伍能排到水泄不通。</p>
+  <p>所以，水荫路的“文艺”不是规划出来的，是几十家院团、学校、唱片公司、画院在一两公里内<strong>自然挤出来的</strong>。</p>
+
+  <h2>北边的沙河：另一个平行世界</h2>
+  <p>与水荫路的安静文艺形成强烈反差的，是北边沙河的服装批发市场。沙河是广州三大服装批发集散地之一，鼎盛时期每天从这里发出的服装可达上百万件。电商兴起后，沙河又较早转向网批和直播，一度有近十万平方米的电商直播基地。</p>
+  <p>于是，这一带形成了一种广州老城区特有的“异质混成”：<strong>往南走是陵园、剧院、画院和舞团；往北走是拖着小推车、黑色塑料袋和档口招牌的批发市场</strong>。两种完全不同的城市节奏，被先烈东路和水荫路一带缝在了一起。</p>
+
+  <h2>它为什么是今天这个样子？</h2>
+  <p>简单说，水荫路不是按某一张蓝图“规划”出来的。它从1930年代的<strong>抗战纪念地</strong>起步，1950—1990年代被<strong>文艺院团和音乐机构层层填充</strong>，北边又因为交通和区位长出了<strong>沙河批发商圈</strong>。每个时代都在这条路上留下了一层，但谁也没有把之前的那一层完全抹掉。</p>
+  <p>你看到的“普通老旧”，恰恰是这种层叠留下的质感：它不精致，但每一段旧墙、每一个大院、每一家不起眼的店面背后，都可能叠着陵园、舞团、唱片公司或者老企业宿舍的来历。眼下沙河片区已在规划中提出向“文创沙河”转型，水荫路也在微改造名单里，但它的底色，仍然是那几十年攒下来的<strong>混杂与层叠</strong>。</p>
+</article>
+
+  <section class="rc-wrap" aria-label="样本 B 文末评分">
+    <div class="rc-card" data-rate-bottom="B">
+      <div class="rc-head">
+        <strong>看完样本 B 了？顺手点一下</strong>
+        <span class="rc-sync-note" data-sync-note="B">与页首评分实时同步，自动带入总评</span>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">1. 读完情况（单选）</div>
+        <div class="rc-choice-grid"><button type="button" class="rc-choice" data-rate-read="B" data-val="quit">看开头就不想读</button><button type="button" class="rc-choice" data-rate-read="B" data-val="skim">跳着扫完了</button><button type="button" class="rc-choice" data-rate-read="B" data-val="smooth">顺畅读完了</button><button type="button" class="rc-choice" data-rate-read="B" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">2. 整体打分（1 分最差，5 分最好）</div>
+        <div class="rc-score-grid"><button type="button" class="rc-score-btn" data-rate-score="B" data-val="1"><span class="rc-score-num">1</span><span class="rc-score-hint">最差</span></button><button type="button" class="rc-score-btn" data-rate-score="B" data-val="2"><span class="rc-score-num">2</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="B" data-val="3"><span class="rc-score-num">3</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="B" data-val="4"><span class="rc-score-num">4</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="B" data-val="5"><span class="rc-score-num">5</span><span class="rc-score-hint">最好</span></button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">3. 最有感的点（可多选，也可不选）</div>
+        <div class="rc-tag-row"><button type="button" class="rc-tag" data-rate-tag="B" data-val="newfact">有以前不知道的新事实</button><button type="button" class="rc-tag" data-rate-tag="B" data-val="lookagain">下次路过会多看一眼</button><button type="button" class="rc-tag" data-rate-tag="B" data-val="visual">图表或结构一眼看懂</button><button type="button" class="rc-tag" data-rate-tag="B" data-val="curious">读完想继续追问别的问题</button><button type="button" class="rc-tag" data-rate-tag="B" data-val="generic">偏常见，平时一搜就有</button><button type="button" class="rc-tag" data-rate-tag="B" data-val="dense">读着有点累或太密</button></div>
+      </div>
+    </div>
+  </section>
+</div><div class="bb-panel exp-scope" id="panel-C" data-panel="C" hidden>
+  <div class="rt-top-wrap">
+    <div class="rt-top-bar" data-rate-top="C">
+      <div class="rt-top-main">
+        <span class="rt-top-label">样本 C 评分 <small>（1最差–5最好，文末同步）</small></span>
+        <div class="rt-score-row" role="group" aria-label="样本 C 快速评分"><button type="button" class="rt-score-btn" data-rate-score="C" data-val="1" aria-label="给样本 C 打 1 分">1</button><button type="button" class="rt-score-btn" data-rate-score="C" data-val="2" aria-label="给样本 C 打 2 分">2</button><button type="button" class="rt-score-btn" data-rate-score="C" data-val="3" aria-label="给样本 C 打 3 分">3</button><button type="button" class="rt-score-btn" data-rate-score="C" data-val="4" aria-label="给样本 C 打 4 分">4</button><button type="button" class="rt-score-btn" data-rate-score="C" data-val="5" aria-label="给样本 C 打 5 分">5</button></div>
+        <button type="button" class="rt-more-btn" data-toggle-quick="C" aria-expanded="false">读完情况 ▾</button>
+      </div>
+      <div class="rt-quick-drawer" data-quick-drawer="C" hidden>
+        <div class="rt-drawer-title">中途划走也能直接点一下：</div>
+        <div class="rt-pill-row"><button type="button" class="rt-pill" data-rate-read="C" data-val="quit">看开头就不想读</button><button type="button" class="rt-pill" data-rate-read="C" data-val="skim">跳着扫完了</button><button type="button" class="rt-pill" data-rate-read="C" data-val="smooth">顺畅读完了</button><button type="button" class="rt-pill" data-rate-read="C" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+    </div>
+  </div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<header class="hero">
+  <div class="hero-kicker">城市街道 · 3 分钟阅读</div>
+  <h1>水荫路：一条普通旧街背后，广州被遗忘的另一个时代</h1>
+  <p class="hero-lead">说起广州，今天人们最先想到的是早茶、商贸和工厂；说起中国流行音乐，想到的是港台和北京。很少有人记得，三四十年前广州曾是整个中国内地的大众文化中心——而那场浪潮背后的一批关键院团与唱片机构，就藏在一条今天看起来平平无奇的旧马路边上。</p>
+  <div class="hero-cue"><span class="hero-cue-dot"></span><span>向下滑动阅读，地图会随文字自动缩放演变；虚线词可轻点展开完整人物经历与档案</span></div>
+</header>
+
+<main class="scrolly">
+  <aside class="map-col" id="mapCol">
+    <div class="map-card">
+      <div class="map-header">
+        <div class="map-badge" id="mapBadge">01 / 04 · 眼前旧街与全国浪潮的错位</div>
+        <div class="step-nav" role="tablist" aria-label="切换进度">
+          <button class="step-dot is-active" data-goto="0" aria-label="第 1 幕：旧街背后的另一个广州" title="01 旧街背后的另一个广州">1</button>
+          <button class="step-dot" data-goto="1" aria-label="第 2 幕：1932 至 1980 年代的城市边缘" title="02 1932–1980 年代的城市边缘">2</button>
+          <button class="step-dot" data-goto="2" aria-label="第 3 幕：双轨时代的白天与夜晚" title="03 1978–1993 年的双轨时代">3</button>
+          <button class="step-dot" data-goto="3" aria-label="第 4 幕：城市东扩后的夹层" title="04 1990 年代至今的城市跨步">4</button>
+        </div>
+      </div>
+      <div class="map-caption-bar" id="map-caption-text">今天的水荫路｜不到两公里内，旧围墙与跨时代空间贴身挤在一起</div>
+      <div class="map-frame" id="mapFrame">
+        <svg id="story-map" viewBox="656.2 234.0 228 182.4" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="广州水荫路空间演变实测交互地图">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#c44536"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#2f5d7c"/>
+    </marker>
+  </defs>
+
+  <rect x="-200" y="-200" width="1600.0" height="1402.2" fill="#f7f8fa"/>
+
+  <g id="base-river"><polygon points="2.03,777.3 -2.49,784.6 -9.24,789.88 -16.96,792.62 -25.15,794.13 -47.83,796.3 -56.03,798.32 -60.13,801.73 -62.59,808.9 -61.55,814.53 -54.74,831.97 -52.62,839.13 -51.65,844.55 -51.67,857.25 -55.0,865.06 -61.89,870.59 -74.21,878.46 -85.86,886.3 -90.82,892.95 -93.55,902.13 -90.03,927.98 -89.48,941.67 -95.21,955.72 -102.2,972.91 -103.28,987.4 -102.91,999.46 -92.9,1027.13 -90.59,1046.29 -90.43,1056.65 -92.98,1068.84 -96.08,1078.41 -99.46,1088.79 -103.69,1104.6 -106.57,1114.71 -105.92,1119.33 -105.41,1123.26 -105.5,1131.75 -104.22,1139.9 -101.3,1147.22 -97.73,1155.56 -91.65,1175.65 -88.16,1184.6 -87.01,1187.28 -84.31,1191.06 -77.4,1198.26 -67.12,1205.59 -57.35,1213.28 -45.38,1222.45 -34.47,1232.01 -16.85,1247.31 -5.24,1257.87 22.52,1283.02 3.19,1277.8 -18.3,1258.34 -30.79,1247.21 -54.36,1225.53 -65.45,1214.63 -70.53,1210.21 -78.14,1204.67 -83.68,1200.25 -88.37,1195.09 -91.61,1190.28 -93.78,1186.35 -95.37,1182.65 -99.46,1171.44 -104.68,1157.87 -106.34,1152.65 -110.7,1139.55 -112.68,1127.61 -111.88,1107.39 -106.98,1088.89 -99.51,1069.49 -97.94,1063.01 -96.85,1038.23 -100.36,1022.63 -106.32,1006.61 -109.37,998.88 -114.17,995.93 -116.17,989.36 -113.46,989.47 -111.1,987.54 -100.9,953.38 -96.85,944.09 -95.52,932.51 -99.91,912.01 -99.54,901.18 -99.12,894.27 -95.08,885.64 -78.07,872.09 -65.06,864.25 -59.06,858.66 -56.37,848.93 -58.76,834.28 -66.4,814.19 -72.08,810.12 -72.45,808.86 -67.23,807.0 -64.59,800.03 -59.16,794.43 -52.29,791.88 -21.94,788.71 -11.91,785.2 -7.0,780.95 -4.3,776.73 4.28,771.2" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="-119.53,994.31 -135.17,986.5 -176.43,969.76 -222.44,959.79 -241.34,958.77 -292.13,956.68 -313.56,948.9 -289.34,948.64 -243.32,950.65 -215.71,954.32 -194.93,957.34 -165.59,965.53 -138.44,977.47 -116.17,989.36" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polyline points="-486.89,-642.61 -461.02,-596.34 -425.57,-495.84 -339.79,-340.31 -291.97,-310.95 -259.03,-292.87 -239.6,-259.71 -228.49,-230.56 -179.86,-145.89 -128.87,47.1 -133.66,188.27 -117.33,276.01 -35.34,373.54 -26.31,417.21 -48.56,504.97 -29.32,612.07 44.59,720.77 112.07,749.8" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="-139.48,249.77 -174.01,435.05 -174.04,575.85 -27.63,673.19" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="112.07,749.8 186.44,730.06 250.87,702.84 426.9,641.91 528.96,680.36 590.01,713.67 669.69,734.3 880.9,690.88 965.54,690.13 1047.42,690.13 1165.73,707.71 1225.24,716.28 1363.24,713.34 1418.62,712.15 1484.63,716.12 1549.26,725.25 1642.7,797.13 1719.29,841.03" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="112.07,749.8 162.68,840.01 246.92,1045.38 256.99,1060.31 329.5,1151.89 442.03,1256.01 512.82,1257.22 640.59,1283.37 700.2,1299.09 838.88,1310.43 908.86,1309.62 977.22,1326.05 1130.1,1377.42 1153.94,1380.45 1171.55,1381.12 1183.96,1380.37 1200.18,1379.23 1226.91,1373.31 1242.28,1369.55 1257.88,1365.35 1263.4,1363.19 1271.74,1359.32 1278.94,1356.07 1284.36,1352.86 1293.99,1345.71 1299.02,1341.71 1306.7,1335.5 1312.45,1329.42 1318.15,1321.87 1321.46,1314.46 1324.43,1306.44 1327.39,1295.08 1329.09,1282.71 1330.82,1272.37 1334.23,1263.52 1343.04,1253.8 1364.1,1231.81 1399.11,1203.19 1448.91,1161.95 1473.77,1114.01 1480.27,1104.04 1484.44,1097.96 1488.13,1093.51 1492.68,1088.97 1500.0,1083.38 1513.99,1074.05 1537.91,1059.1 1553.77,1045.81 1581.11,1020.59 1601.33,1007.69 1628.24,994.92 1650.96,984.5 1709.73,968.33 1834.73,906.89 1964.03,888.73" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="779.21,461.5 778.64,464.37 781.05,466.46 783.92,472.07 783.54,485.42 779.15,489.73 772.99,496.99 767.66,513.15 760.25,528.18 753.65,535.7 757.36,547.24 763.56,556.61 751.8,558.88 745.62,567.74 743.43,583.17 739.75,612.85 739.01,616.4 736.13,621.19 730.36,624.08 710.38,630.1" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="-32.82,563.76 -25.34,564.25 -18.56,566.77 -5.0,568.03 5.77,567.06 8.15,566.91 15.25,572.59 17.97,579.99 23.81,590.01 27.26,594.7 32.11,591.87 41.13,588.98 45.61,585.22 48.86,579.1 52.57,575.15 57.73,568.13 65.7,564.71 71.77,561.54" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="657.14,632.4 656.88,626.4 655.85,622.57 651.44,615.91 644.93,610.0 639.37,605.29 634.47,601.85 622.27,597.12 614.61,593.58 605.64,589.1 596.08,586.2 585.14,583.98 576.21,582.57" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="739.75,612.85 748.47,614.54 753.94,618.22 757.26,622.54 759.8,630.42 760.4,638.13 761.03,652.98" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="148.89,-117.81 145.65,-111.73 144.36,-102.16 144.07,-80.76 145.16,-75.31 148.74,-48.51 150.25,-37.31 150.61,-26.91 148.66,-13.84 146.95,-8.09 144.96,-5.78 139.0,-0.69 136.92,1.98 136.2,3.46 134.21,20.36 133.65,27.42 136.66,43.77 135.61,51.97 132.8,63.95 127.14,68.35 120.72,71.02 103.16,67.57 98.74,69.48 97.6,75.35 106.25,87.29 111.09,93.21 114.49,99.75 113.87,109.43 109.31,118.38 101.36,126.78 98.55,138.56 100.76,144.48 112.38,148.15 118.68,151.4 122.45,156.47 120.93,166.84 109.88,178.82 85.68,191.54 73.26,197.25 69.92,209.76 68.78,223.87 69.66,237.05 65.18,257.34" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="685.81,908.83 697.87,906.77 699.41,917.84 699.69,931.78 700.29,945.13 701.72,955.67" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1007.24,792.62 1010.39,782.62 1013.17,778.34 1018.16,776.86 1025.2,775.39 1030.8,775.88 1034.34,773.71 1037.61,770.94 1047.18,770.87 1079.85,771.17 1102.89,771.52 1107.24,771.5 1112.0,771.39 1114.4,771.39 1115.69,771.26 1116.92,770.85 1118.11,770.16 1119.14,769.18 1120.6,767.48 1121.66,766.65 1122.89,766.14 1124.26,765.86 1125.96,765.88 1151.57,766.35 1153.32,764.65 1153.57,756.35 1155.43,754.04 1162.38,753.37 1163.72,751.77 1163.9,737.6" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="703.41,1002.01 710.85,996.61 722.9,993.21 733.28,990.04 739.99,986.88 746.26,986.69 750.37,993.25 755.65,997.9 763.16,1001.57" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="757.26,1034.67 757.21,1028.98 759.74,1023.32 762.5,1013.87 763.16,1001.57" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1298.86,1025.99 1285.54,1023.23 1282.12,1026.18 1279.35,1029.56 1274.9,1032.16 1271.3,1033.5 1267.61,1031.83 1262.24,1028.55 1256.78,1027.52 1251.17,1029.56 1250.6,1034.02 1252.72,1040.18 1253.99,1044.77 1251.55,1053.88" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1080.16,832.36 1080.96,840.42 1084.07,851.42 1091.78,865.55 1101.66,877.61 1111.45,886.47 1132.77,912.02 1141.54,919.73 1146.44,928.06 1153.78,938.4 1165.21,955.5 1171.5,964.26 1184.27,970.75 1201.37,993.73 1213.31,1014.44 1218.75,1024.22" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="946.71,1118.2 935.17,1131.65 934.66,1146.39 940.27,1167.93 944.03,1171.64 954.89,1179.16 979.0,1189.93 999.13,1196.21 1007.68,1198.38 1023.3,1199.9 1034.28,1197.56 1047.54,1192.09 1050.75,1187.89 1056.88,1176.4 1059.69,1162.21 1059.7,1148.36 1059.44,1139.43 1064.4,1119.26 1071.15,1110.25 1080.36,1100.46 1090.82,1094.89 1106.68,1094.64 1121.77,1098.09 1141.27,1099.35 1155.81,1097.37 1167.74,1092.91 1174.81,1085.46 1177.9,1077.07 1183.05,1074.49 1197.37,1070.68" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1092.22,1249.06 1098.35,1249.57 1103.66,1252.25 1108.91,1258.39 1115.4,1257.82 1121.71,1255.98 1131.86,1253.14 1141.97,1256.12 1146.91,1261.48 1157.21,1263.8 1162.62,1263.95 1167.22,1260.82 1175.37,1242.26 1183.81,1224.11 1210.5,1233.44 1213.54,1225.69 1210.09,1211.17 1209.86,1206.7 1210.26,1203.72 1214.6,1194.87 1218.61,1183.2 1216.68,1156.93 1217.52,1148.58" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="454.69,464.34 457.31,468.42 460.35,473.94 463.22,479.69 465.84,485.45 467.82,490.52 468.21,494.02 468.68,496.46 471.46,500.98" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="680.65,1008.68 688.84,1004.92 694.61,999.36 703.41,1002.01" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1008.77,1004.21 1003.34,1011.52 1001.47,1012.92 998.35,1025.25 997.21,1038.92 987.12,1041.4 978.26,1039.54" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="971.92,976.28 984.03,971.54 992.06,971.27 994.6,976.53 995.94,985.55 998.24,996.47" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="805.5,917.72 799.94,918.13 795.68,923.51 797.52,926.3 798.71,928.64 793.68,934.78 783.03,940.29 780.57,945.13 786.76,951.1 792.12,952.96 807.41,953.11 812.59,954.72 814.03,956.3 814.58,960.35" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="27.26,594.7 27.96,598.69 34.09,609.64 36.24,618.47 35.55,627.19 37.26,630.58 43.54,632.55 51.43,627.53 58.45,622.83 64.88,618.92 71.31,618.32 74.17,616.89 75.46,617.21 78.26,619.34 81.63,623.98 80.48,629.61 84.12,632.07 93.22,633.81 94.66,631.9" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="454.3,355.23 452.93,363.53 445.97,366.58 437.24,375.82" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="479.53,810.37 463.66,812.02 454.48,816.66 432.82,821.29" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="581.89,741.07 582.45,750.2 583.75,783.3 569.59,793.35 551.95,812.02 518.94,823.74 499.59,823.63 495.72,815.09 489.24,810.99" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1215.58,1136.09 1219.47,1131.79 1220.91,1127.98 1221.22,1123.85 1222.25,1118.81 1220.7,1114.01 1217.92,1108.24 1214.37,1104.69 1210.6,1102.11 1203.12,1088.9" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="863.34,947.25 868.44,950.05 871.64,950.47 895.7,960.11 901.51,973.07 902.86,1002.42 902.84,1004.06 899.98,1010.46" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="51.06,180.6 58.68,182.85 62.18,184.91 67.64,190.26 70.04,193.44" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="473.12,504.03 473.89,507.12 473.7,510.12 472.84,513.28 470.55,516.79 469.49,518.72 467.79,523.76 467.12,527.7 467.03,534.77 466.72,540.75 465.31,547.94 463.94,551.47 460.84,556.58 459.59,559.49 458.56,563.03 458.11,566.05 458.14,567.43 458.7,569.63 460.1,571.55 463.05,574.01 469.44,578.58 472.58,580.78 476.06,584.43 477.94,588.24" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="478.17,589.23 478.45,592.1 478.25,596.92 477.55,605.8 476.45,616.75" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="518.14,954.34 524.67,953.19 527.49,950.64" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="537.17,944.25 539.48,943.3 542.88,943.43" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="547.98,942.96 550.49,943.91 550.69,945.67 550.29,948.19 551.88,951.62 554.33,953.8 566.46,959.41 570.83,961.63" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="574.6,962.09 592.45,958.76 600.27,956.01 602.95,955.33 606.79,957.94 607.71,960.94" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="607.95,963.44 608.9,965.49 612.4,968.01" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="612.4,968.01 614.57,969.7 616.41,973.67" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="622.73,980.29 617.12,981.57 612.19,985.1 610.63,991.08 609.85,997.75 606.64,1006.89" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="610.46,947.31 607.16,948.73 602.68,952.13 602.95,955.33" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="735.68,1101.34 756.93,1099.62 773.37,1100.98 793.76,1115.26 801.78,1140.27 802.87,1160.67 806.94,1167.06 816.18,1170.05 840.92,1151.7 855.32,1141.5 873.94,1136.74 895.96,1121.1 903.3,1108.19" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="703.41,1002.01 707.93,1009.15 708.02,1021.8 706.77,1031.13 711.7,1035.08 729.27,1038.04 752.76,1035.52" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="763.16,1001.57 769.73,1003.64 786.51,1006.57 797.51,1006.87 803.46,1004.25 803.82,999.62 806.65,990.91 817.24,990.95 830.68,994.3 840.54,993.49 847.13,990.71 851.66,988.54 858.85,988.32 865.54,991.05 868.17,994.76 869.92,1000.74 869.48,1014.28 866.21,1024.44 858.9,1029.33 853.6,1034.58 853.34,1042.11 855.69,1048.86" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="757.26,1034.67 770.34,1035.34 779.6,1038.63 783.79,1050.95 783.25,1064.59 783.97,1072.93 785.85,1075.8 793.11,1079.84 798.31,1078.22 800.91,1071.05 805.09,1040.28 808.42,1035.77 810.69,1034.9 815.08,1036.96 819.47,1044.85 824.05,1076.79 828.17,1081.72 834.9,1084.05 844.31,1083.25" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="844.31,1083.25 848.88,1093.47 851.93,1097.06 858.84,1100.92 868.49,1101.05 891.65,1101.82 909.32,1101.37 916.49,1100.65 928.42,1101.64 942.31,1106.12 946.71,1108.9" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="844.31,1083.25 852.47,1057.59 859.1,1042.61 868.61,1034.45 876.86,1031.49 886.18,1032.47 896.32,1034.36 906.18,1033.37 914.43,1032.92 924.11,1036.24 929.88,1042.35 942.04,1057.77 943.66,1062.88 946.85,1079.66 946.71,1108.9 946.71,1118.2 947.5,1122.51 961.94,1138.2 975.44,1131.68 992.65,1099.24 1006.96,1080.71 1045.53,1090.48 1074.16,1075.74 1097.68,1057.42 1120.66,1038.75 1137.7,1041.33 1162.93,1058.99 1187.71,1048.07 1221.47,1034.82 1251.55,1053.88" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="978.26,1039.54 976.74,1041.35 975.22,1057.23 968.85,1059.3 967.42,1064.95 960.6,1071.85 954.87,1076.34" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="998.24,996.47 1003.28,1000.27 1008.77,1004.21 1017.25,1002.52 1022.25,1002.8 1026.54,1004.54 1031.36,1008.89 1035.74,1019.56 1035.65,1028.35 1030.09,1043.69 1029.65,1052.66 1033.92,1061.32 1040.05,1065.31 1051.43,1065.49 1060.0,1060.58 1067.3,1054.27 1072.93,1052.2 1077.26,1056.96 1079.77,1064.86" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="547.78,1041.35 534.95,1049.28 541.41,1070.21 538.42,1073.82 536.79,1077.76 530.88,1083.06 525.17,1086.8 524.96,1091.97 527.75,1100.13 526.87,1103.19 522.25,1105.63 517.01,1110.26 514.36,1115.76 509.27,1115.15 501.86,1114.06" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1334.23,1263.52 1327.88,1252.12 1309.15,1224.94 1303.68,1164.96 1318.02,1135.14 1364.68,1089.79 1398.33,1069.08 1517.19,1036.23 1581.11,1020.59" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="431.38,422.5 437.26,424.87 440.38,427.93" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="409.18,405.86 406.69,409.31 408.02,410.56 410.76,410.23" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="411.85,410.06 416.73,413.93 431.38,422.5" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1251.55,1053.88 1266.11,1091.33 1273.32,1109.67 1306.34,1151.72" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="44.59,720.77 -2.24,779.23 -15.75,790.29 -54.48,795.01 -65.28,809.12 -54.69,839.15 -54.3,856.27 -56.75,862.0 -91.27,886.41 -96.65,910.02 -92.97,927.79 -95.42,949.04 -107.31,987.26 -107.1,997.2 -95.25,1028.85 -94.02,1060.83 -101.67,1085.2 -107.01,1140.69 -92.21,1183.03 -75.94,1202.96 -29.9,1242.03 -19.87,1251.02 48.01,1315.67 88.21,1374.76" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1202.68,671.07 1210.58,688.63 1207.78,713.77" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="748.82,505.53 747.12,516.04 753.87,525.95" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polygon points="63.79,966.03 76.67,968.42 103.2,971.58 106.35,971.86 107.82,971.75 109.65,971.85 112.11,971.44 137.76,963.41 151.62,959.24 153.1,958.49 165.1,949.14 170.97,944.55 173.37,942.95 182.44,937.27 182.87,938.34 181.11,941.09 179.8,941.32 171.97,945.43 171.92,946.25 171.7,946.94 164.68,951.17 157.5,956.16 153.66,958.67 151.96,959.79 123.13,968.89 112.52,972.05 109.73,972.44 107.68,972.65 105.04,972.6 84.12,970.44 42.6,965.27 -29.37,957.01 -31.62,954.41 18.65,960.49 47.89,964.08" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polyline points="965.54,690.13 973.7,731.59 980.02,754.18 1001.15,798.02 1019.89,817.05 1043.15,829.1 1080.16,832.36 1167.92,825.37 1194.23,824.84 1284.98,842.71 1378.54,849.98 1435.71,855.5 1458.78,863.19 1505.92,912.69 1527.99,936.21 1556.59,957.78 1596.97,977.4" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1167.74,877.52 1160.56,879.37 1156.82,886.1 1154.28,903.09 1146.44,928.06" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1267.77,986.51 1263.44,982.92 1259.65,983.75 1256.75,988.6 1258.35,992.39 1262.14,995.76 1262.14,999.84 1259.12,1002.39 1255.51,999.37 1245.46,991.5 1241.02,993.99 1236.76,1002.8 1237.0,1011.09 1236.23,1016.89 1231.06,1019.25 1215.68,1018.75" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1262.31,933.44 1255.51,934.27 1254.74,938.06 1254.57,946.23 1253.74,955.99 1255.45,959.48 1251.37,965.05 1244.75,968.83 1240.61,973.98 1233.15,978.36 1226.17,980.25 1220.85,986.41 1216.29,987.06 1208.25,985.4 1205.88,987.65" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1079.85,974.23 1076.31,985.34 1075.59,991.04 1068.48,997.09 1067.3,1001.88 1067.46,1007.46 1066.93,1014.27 1064.41,1018.89 1056.74,1017.7 1045.86,1019.96 1046.68,1024.18 1052.42,1028.41 1060.24,1034.6 1068.9,1039.95 1074.21,1044.25" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1067.97,1018.07 1072.68,1023.74 1074.08,1028.21 1071.27,1030.69 1065.01,1033.0" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="985.8,1094.59 985.06,1092.83 986.45,1090.11 986.2,1088.33 987.66,1083.26" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="969.4,1116.95 973.63,1115.45 977.09,1115.86 979.7,1111.12 980.95,1108.43 983.15,1102.38 983.68,1101.3 985.61,1097.8 986.37,1096.47 985.29,1095.31 986.82,1094.86 989.16,1092.47 994.7,1084.57 995.39,1082.6 1001.93,1077.86 1003.06,1076.07 1006.7,1073.54" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1302.63,999.22 1302.67,1005.41 1300.44,1011.72 1298.82,1026.37 1299.5,1029.09 1296.82,1031.99 1297.31,1038.75" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="71.77,561.54 82.81,560.6 93.72,559.57 102.89,566.7 110.06,573.47" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="571.01,581.1 563.02,576.94 552.33,573.42 539.05,571.9 528.1,571.05 516.34,571.34 508.0,573.57 496.54,578.86 487.47,583.54" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1339.94,527.32 1369.19,560.69 1368.2,580.53" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="797.32,100.65 811.87,112.03 837.15,111.59 851.56,124.46 867.88,139.75" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="733.48,249.08 742.29,262.77 759.74,254.38 769.63,260.49 777.27,261.78 787.21,266.92 786.49,285.98" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1056.77,957.28 1054.16,957.59 1050.15,961.23 1039.23,960.2 1027.85,960.84 1015.54,956.7 1010.19,955.51 1008.52,959.04 1011.63,965.35 1010.74,970.28 1000.35,973.52 1000.71,977.67 1002.1,984.04 1001.7,994.96 1003.28,1000.27" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1076.85,983.42 1081.14,985.58 1084.0,987.78 1086.66,988.0 1091.02,988.21" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="911.83,1174.67 910.73,1164.69 910.13,1161.41 914.44,1127.05 915.12,1106.9" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1133.59,1182.91 1139.6,1181.46 1145.81,1176.56 1152.49,1169.24 1158.79,1164.42 1177.39,1154.45 1191.65,1151.28 1214.87,1141.38" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1214.87,1141.38 1219.04,1141.78 1220.98,1142.9 1222.19,1147.9 1243.84,1172.08 1253.13,1176.65 1262.05,1174.21 1273.41,1164.13" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1232.58,1096.59 1229.88,1086.63 1227.11,1079.45 1227.59,1064.69 1228.44,1062.1 1227.63,1058.81 1230.44,1057.88 1234.36,1053.56" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1233.14,1104.87 1252.04,1104.21 1255.52,1108.39 1272.04,1106.4" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="425.24,389.22 418.32,393.08 416.71,397.08" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="447.29,442.86 451.29,452.38 454.36,459.91" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polygon points="800.93,243.64 806.16,236.55 808.14,238.1 804.27,241.25 803.59,245.8 805.86,251.48 806.03,253.47 803.52,251.35 801.69,247.85 800.93,243.64" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="1003.62,1195.55 1014.26,1197.38 1026.19,1197.31 1039.41,1194.36 1050.69,1183.32 1055.44,1169.99 1055.5,1169.12 1052.23,1167.75 1055.62,1166.23 1058.28,1159.15 1058.25,1153.38 1056.23,1146.76 1057.97,1134.88 1060.71,1120.01 1068.6,1109.86 1083.33,1094.71 1105.84,1090.69 1120.41,1094.2 1126.23,1097.13 1139.01,1098.2 1152.76,1097.12 1159.35,1095.42 1165.95,1091.56 1172.69,1083.73 1175.32,1077.18 1172.02,1068.12 1176.83,1073.07 1186.28,1072.56 1193.62,1069.05 1193.15,1064.52 1198.64,1070.32 1197.26,1072.86 1191.12,1073.15 1183.2,1075.64 1174.27,1088.89 1165.17,1095.66 1152.9,1099.34 1142.8,1101.4 1133.03,1101.28 1115.73,1099.47 1104.14,1096.69 1088.64,1097.36 1080.17,1102.6 1070.92,1114.01 1065.72,1119.47 1060.93,1134.64 1060.75,1146.12 1064.28,1147.32 1063.61,1161.73 1059.49,1167.81 1059.43,1172.54 1057.44,1181.2 1052.4,1190.7 1053.91,1194.39 1046.02,1196.77 1037.82,1198.09 1023.75,1201.68 1013.8,1200.74 992.29,1196.51 986.64,1194.5 972.52,1189.36 951.27,1179.8 942.05,1171.89 947.07,1173.03 955.7,1178.09 971.26,1186.27 981.08,1185.48 985.0,1190.26 996.78,1193.87" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polyline points="813.48,266.94 810.27,276.91 807.01,286.66 811.35,298.77 819.16,304.07 828.22,312.51 840.7,317.0 844.54,326.31 837.32,339.04 825.53,343.14 822.04,352.35 823.35,363.03 828.61,382.64 838.84,395.14 839.63,405.37 829.15,417.41 825.76,425.53 826.34,436.67 824.85,449.54 812.56,455.66 810.31,457.32" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="-205.76,-191.0 -207.9,-105.13 -180.71,-10.98 -128.87,47.1" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1076.85,983.42 1066.39,979.8 1061.27,974.72 1060.46,968.61 1059.29,963.41 1058.88,958.87" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="805.48,968.89 793.14,980.36 792.84,983.68 805.14,989.3" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="289.77,-151.88 260.95,-144.57 232.1,-136.82 214.04,-133.25 206.52,-132.58 176.86,-132.53 164.57,-122.75" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="164.57,-122.75 159.87,-118.24 154.36,-119.67" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1167.92,825.37 1164.94,867.13 1167.85,869.48" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1167.85,869.48 1169.63,871.38 1168.89,877.29" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1200.68,1084.63 1199.69,1080.78 1198.92,1073.83" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="929.88,1042.35 945.23,1038.4 949.99,1041.59 953.57,1047.42 954.1,1051.45 952.35,1056.18 949.19,1057.31" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="951.64,1049.36 949.79,1051.2 949.38,1052.04 950.45,1052.8 951.98,1055.42" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polygon points="165.45,887.15 166.21,888.8 152.42,904.38 143.96,910.58 155.39,897.17 158.84,892.95 165.45,887.15" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polyline points="-509.79,1106.28 -504.91,1095.51 -502.64,1079.28 -494.97,1064.55 -492.47,1055.71 -494.51,1049.25 -503.9,1037.14 -510.6,1027.58 -509.05,1023.85 -506.94,1022.2 -497.34,1020.52 -484.31,1022.64 -460.08,1021.48 -442.98,1016.15 -425.06,1005.92 -414.71,997.7 -391.87,980.67 -355.41,958.83 -341.84,955.02 -315.73,953.16 -260.86,953.58 -242.91,954.94 -222.8,957.17 -204.33,959.77 -167.1,971.04 -142.37,980.68 -117.18,992.08 -107.1,997.2" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polygon points="335.18,1095.5 336.04,1115.61 335.6,1121.47 338.41,1115.61 337.35,1094.41 335.86,1095.3" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="854.89,1042.33 854.1,1037.15 858.22,1031.38 863.33,1028.75 868.66,1023.43 869.22,1019.97 865.86,1022.72 861.83,1025.92 860.17,1026.13 851.49,1034.55 853.45,1047.77" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="1062.24,1036.27 1067.91,1040.85 1072.08,1046.01 1072.23,1040.97 1064.46,1036.18 1065.99,1033.65 1075.27,1030.64 1075.36,1025.55 1069.34,1018.29 1067.53,1013.6 1066.34,1007.66 1066.09,1014.89 1064.78,1018.47 1067.67,1019.45 1073.05,1027.05 1069.11,1030.5 1064.61,1032.43" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="937.3,1123.52 934.12,1130.76 933.22,1140.29 934.34,1155.41 936.04,1141.71 939.62,1125.05" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="951.64,1074.29 956.99,1075.92 962.45,1072.46 962.03,1070.09 961.01,1068.63 959.77,1071.67 954.28,1074.92" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="271.11,1047.1 277.02,1045.3 277.73,1044.09 275.96,1040.19 286.82,1037.68 291.39,1034.66 295.69,1031.3 300.85,1028.42 309.85,1027.01 317.42,1027.97 317.62,1029.83 307.32,1032.06 297.39,1034.55 284.25,1045.51 278.76,1049.19 275.08,1052.97 271.11,1047.1" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="266.42,1113.29 261.82,1120.55 260.2,1127.04 259.17,1142.54 257.63,1145.58 242.22,1149.7 231.99,1157.26 239.92,1150.13 244.88,1146.04 249.85,1143.87 257.4,1140.15 258.05,1130.3 257.53,1122.74 260.58,1117.45 266.42,1113.29" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="703.7,1000.77 709.6,996.59 718.7,993.63 730.18,989.84 741.53,985.75 748.38,984.5 748.67,988.58 752.95,993.03 760.64,999.78 778.22,1005.8 767.29,1004.34 763.62,1007.28 761.37,1014.46 757.56,1000.46 746.4,987.85 740.11,987.62 733.5,991.96 723.26,994.7 711.98,997.58 704.83,1002.44" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polyline points="805.65,465.28 802.97,466.95 801.27,466.33 790.79,452.75 785.88,451.65 781.8,456.6" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polygon points="-86.12,668.13 -93.41,678.95 -97.05,689.71 -98.81,708.31 -101.72,719.97 -98.07,715.5 -95.76,695.37 -93.89,684.97 -85.67,672.74 -86.12,668.13" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polyline points="528.96,680.36 554.61,677.57 563.9,666.45 596.24,661.74 625.54,662.37 651.91,656.35 704.04,649.07 761.03,652.98 792.0,654.46 856.99,657.13 862.31,667.84 875.59,677.82 880.9,690.88" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="1106.6,1157.66 1108.44,1163.77 1109.54,1165.81 1106.39,1169.02 1106.19,1171.33 1104.67,1175.72 1104.85,1178.51 1111.93,1180.46 1116.09,1180.43 1115.21,1182.16 1116.52,1187.2 1125.73,1187.75 1129.77,1183.75 1133.59,1182.91" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polygon points="445.63,-140.43 451.76,-153.13 452.65,-152.44 452.07,-151.61 447.15,-140.36 446.13,-140.31" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="328.25,1049.95 328.53,1050.63 328.61,1051.54 328.52,1053.21 328.61,1054.44 329.0,1055.52 331.17,1059.63 331.88,1060.34 333.68,1061.18 334.36,1061.66 334.85,1062.56 336.68,1067.04 336.66,1067.68 336.2,1068.2 335.21,1069.26 334.5,1070.61 334.23,1071.93 334.99,1084.11 334.9,1085.0 334.41,1085.56 333.5,1086.01 332.33,1086.27 335.84,1086.47 337.26,1086.32 336.64,1085.93 336.44,1085.26 335.66,1072.69 335.69,1071.71 336.05,1070.56 336.7,1069.55 337.67,1068.48 338.05,1067.63 338.12,1066.66 337.83,1065.83 335.51,1060.72 335.02,1060.21 333.07,1059.4 332.43,1058.93 330.26,1054.89 329.99,1054.1 329.95,1053.16 330.04,1051.21 329.9,1050.61 329.33,1049.38 328.25,1049.95" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="319.06,1031.86 324.5,1040.99 320.27,1031.07 319.06,1031.86" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="808.3,235.78 816.85,233.42 824.3,226.86 826.44,223.47 827.6,215.93 830.93,206.51 835.54,202.22 841.28,197.99 848.44,193.08 852.11,189.0 854.38,186.02 859.41,184.48 869.56,179.83 873.82,179.12 878.25,178.68 883.07,175.16 886.8,170.58 887.3,167.03 882.72,152.84 882.39,149.2 883.93,148.78 888.87,166.35 888.49,171.35 885.59,175.49 879.35,180.37 874.02,180.84 863.5,184.94 854.65,188.17 852.0,191.98 849.23,194.88 843.47,198.39 835.08,205.51 830.48,211.5 829.64,216.52 826.8,227.58 823.65,230.49 818.92,233.63 810.7,237.33 808.3,235.78" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="949.16,771.27 945.71,767.02 935.78,761.36 926.7,760.69 907.77,760.81 888.36,758.25 865.0,754.9 856.86,752.63 840.53,743.81 832.64,737.25 833.64,740.67 844.88,747.52 859.44,754.58 865.41,756.24 909.39,761.81 933.06,761.67 942.22,765.83 949.16,771.27" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polygon points="949.16,771.27 987.49,796.58 951.78,771.47" fill="#dbe7f0" stroke="#c3d6e4" stroke-width="0.7" vector-effect="non-scaling-stroke"/><polyline points="1059.7,1148.36 1068.71,1147.98 1075.05,1149.58 1078.6,1147.36 1083.38,1145.94 1089.33,1148.1 1095.44,1149.4 1103.17,1148.91 1105.27,1152.12" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="636.86,1021.46 655.73,1025.09 668.86,1023.47" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="701.83,956.8 702.35,971.89 700.23,977.91 697.35,984.3 696.69,991.88 698.23,999.09" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="616.69,974.67 617.73,977.05 618.85,979.94 618.88,980.68" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="609.74,941.26 610.09,943.04 610.56,946.35" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="858.97,658.12 914.87,655.6 955.34,661.15 1000.56,680.46" fill="none" stroke="#c7dae8" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g>
+  <g id="base-local-roads" class="lod-local-roads is-detailed">
+    <g><polygon points="783.19,330.96 781.09,331.79 780.72,332.99 783.59,340.25 787.45,346.34 788.09,347.35 790.93,351.34 795.43,348.49 797.98,352.03 799.23,351.2 802.34,356.28 806.44,353.76 805.39,340.7 805.01,335.94 803.51,334.74 797.74,332.8 791.3,331.27 786.81,330.8 783.19,330.96" fill="#e6efe4" stroke="#b9cfb5" stroke-width="0.9" vector-effect="non-scaling-stroke"/><polygon class="poly-19th" points="753.98,305.58 749.25,309.46 753.93,317.07 754.46,325.15 756.49,328.98 761.14,339.63 761.86,341.27 764.29,340.36 766.27,339.62 765.19,334.42 763.35,325.58 770.76,323.64 772.32,328.72 775.35,327.99 773.51,322.92 769.41,315.15 765.05,301.75 763.61,301.06 759.2,302.01 755.69,302.97 756.11,304.94 753.98,305.58" fill="#f1e4e0" stroke="#c44536" stroke-width="1.2" vector-effect="non-scaling-stroke"/><polygon points="699.74,262.34 717.33,266.8 715.79,270.63 714.38,276.91 713.41,282.97 712.59,282.97 709.43,280.63 706.67,280.22 702.67,278.04 697.15,274.57 696.76,274.32 699.74,262.34" fill="#e6edf3" stroke="#9bb3c7" stroke-width="0.9" vector-effect="non-scaling-stroke"/><polygon points="783.98,303.43 786.93,303.64 789.51,304.08 789.91,304.83 790.39,306.08 790.84,306.31 797.59,307.2 798.35,312.85 802.64,312.67 802.78,314.57 802.87,315.81 798.86,315.89 797.21,316.35 796.83,317.53 796.62,319.03 796.45,322.93 791.25,323.12 790.46,319.2 786.65,318.92 784.44,311.26 783.17,305.68 783.98,303.43" fill="#ece7e4" stroke="#b7a79e" stroke-width="0.9" vector-effect="non-scaling-stroke"/></g>
+    <g><polyline points="779.21,461.5 778.48,463.38 778.64,464.37 779.87,465.77 781.05,466.46 782.6,468.11 783.92,472.07 784.21,477.06 783.54,485.42 781.88,487.79 779.15,489.73 775.31,492.58 772.99,496.99 769.6,504.08 767.66,513.15 765.4,521.39 760.25,528.18 759.0,529.61 753.65,535.7 753.14,540.44 757.36,547.24 763.54,553.73 763.56,556.61 761.7,557.96 751.8,558.88 747.27,562.07 745.62,567.74 744.38,578.24 743.43,583.17 741.09,592.15 739.75,612.85 739.68,613.22 739.01,616.4 738.09,618.98 736.13,621.19 733.81,622.89 730.36,624.08 723.15,625.78 710.38,630.1 700.67,634.92" fill="none" stroke="#bdd5e6" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="748.82,505.53 747.58,511.82 747.12,516.04 751.6,524.33 753.87,525.95" fill="none" stroke="#bdd5e6" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="733.48,249.08 736.37,254.59 742.29,262.77 749.5,266.58 759.74,254.38 765.67,257.98 769.63,260.49 774.39,260.28 777.27,261.78 783.56,266.1 787.21,266.92 786.86,276.14 786.49,285.98 807.01,286.66" fill="none" stroke="#bdd5e6" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="813.48,266.94 812.27,270.66 810.27,276.91 807.88,282.35 807.01,286.66 808.98,295.25 811.35,298.77 815.04,302.52 819.16,304.07 822.15,306.64 828.22,312.51 836.16,314.16 840.7,317.0 843.58,321.02 844.54,326.31 842.79,334.06 837.32,339.04 830.23,340.43 825.53,343.14 822.93,347.19 822.04,352.35 822.1,356.24 823.35,363.03 825.38,378.26 828.61,382.64 833.79,388.83 838.84,395.14 840.34,400.61 839.63,405.37 836.32,410.94 829.15,417.41 826.03,422.66 825.76,425.53 826.32,429.31 826.34,436.67 826.47,445.56 824.85,449.54 820.4,453.1 812.56,455.66 811.26,456.11 810.31,457.32 805.65,465.28" fill="none" stroke="#bdd5e6" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="805.65,465.28 804.49,466.4 802.97,466.95 801.94,466.73 801.27,466.33 797.3,460.52 790.79,452.75 788.27,451.51 785.88,451.65 784.25,452.49 781.8,456.6 780.97,458.15" fill="none" stroke="#bdd5e6" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="780.97,458.15 779.21,461.5" fill="none" stroke="#bdd5e6" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g>
+    <g><polyline points="780.72,429.55 783.16,430.25 784.57,430.56 786.09,430.83 788.84,431.15 791.31,431.41 795.66,431.86 801.08,432.38 804.5,432.66" fill="none" stroke="#e7eaef" stroke-width="1.0" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="814.41,429.75 813.57,430.16 812.96,430.43 812.59,430.55 811.83,430.68 810.89,430.65 807.33,430.53" fill="none" stroke="#e7eaef" stroke-width="1.0" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="811.46,384.25 783.99,383.28" fill="none" stroke="#e7eaef" stroke-width="1.0" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="807.22,432.84 809.12,432.99 810.49,433.07 811.07,433.14 811.69,433.26 812.54,433.53 813.03,433.76 813.16,433.82 813.66,434.18 814.39,434.74" fill="none" stroke="#e7eaef" stroke-width="1.0" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="807.33,430.53 804.84,430.42" fill="none" stroke="#e7eaef" stroke-width="1.0" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="652.24,427.84 652.92,427.83 655.79,427.77 660.91,427.69 663.76,427.64 665.96,427.63 666.79,427.63 667.33,427.63 668.38,427.64 669.48,427.64 672.43,427.68 674.51,427.72 676.26,427.75 678.75,427.79 680.47,427.81 682.17,427.87 683.56,427.91 687.22,427.97 691.35,427.95 695.09,427.92 703.65,427.8 710.99,427.66 715.97,427.51 718.33,427.45 725.87,427.24 730.68,427.07 731.44,427.06 735.02,426.98 739.48,426.87 741.35,426.85 742.36,426.84" fill="none" stroke="#e7eaef" stroke-width="1.0" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="804.5,432.66 807.22,432.84" fill="none" stroke="#e7eaef" stroke-width="1.0" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="804.84,430.42 803.2,430.31 801.07,430.15 798.54,429.91 796.49,429.67 794.7,429.46 792.36,429.18 789.91,428.9 788.11,428.73 786.79,428.59 785.85,428.52 784.88,428.49 783.72,428.53 780.99,428.69" fill="none" stroke="#e7eaef" stroke-width="1.0" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="742.26,424.57 741.35,424.56 740.39,424.56 738.91,424.57 733.91,424.68 730.86,424.76 728.97,424.81 725.89,424.9 723.68,424.94 719.19,425.07 717.22,425.14 716.4,425.15 711.1,425.26 704.85,425.38 701.91,425.44 700.0,425.48 697.08,425.53 694.01,425.57 689.82,425.58 688.94,425.58 687.96,425.57 686.39,425.53 684.6,425.49 680.85,425.41 678.28,425.35 676.41,425.31 673.8,425.25 670.78,425.22 668.72,425.23 665.35,425.23 661.21,425.3 655.38,425.42 652.46,425.48 646.5,425.63 644.3,425.69 643.86,425.7 642.43,425.74 641.63,425.82 640.75,425.98 640.13,426.17 638.9,426.67" fill="none" stroke="#e7eaef" stroke-width="1.0" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="742.36,426.84 743.34,426.85 743.7,426.86" fill="none" stroke="#e7eaef" stroke-width="1.0" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="721.59,265.45 722.68,265.86 723.21,266.09 727.31,267.65 730.99,268.6 733.29,270.06 743.67,279.54" fill="none" stroke="#e7eaef" stroke-width="1.0" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="754.46,408.74 746.41,408.25" fill="none" stroke="#e7eaef" stroke-width="1.0" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g>
+    <g><polyline points="798.85,261.32 799.26,264.53 799.62,267.74 799.9,270.03 800.11,272.47 800.18,273.97 800.4,278.3" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="815.91,499.96 816.01,495.07 815.97,491.15 815.97,487.77 816.13,479.41 816.2,475.42 816.2,471.58 816.32,467.48" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="815.13,411.43 814.96,408.43 814.86,405.67 814.74,402.01" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="815.04,500.1 814.95,504.43 814.88,507.14 814.82,508.01 814.7,509.8 814.53,512.11 814.27,514.02 813.97,517.63" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="814.39,411.42 814.67,414.18 815.01,417.99 815.52,423.58 815.88,427.64 816.01,429.02 816.11,430.15 816.22,431.63 816.24,432.99 816.24,434.62 816.2,437.86 816.14,441.34 816.02,447.48 815.98,450.22 815.93,452.94 815.88,455.48 815.85,457.86 815.81,460.1 815.77,463.16 815.71,465.85 815.65,468.51" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="721.86,303.33 725.25,301.8" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="841.05,433.15 832.54,432.72 823.67,432.24 817.85,431.96 814.56,431.76 810.91,431.59 808.09,431.42 804.49,431.2 801.91,431.0 799.14,430.72 796.17,430.4" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="796.12,431.11 799.25,431.44 803.16,431.82 805.3,431.98 807.23,432.08 810.78,432.26 818.4,432.64 825.22,433.03 837.13,433.67 841.0,433.88" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="841.0,433.88 846.84,434.2 853.21,434.53 854.78,434.85" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="796.17,430.4 787.43,429.46 780.99,428.69" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="879.15,436.83 880.18,436.95 881.52,437.07 883.16,437.17 886.4,437.34 890.83,437.54 894.81,437.72" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="744.82,425.38 742.32,425.33 740.55,425.35 738.29,425.39 734.43,425.47 730.87,425.56 725.9,425.69 717.23,425.92 702.46,426.26 696.09,426.38 694.03,426.4 689.79,426.45 688.01,426.46 685.84,426.46 683.9,426.41 681.81,426.35 679.8,426.28 677.35,426.22 674.6,426.15 672.16,426.09 669.3,426.06 666.67,426.04 664.29,426.03 646.54,426.45 643.88,426.53 638.9,426.67" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="743.73,426.04 745.06,426.07 746.22,426.12 749.16,426.29 753.69,426.67 756.43,426.94 759.46,427.21 767.46,428.03 770.74,428.39 773.94,428.72 776.65,429.0 778.82,429.28 780.72,429.55" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="871.81,434.25 864.56,433.96 854.35,433.42" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="802.43,278.01 802.19,272.0 802.11,270.5 802.0,268.35 801.89,266.8 801.72,265.06 801.21,260.64 800.95,258.4 800.17,252.67" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="871.8,435.65 874.1,435.87 875.06,435.98 875.9,436.12 876.89,436.33 879.15,436.83" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="725.25,301.8 727.01,301.05 729.02,300.29 729.94,299.83 730.39,299.56" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="806.91,313.27 806.74,311.89 806.67,311.28" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="808.54,329.35 808.44,327.97 808.03,323.01 807.68,319.52 806.91,313.27" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="804.89,313.49 804.96,314.09 805.41,317.56 805.62,319.95 806.07,324.83 806.26,326.72 807.12,334.9" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="730.8,298.07 729.51,298.75 728.68,299.19 725.88,300.32 724.37,300.92" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="796.1,247.4 796.2,248.56 796.41,250.48 796.78,253.9 797.03,256.33 797.37,258.94 797.54,260.27 797.96,263.57 798.6,267.47 798.88,269.44 798.98,270.1 799.59,273.65 800.4,278.3" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="894.81,437.72 902.67,438.05" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="909.5,437.97 915.28,438.16 919.21,438.31" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="902.67,438.05 903.92,438.09 905.17,438.08 906.43,438.08 907.89,438.05 909.5,437.97" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="810.95,377.32 811.46,384.25" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="812.21,392.74 812.74,395.83 812.99,397.44 813.28,399.9 813.99,406.91 814.39,411.42" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="780.99,428.69 776.4,428.15 772.65,427.77 770.9,427.6 765.68,427.11 758.49,426.33" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="758.49,426.33 754.06,425.92 752.23,425.79 749.48,425.57 747.28,425.45 744.82,425.38" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="732.23,298.57 733.62,297.47 734.37,296.79 735.06,296.14 736.22,294.96 737.58,293.46 738.52,292.1 739.29,290.65 740.03,288.96 740.72,287.26 741.35,285.54 742.19,283.7 743.05,282.1 744.2,280.52 745.29,279.17 746.2,278.09 747.53,276.6 749.05,274.99 751.52,272.26 751.87,271.87 752.87,270.62 753.37,269.99 753.72,269.57 754.44,268.57 754.73,268.16 754.98,267.81 756.11,266.05 758.14,263.04 760.12,260.07 761.79,257.56 764.18,254.04 765.08,252.72 765.91,251.49 767.35,249.4 767.7,248.98 768.03,248.66 768.42,248.36 768.82,248.14 769.25,247.98 769.74,247.85 770.41,247.84 775.74,247.85 778.93,247.94" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="639.66,427.37 642.63,427.31 647.28,427.14 654.6,427.0 658.41,426.95 665.21,426.87 666.86,426.87 669.74,426.89 672.6,426.91 674.71,426.95 676.63,426.98 679.07,427.04 681.76,427.11 683.43,427.15 685.22,427.16 690.87,427.17 696.35,427.12 702.8,427.01 709.96,426.85 725.57,426.44 729.18,426.34 735.6,426.16 737.79,426.1 739.55,426.07 741.22,426.05 742.44,426.04 743.73,426.04" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="814.74,402.01 814.63,400.16 814.51,397.17 814.39,395.64 814.23,393.64 813.91,390.84 813.74,389.47" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="802.43,278.01 801.4,271.91 801.29,271.15 801.12,269.98 800.96,268.61 800.11,261.17" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="800.4,278.3 800.76,281.17 801.82,289.39 802.19,292.28 802.27,292.91 802.65,295.93 803.09,299.38 803.63,303.39 804.37,309.37 804.65,311.35 804.69,311.64" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="813.97,517.63 813.86,521.11 813.81,527.1 813.77,530.51 813.75,532.3 813.73,534.6 813.61,540.23 813.55,542.3" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="816.98,511.81 816.92,510.21 816.91,509.3 816.86,508.45 816.96,505.58 817.07,501.26 817.17,496.42 817.38,491.34 817.54,487.97" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="854.78,434.85 859.98,434.95 863.2,435.18 871.8,435.65" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="919.21,438.31 925.97,438.56 935.65,438.96 936.69,439.01 937.59,439.06 937.82,439.08 938.19,439.11 938.92,439.16 940.06,439.25" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="816.32,467.48 816.36,465.05 816.45,462.03 816.54,458.15 816.58,455.71 816.64,452.69 816.69,449.21 816.75,444.29 816.8,441.26 816.92,435.97 816.96,434.23 816.94,432.7 816.84,430.97 816.71,429.53 816.45,426.4 816.08,422.41 815.5,415.44 815.13,411.43" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="815.65,468.51 815.52,474.97 815.4,481.22 815.33,485.91 815.28,489.15 815.04,500.1" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="854.35,433.42 852.73,433.74 850.6,433.58 848.32,433.52 845.54,433.4 841.05,433.15" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="813.74,389.47 813.6,388.41 813.28,386.13 812.88,383.51 812.59,380.67 811.35,365.87" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="780.72,429.55 784.07,429.81 787.84,430.2 790.79,430.55 793.75,430.87 796.12,431.11" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="804.69,311.64 804.89,313.49" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="806.67,311.28 806.38,309.14 805.71,303.32 805.54,302.0 804.95,297.6 804.06,290.34 803.87,288.79 803.37,285.14 803.15,283.44 802.43,278.01" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="811.46,384.25 811.76,389.16 811.88,390.27 811.96,390.98 812.21,392.74" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="815.95,518.85 816.98,511.81" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="724.37,300.92 722.95,301.47 721.33,302.18" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="778.98,247.26 772.77,247.17 771.47,247.12 770.5,247.09 769.92,247.1 769.23,247.17 768.59,247.31 768.13,247.51 767.61,247.84 767.17,248.16 766.76,248.57 766.43,248.98 765.85,249.83 763.63,253.14 760.55,257.68 760.18,258.23 757.08,262.75 756.89,263.03 754.99,265.84 754.54,266.48 753.45,268.04 752.57,269.22 750.97,271.16 750.64,271.55 750.24,272.0 748.44,274.0 745.19,277.75 744.06,279.04 743.67,279.54 742.92,280.52 742.15,281.68 741.41,282.89 740.85,284.02 740.12,285.61 739.58,286.97 738.66,289.5 737.92,291.19 737.36,292.13 736.22,293.56 735.09,294.7 733.36,296.23 732.87,296.58 730.8,298.07" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="937.32,436.67 926.65,436.12 923.44,436.0 919.39,435.84 917.4,435.74 915.19,435.63 912.62,435.47 910.45,435.31 908.18,435.14 905.96,434.98 903.56,434.83 900.92,434.7 898.45,434.59 894.76,434.42 890.64,434.24 886.84,434.02 885.96,433.97 884.93,433.91 882.92,433.79 881.07,433.73 879.11,433.82" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="879.11,433.82 876.43,434.05 874.17,434.17 871.81,434.25" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="821.66,533.35 821.28,531.56 821.45,526.14 821.94,518.1 822.22,516.07 822.56,515.24 823.04,514.78" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="815.95,518.85 815.89,511.17 815.91,499.96" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="730.39,299.56 731.16,299.16 732.23,298.57" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="815.68,533.49 815.69,527.13 815.95,518.85" fill="none" stroke="#d5dae0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g>
+    <g><polyline points="779.24,331.09 781.33,330.89 784.0,330.66 787.31,330.51 788.83,330.49 790.33,330.52 791.55,330.68 791.87,330.75 792.64,330.93 793.94,331.3 797.76,332.36 804.73,334.27 807.12,334.9" fill="none" stroke="#537d99" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g>
+    <g><polyline points="802.19,292.28 801.61,293.91 801.34,294.49 800.93,294.98 800.52,295.37 799.91,295.68 799.41,295.84 798.64,295.85 790.23,295.48 788.35,295.42 786.24,295.32 783.16,295.15 781.64,295.14 779.48,295.35 777.44,295.67 765.29,298.9" fill="none" stroke="#2f5d7c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="765.48,299.88 777.48,296.62 780.08,296.18 782.82,295.94 784.09,296.0 786.55,296.16 790.58,296.27 798.64,296.64 799.8,296.73 800.18,296.76 800.58,296.85 801.16,297.13 801.54,297.39 801.94,297.84 803.09,299.38" fill="none" stroke="#2f5d7c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g>
+    <g><polyline points="756.93,425.48 755.78,420.35 755.49,419.08 755.44,418.85 754.95,416.48 754.71,415.05 754.61,414.43 754.44,413.46 754.3,412.39 754.26,411.29 754.31,410.23 754.46,408.74 755.92,407.49 760.11,404.18 770.1,396.08 773.4,393.44 777.29,390.26 778.65,389.09 780.78,387.24 781.92,386.12 782.72,385.17 783.99,383.28" fill="none" stroke="#c44536" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="725.25,301.8 727.17,301.58 728.23,301.51 729.28,301.51 729.98,301.53 730.62,301.59 732.04,301.8" fill="none" stroke="#c44536" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="765.29,298.9 752.53,302.03 751.42,302.31 746.41,303.63 744.6,304.08 743.14,304.24 741.75,304.2 740.38,303.91 738.98,303.39 737.66,302.6 736.39,301.87 735.74,301.5 734.95,301.05 734.3,300.67 733.79,300.2 733.35,299.66 733.1,299.42 732.62,298.95 732.23,298.57" fill="none" stroke="#c44536" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="765.29,298.9 765.48,299.88" fill="none" stroke="#c44536" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="765.48,299.88 767.22,306.19 767.82,308.12 768.42,310.06 768.64,310.76 769.14,312.17 769.55,313.33 770.11,314.67 770.84,316.32 771.79,318.21 772.52,319.5 773.97,322.04 779.24,331.09" fill="none" stroke="#c44536" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="779.24,331.09 780.68,334.73 782.47,338.79 783.52,341.14 784.54,342.9 785.72,344.8 787.15,346.87 795.15,358.01" fill="none" stroke="#c44536" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="783.99,383.28 784.37,382.05 784.47,381.09 784.57,379.94 784.98,374.49" fill="none" stroke="#c44536" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="732.23,298.57 730.8,298.07" fill="none" stroke="#c44536" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="732.04,301.8 733.1,301.95 734.18,302.18 735.02,302.47 735.87,302.81 737.08,303.44 738.17,304.06 739.04,304.5 739.94,304.81 741.02,305.07 742.03,305.22 743.06,305.27 744.07,305.17 745.27,304.94 747.13,304.45 752.17,303.16 765.48,299.88" fill="none" stroke="#c44536" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g>
+  </g>
+
+  <!-- ==================== LAYER 0: TODAY'S STREET REVEAL (GEOMETRY ONLY) ==================== -->
+  <g class="map-layer is-visible" id="layer-step0">
+    <circle cx="735.36" cy="300.66" r="3.1" fill="#c44536" stroke="#ffffff" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle cx="771.84" cy="297.53" r="3.0" fill="#2f5d7c" stroke="#ffffff" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle cx="788.16" cy="305.88" r="3.0" fill="#2f5d7c" stroke="#ffffff" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle cx="786.24" cy="331.98" r="2.9" fill="#2f5d7c" stroke="#ffffff" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle cx="773.76" cy="382.09" r="2.9" fill="#5e6873" stroke="#ffffff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- ==================== LAYER 1: 1932–1980s OLD CITY & EAST SUBURB (GEOMETRY ONLY) ==================== -->
+  <g class="map-layer" id="layer-step1">
+    <ellipse cx="378.24" cy="504.76" rx="122" ry="92" fill="#e4e8ee" fill-opacity="0.72" stroke="#b5bec9" stroke-width="1.2" stroke-dasharray="5,4" vector-effect="non-scaling-stroke"/>
+    <ellipse cx="757.36" cy="310.66" rx="86" ry="56" fill="#f2e6e2" fill-opacity="0.62" stroke="#c44536" stroke-width="1.1" stroke-dasharray="4,4" vector-effect="non-scaling-stroke"/>
+    <g><polyline points="725.25,301.8 727.17,301.58 728.23,301.51 729.28,301.51 729.98,301.53 730.62,301.59 732.04,301.8" fill="none" stroke="#c44536" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="765.29,298.9 752.53,302.03 751.42,302.31 746.41,303.63 744.6,304.08 743.14,304.24 741.75,304.2 740.38,303.91 738.98,303.39 737.66,302.6 736.39,301.87 735.74,301.5 734.95,301.05 734.3,300.67 733.79,300.2 733.35,299.66 733.1,299.42 732.62,298.95 732.23,298.57" fill="none" stroke="#c44536" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="765.29,298.9 765.48,299.88" fill="none" stroke="#c44536" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="765.48,299.88 767.22,306.19 767.82,308.12 768.42,310.06 768.64,310.76 769.14,312.17 769.55,313.33 770.11,314.67 770.84,316.32 771.79,318.21 772.52,319.5 773.97,322.04 779.24,331.09" fill="none" stroke="#c44536" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="732.23,298.57 730.8,298.07" fill="none" stroke="#c44536" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="732.04,301.8 733.1,301.95 734.18,302.18 735.02,302.47 735.87,302.81 737.08,303.44 738.17,304.06 739.04,304.5 739.94,304.81 741.02,305.07 742.03,305.22 743.06,305.27 744.07,305.17 745.27,304.94 747.13,304.45 752.17,303.16 765.48,299.88" fill="none" stroke="#c44536" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g>
+    <path class="draw-line" d="M 506.2,490.8 L 631.4,302.7" fill="none" stroke="#8c96a3" stroke-width="1.4" stroke-dasharray="4,4" vector-effect="non-scaling-stroke"/>
+    <circle cx="735.36" cy="300.66" r="7.5" fill="#c44536" stroke="#ffffff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- ==================== LAYER 2: 1978–1993 CITY-WIDE COMMUTE (GEOMETRY ONLY) ==================== -->
+  <g class="map-layer" id="layer-step2">
+    <path class="commute-arc" d="M 764.16,331.98 Q 536.6,237.0 309.12,388.35" fill="none" stroke="#c44536" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-red)" vector-effect="non-scaling-stroke"/>
+    <path class="commute-arc-flow" d="M 764.16,331.98 Q 536.6,237.0 309.12,388.35" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-dasharray="4,10" vector-effect="non-scaling-stroke"/>
+    <path class="commute-arc" d="M 764.16,331.98 Q 879.2,596.6 919.68,861.27" fill="none" stroke="#2f5d7c" stroke-width="2.2" stroke-dasharray="6,5" stroke-linecap="round" marker-end="url(#arrow-slate)" vector-effect="non-scaling-stroke"/>
+
+    <circle cx="764.16" cy="331.98" r="15" fill="#c44536" fill-opacity="0.18"/>
+    <circle cx="764.16" cy="331.98" r="8.5" fill="#c44536" stroke="#ffffff" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+
+    <circle cx="309.12" cy="388.35" r="14" fill="#2f5d7c" fill-opacity="0.16"/>
+    <circle cx="309.12" cy="388.35" r="8" fill="#2f5d7c" stroke="#ffffff" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+
+    <circle cx="381.12" cy="467.69" r="5.2" fill="#7d8792" stroke="#ffffff" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+
+    <circle cx="919.68" cy="861.27" r="14" fill="#2f5d7c" fill-opacity="0.15"/>
+    <circle cx="919.68" cy="861.27" r="8" fill="#2f5d7c" stroke="#ffffff" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+  </g>
+
+  <!-- ==================== LAYER 3: 1990s–TODAY SANDWICHED SEAM (GEOMETRY ONLY) ==================== -->
+  <g class="map-layer" id="layer-step3">
+    <path class="flow-dash" d="M 757.7,240.6 Q 749.7,262.6 743.4,286.7" fill="none" stroke="#c44536" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-red)" vector-effect="non-scaling-stroke"/>
+    <path class="flow-dash" d="M 791.7,240.6 Q 797.7,258.6 785.8,280.0" fill="none" stroke="#c44536" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-red)" vector-effect="non-scaling-stroke"/>
+    <circle cx="773.76" cy="295.96" r="5.2" fill="#2f5d7c" stroke="#ffffff" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+    <circle cx="773.76" cy="382.09" r="5.2" fill="#c44536" stroke="#ffffff" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>
+        <div class="map-labels" id="mapLabels" aria-hidden="true"></div>
+      </div>
+      <div class="map-footer">
+        <div class="scale-box">
+          <span class="scale-bar" id="scale-bar" style="width: 68px;"></span>
+          <span id="scale-label">约 500 米</span>
+        </div>
+        <span>底图 © OpenStreetMap</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="steps-col">
+    <!-- STEP 0 -->
+    <section class="step is-active" data-step="0" id="step-0">
+      <div class="step-index">01 / 04 · 眼前旧街与全国浪潮的错位</div>
+      <h2>音乐机构地址指向一条普通旧马路</h2>
+      <p>1980 到 1990 年代，广东曾是中国内地流行文化的重镇。亲历者回忆，广东生产的音像制品一度占去全国市场高达 80%，《涛声依旧》《轻轻地告诉你》《小芳》《大哥你好吗》从这里传遍全国。东北的毛宁、李春波，江西的杨钰莹，重庆的黄绮珊，大批外地年轻人当年都南下广州开启音乐事业。</p>
+      <p>可今天按地址去寻找那个时代留下的现场，走到跟前看到的却是一条满是 90 年代步梯楼、外挂电梯和拉货车的普通老街——水荫路。从主路拐进一两百米的旧围墙里，藏着<button class="note-trigger" type="button" aria-expanded="false" data-note="note-yards">三处院落</button>：广东歌舞剧院在这里拉起过内地第一支电声轻音乐队，广东现代舞团是中国内地首个专业现代舞团，中国唱片广州公司也在水荫四横路留有综合楼。沿主路折向西北端，坡上是 1932 年纪念上海淞沪抗战的仿古罗马风格陵园；往北过路口，便是紧挨着沙河服装批发市场的车流。</p>
+      <div class="note-panel" id="note-yards">
+        <strong>藏在支路里的三处门牌：</strong>水荫四横路 34 号为广东歌舞剧院文化大院（1969 年底移址沙河顶，1974 年建小剧场；据院团官网 1977 年在此成立内地第一支流行电子轻音乐队，据《广州日报》报道 1978 年在中山纪念堂首演）；水荫四横路 9 号为中国唱片广州公司综合楼（具体建成及早期各办公点分工年份公开档案未详）；水荫横路 13 号为 1992 年成立的内地首个专业现代舞团——广东现代舞团现驻地。
+      </div>
+      <p>这些面向全国的文化机构，当年为什么没有落在繁华商业区，反而和一座民国抗战陵园做起了邻居，后来又被旧住宅和货车夹在中间？</p>
+      <div class="note-hint">提示：继续下滑，地图会向西拉远，露出 1932 年的广州老城</div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="step" data-step="1" id="step-1">
+      <div class="step-index">02 / 04 · 1932–1980 年代的城市边缘</div>
+      <h2>把视野往西拉开：这里曾是老城东边四公里外的荒坡与猪场</h2>
+      <p>地图向西拉远，眼前的错位立刻有了来历。1932 年时，广州老城还收在西边的越秀和珠江北岸一带，水荫路所在的位置只是城东约四公里外的荒坡；紧挨道路北端的沙河顶，直到新中国成立初期仍是大片竹林和乱葬岗，上世纪五六十年代后期才陆续有居民落户。大型纪念陵园通常选在建成区以外——1932 年，十九路军淞沪抗日阵亡将士坟园在这片东郊山坡动工，同年修起<button class="note-trigger" type="button" aria-expanded="false" data-note="note-name">水荫路北段</button>（1986 年扩建后长约 753 米）。地名档案记载，因为下雨天容易积水、两旁种满树，这条路得名“水荫”。</p>
+      <div class="note-panel" id="note-name">
+        <strong>官方地名档案：</strong>《广州市地名保护目录（第二批）（征求意见稿）》（2023 年 8 月）第 117 条记载，水荫路北段（南起水荫横路、北止先烈东路）始建于 1932 年、1986 年扩建，长约 753 米、宽约 25 米；“水”指下雨天容易积水，“荫”指两旁种满树。（关于路名由来另有其他二手文献说法，此处采 2023 年官方地名保护目录口径。）
+      </div>
+      <p>几十年后，另一批需要大块空地的住户找上了这里。大型省级文艺院团既要排练厅、剧场，又要成片职工宿舍，老城里早已腾不出整块地盘。1969 年底，重组后的广东省歌舞团移址沙河顶，水荫路周边陆续聚集起省市文艺院团与演艺机构（此后，1992 年成立的广东现代舞团驻扎水荫横路，中国唱片广州公司也在水荫四横路留有综合楼）。一墙之外，直到八九十年代初仍连着广州军区空军后勤部农场和养猪场——据当年参与改建的开发商回忆，这里一度<button class="note-trigger" type="button" aria-expanded="false" data-note="note-barren">“地处偏僻，荒凉至极”</button>。</p>
+      <div class="note-panel" id="note-barren">
+        <strong>开发商回述：拆猪栏赌广州东扩：</strong>据广州欧美同学会网站对恒鑫集团行政总裁杨振鑫的专访，20 世纪 80 年代广州已出现商品房概念，但当时开发商大多只盯着老城区。创始人杨秋早年揣着在家乡靠磨薯粉、办油坊、购销土特产攒下的积蓄来到广州，看到连着空军后勤部农场和一大片养猪场、连天河东都还不见踪影的水荫路，判断广州城区必然东扩，于是与空军后勤部有关部门合作，陆续拆光那片猪栏，建起宿舍楼、商住楼与水荫路小区等，由此打下企业基础。（注：此段出自企业人物专访中杨振鑫对父亲创业经过的转述，属合作开发方视角。）
+      </div>
+      <p>正是这片安静的城郊单位围墙，在改革开放头几年成了新旧观念迎面相撞的前线。1980 年底，香港编舞家曹诚渊受邀带舞团到省歌舞团那间只有板凳的内部剧场交流，据他回忆，这是新中国成立后境外现代舞团到广州的首次完整表演；台前幕后那场<button class="note-trigger" type="button" aria-expanded="false" data-note="note-dance">摸黑溜进来看</button>的经历，正是当时体制内文艺工作者在旧禁令与新好奇之间试探的真实切面。</p>
+      <div class="note-panel" id="note-dance">
+        <strong>曹诚渊 1980 年底广州演出的完整经过（2022 年中国新闻网专访）：</strong>1979 年他在香港创建城市当代舞蹈团，1980 年底受邀到广州做内部交流、未对外售票。“我们在广东省歌舞团的内部剧场演出，观众席的座位还是板凳，开演前只有前排坐了人，后排观众寥寥落落。”演出开始、灯光转暗后，台下忽然黑压压挤满人——“那个剧场能容纳 600 人，估计当时来了 1000 人，过道都坐满了。但演出结束后，掌声稀稀拉拉的。灯光亮起，我们一看，怎么台下又没人了？”后来省歌舞团一位年轻编导偷偷告诉他，演出前有领导说现代舞是“西方的大毒草”；如今“大毒草”长到家门口，大家想亲眼见识，只好摸黑溜进来、在灯亮前赶紧散去。仅仅六七年后风向大变：1986 年广东舞蹈学校提议引进现代舞，1987 年内地首个现代舞大专班在广州开学；1992 年，内地首个专业现代舞团——广东实验现代舞团（今广东现代舞团，据官网现驻水荫横路 13 号）正式成立。
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" data-step="2" id="step-2">
+      <div class="step-index">03 / 04 · 1978–1993 年的双轨时代</div>
+      <h2>城郊大院与夜城茶座里的广东流行歌</h2>
+      <p>观念松动之外，真正把这片城郊大院推入全国流行音乐浪潮的，是改革开放初期横跨半座城的双轨运转。从 1978 年省歌舞团的紫罗兰轻音乐队登上中山纪念堂起步，广州的流行音乐开始走出大院。</p>
+      <p>白天，受过专业训练的乐手、词曲作者和编辑留在省歌舞团、广州话剧团等水荫路—沙河顶院团以及城中各大国营唱片机构里排练、上班、等分房。写出《涛声依旧》的陈小奇，大学毕业后加入中国唱片总公司广州分公司做戏曲编辑，最现实的动因之一就是“入职第二年有房子分”；1992 年，他在中唱广州牵头成立了国营唱片业第一家签约歌手企划部，签约甘萍、李春波、陈明、张萌萌四人，次年带队北上北京推介，掀起全国签约歌手热潮。</p>
+      <p>到了晚上，市场打开了另一扇门：1983 至 1984 年间广州音乐茶座增至 70 多间，大批院团乐手跨城五六公里去流花片区的东方宾馆音乐茶座<button class="note-trigger" type="button" aria-expanded="false" data-note="note-moonlight">“炒更”挣外快</button>；包括《涛声依旧》在内的许多金曲，其录唱与发行实际分散在珠江对岸的珠影白天鹅及城中多家唱片公司里，并不都在水荫路一条街上完成。</p>
+      <div class="note-panel" id="note-moonlight">
+        <strong>什么是音乐茶座与“炒更”：</strong>据 2025 年《广州日报》岭南文化讲座报道，1979 年东方宾馆音乐茶座由广交会期间开放转为全年开放，亲历者戴汉涛回忆 1981 年 8 月一个晚上曾卖出 796 张票，500 个座位的翠园宫加座后仍站满观众。早期演出阵容多来自省市专业文艺院团，业内称去茶座兼职演出为“炒更”；1983 年东方宾馆公开招聘组建了自己的轻音乐团，月薪开到 900 元。
+      </div>
+      <div class="contrast-chart" aria-label="1980年代初广州音乐从业者体制内外月薪对比">
+        <div class="contrast-chart-title">1980 年代初｜同城月薪对照（体制内编辑 vs 市场专职乐手）</div>
+        <div class="contrast-row">
+          <div class="contrast-meta">
+            <span class="contrast-label">体制内 · 国营唱片公司编辑固定月薪（陈小奇自述）</span>
+            <span class="contrast-val">约 50–60 元 / 月</span>
+          </div>
+          <div class="contrast-track"><div class="contrast-fill is-muted" style="width: 6.5%;"></div></div>
+        </div>
+        <div class="contrast-row">
+          <div class="contrast-meta">
+            <span class="contrast-label">市场 · 1983 年东方宾馆自建轻音乐团月薪</span>
+            <span class="contrast-val is-accent">900 元 / 月（约为前者 15–18 倍）</span>
+          </div>
+          <div class="contrast-track"><div class="contrast-fill is-accent" style="width: 100%;"></div></div>
+        </div>
+        <div class="contrast-extra">
+          <strong>单首稿费参照：</strong>据陈小奇自述，当时外面填一首歌词一般给 50 元（公司内最低 35 元），单首词费已接近一个月固定工资。
+        </div>
+        <div class="contrast-foot">来源：陈小奇 2018 年《新京报》专访；《广州日报》2025 年岭南文化讲座报道（系国营编辑与宾馆专职乐手跨岗位对照）。</div>
+      </div>
+      <p>白天靠城郊大院保底和分房，晚上靠市场变现——这种横跨半座城的双轨日常，撑起了广东流行音乐的兴盛期，也让水荫路成为那场全国浪潮背后最密集的专业人才池之一。</p>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step" data-step="3" id="step-3">
+      <div class="step-index">04 / 04 · 1990 年代至今的城市跨步</div>
+      <h2>两股大潮越过后的水荫路夹层</h2>
+      <p>90 年代中后期，两股大潮同时越过了水荫路。文化上，中国流行音乐的重心逐渐北移北京；空间上，广州的城区建设跨过水荫路继续东进，昔日不见踪影的天河东变得熙熙攘攘。曾经因为站在城边才接住陵园和文艺大院的这块地，失去了边缘区的空旷；又因为老院团、部队宿舍与村集体土地交错，没有被整体推平重建，最终夹在了西边的老城、北边的沙河服装批发市场和东边的新城区之间。</p>
+      <p>水荫路一带的部队猪栏陆续被拆除改建为宿舍与商住楼；道路中段盖起成片 7 至 9 层的 90 年代无电梯步梯楼，近几年陆续装上<button class="note-trigger" type="button" aria-expanded="false" data-note="note-elevator">外挂电梯</button>。北面紧挨的服装批发市场把密集车流灌进路口；全长约 419 米的水荫四横路，因交错着村集体物业、村民瓦房与国有土地，自 2007 年起<button class="note-trigger" type="button" aria-expanded="false" data-note="note-deadend">断头十余年</button>，直到 2023 年才全线打通。一条街之所以显得杂乱，恰恰因为广州九十年的几轮空间转身在这里层层相叠，谁也没有彻底抹掉谁。</p>
+      <div class="note-panel" id="note-elevator">
+        <strong>门牌提醒：</strong>越秀区“水荫路 34 号大院”是 90 年代步梯住宅小区，作为广州首个连片加梯试点，截至 2023 年 8 月报道时 42 个梯口已全部装完电梯；而约 800 米外天河区的“水荫四横路 34 号”才是广东歌舞剧院文化大院。
+      </div>
+      <div class="note-panel" id="note-deadend">
+        <strong>《南方都市报》2023 年 10 月报道：</strong>水荫四横路未通车前，从沙河顶新一街的广州京剧团大院驾车到广州大道中的天河职业高级中学，须向南绕行水荫路、进入广州大道后再北行掉头，全程 3.3 公里约 13 分钟；打通后两地道路距离仅 540 米，驾车约 1 分钟。
+      </div>
+    </section>
+  </div>
+</main>
+
+<section class="outro">
+  <div class="outro-kicker">档案边界</div>
+  <h2>档案之外：AI 查不到的另一半水荫路</h2>
+  <p>以上画面来自官方地名档案、机构沿革、报纸报道与知名亲历者的公开访谈。AI 只能读到现实世界中已经被记录、传播和数字化的那一小部分，而水荫路还有至少四类人的日常几乎没有留下检索记录：</p>
+  <ul class="missing-list">
+    <li><strong>早年沙河顶的老住户</strong>地名录只用“竹林、乱葬岗”五个字带过，没有记录早年在此谋生的普通人。</li>
+    <li><strong>八九十年代空军农场职工</strong>养猪场改建的故事只留存了合作企业视角，农场原有工人与家属的声音并未进入公开报道。</li>
+    <li><strong>未留名的夜场乐手与基层员工</strong>报道记住了台前歌手与知名词曲人，却极少记录大院录音技师与夜场伴奏乐手。</li>
+    <li><strong>沙河路口的搬运工与拆迁户</strong>每天塑造这条街声音与节奏的拉货人、档口小工和断头路拆迁户，几乎没有出现在文化史档案里。</li>
+  </ul>
+  <p>你站在街头亲眼看见和听到的生活，永远比任何数字化档案更完整。</p>
+  <div class="colophon">
+    空间底图基于 OpenStreetMap 实测路网与珠江矢量水系按等比例投影生成，具体机构点位依据公开地址标绘；史实与原话核验自《广州市地名保护名录（第一批）》《广州市地名保护目录（第二批）（征求意见稿）》、广东歌舞剧院与广东现代舞团官网、广东远东招标公告、广州欧美同学会网站人物专访、中国新闻社影视机构百科，以及《新京报》《广州日报》《羊城晚报》、羊城派（21 财经转载）、《南方都市报》《城市晚报》和中国新闻网原文存档。
+  </div>
+</section>
+  <section class="rc-wrap" aria-label="样本 C 文末评分">
+    <div class="rc-card" data-rate-bottom="C">
+      <div class="rc-head">
+        <strong>看完样本 C 了？顺手点一下</strong>
+        <span class="rc-sync-note" data-sync-note="C">与页首评分实时同步，自动带入总评</span>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">1. 读完情况（单选）</div>
+        <div class="rc-choice-grid"><button type="button" class="rc-choice" data-rate-read="C" data-val="quit">看开头就不想读</button><button type="button" class="rc-choice" data-rate-read="C" data-val="skim">跳着扫完了</button><button type="button" class="rc-choice" data-rate-read="C" data-val="smooth">顺畅读完了</button><button type="button" class="rc-choice" data-rate-read="C" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">2. 整体打分（1 分最差，5 分最好）</div>
+        <div class="rc-score-grid"><button type="button" class="rc-score-btn" data-rate-score="C" data-val="1"><span class="rc-score-num">1</span><span class="rc-score-hint">最差</span></button><button type="button" class="rc-score-btn" data-rate-score="C" data-val="2"><span class="rc-score-num">2</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="C" data-val="3"><span class="rc-score-num">3</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="C" data-val="4"><span class="rc-score-num">4</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="C" data-val="5"><span class="rc-score-num">5</span><span class="rc-score-hint">最好</span></button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">3. 最有感的点（可多选，也可不选）</div>
+        <div class="rc-tag-row"><button type="button" class="rc-tag" data-rate-tag="C" data-val="newfact">有以前不知道的新事实</button><button type="button" class="rc-tag" data-rate-tag="C" data-val="lookagain">下次路过会多看一眼</button><button type="button" class="rc-tag" data-rate-tag="C" data-val="visual">图表或结构一眼看懂</button><button type="button" class="rc-tag" data-rate-tag="C" data-val="curious">读完想继续追问别的问题</button><button type="button" class="rc-tag" data-rate-tag="C" data-val="generic">偏常见，平时一搜就有</button><button type="button" class="rc-tag" data-rate-tag="C" data-val="dense">读着有点累或太密</button></div>
+      </div>
+    </div>
+  </section>
+</div><div class="bb-panel" id="panel-D" data-panel="D" hidden>
+  <div class="rt-top-wrap">
+    <div class="rt-top-bar" data-rate-top="D">
+      <div class="rt-top-main">
+        <span class="rt-top-label">样本 D 评分 <small>（1最差–5最好，文末同步）</small></span>
+        <div class="rt-score-row" role="group" aria-label="样本 D 快速评分"><button type="button" class="rt-score-btn" data-rate-score="D" data-val="1" aria-label="给样本 D 打 1 分">1</button><button type="button" class="rt-score-btn" data-rate-score="D" data-val="2" aria-label="给样本 D 打 2 分">2</button><button type="button" class="rt-score-btn" data-rate-score="D" data-val="3" aria-label="给样本 D 打 3 分">3</button><button type="button" class="rt-score-btn" data-rate-score="D" data-val="4" aria-label="给样本 D 打 4 分">4</button><button type="button" class="rt-score-btn" data-rate-score="D" data-val="5" aria-label="给样本 D 打 5 分">5</button></div>
+        <button type="button" class="rt-more-btn" data-toggle-quick="D" aria-expanded="false">读完情况 ▾</button>
+      </div>
+      <div class="rt-quick-drawer" data-quick-drawer="D" hidden>
+        <div class="rt-drawer-title">中途划走也能直接点一下：</div>
+        <div class="rt-pill-row"><button type="button" class="rt-pill" data-rate-read="D" data-val="quit">看开头就不想读</button><button type="button" class="rt-pill" data-rate-read="D" data-val="skim">跳着扫完了</button><button type="button" class="rt-pill" data-rate-read="D" data-val="smooth">顺畅读完了</button><button type="button" class="rt-pill" data-rate-read="D" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+    </div>
+  </div>
+
+<article class="ba-article">
+  <header class="ba-hero">
+    <div class="ba-kicker">城市街道 · 3 分钟阅读</div>
+    <h1>广州水荫路的近百年叠加</h1>
+  </header>
+  <p>水荫路最值得了解的地方，是它曾经位于广州的城市边缘，却在将近一百年的时间里，先后承载了民国时期的国家纪念、新中国的文艺事业，以及改革开放后的商业浪潮。这三段历史至今仍然并排存在于你眼前的街道上。</p>
+
+  <h2>1930年代：广州东郊的纪念地</h2>
+  <p>水荫路始建于1932年。据广州市地名保护目录记载，这里过去雨天容易积水，道路两旁又种满树木，因此得名“水荫”。<span class="ba-cite">mzj.gz.gov.cn</span></p>
+  <p>十九路军明明是在上海抗日，陵园却建在广州，是因为这支军队的官兵大多是广东人。1933年，海外华侨出资修建陵园，让阵亡将士魂归故里。陵园采用古罗马式建筑风格，也体现了民国时期以西方纪念性建筑表达现代国家精神的尝试。附近的黄花岗、先烈路同样保留着这一时期的历史。<span class="ba-cite">service.dva.gd.gov.cn</span></p>
+
+  <h2>1950—1970年代：广州的文艺生产基地</h2>
+  <p>新中国成立后，一批专业文艺院团陆续在沙河顶、水荫路一带扎根。这里不仅有剧场，还有排练、创作、教学和办公场所，形成了一个不太为普通市民所知的艺术家聚集区。</p>
+  <p>到了改革开放时期，这些老文艺单位又成了引进新文化的窗口。广东歌舞剧院曾成立中国内地第一支流行电子轻音乐队“紫罗兰”。1987年，广东舞蹈学校与美国艺术机构合作开办现代舞实验班，1992年成立了中国第一个专业现代舞团。<span class="ba-cite">news.dayoo.com</span></p>
+  <p>很难从今天这些朴素的楼房外观想象，当年的广州曾经是中国流行音乐和现代舞的重要前沿。</p>
+
+  <h2>1980年代以后：服装贸易与城市东扩</h2>
+  <p>北边的沙河原本就有传统墟市。20世纪80年代，农贸市场逐渐发展为服装批发市场，借助交通条件、珠三角制衣产业和日益增长的全国消费需求，最终形成庞大的服装商圈。<span class="ba-cite">finance.sina.com.cn</span></p>
+  <p>与此同时，1985年，天河区从广州郊区划出成立，广州的城市中心不断东移。曾经的城郊地带逐渐被繁华城区包围。<span class="ba-cite">thnet.gov.cn</span></p>
+  <p><strong>这就是今天水荫路看起来有些杂乱、老旧，却拥有异常丰富的文化设施的原因。</strong>它不是一次性规划出来的街区，而是不同时代的城市功能逐渐叠加的结果。</p>
+  <p>你继续散步时，可以留意那些不起眼的单位大院、剧场招牌和老楼。北京的文艺史容易让人想到宏伟的文化建筑，而广州相当重要的一部分当代文化史，其实就藏在这样的普通街巷里。</p>
+</article>
+
+  <section class="rc-wrap" aria-label="样本 D 文末评分">
+    <div class="rc-card" data-rate-bottom="D">
+      <div class="rc-head">
+        <strong>看完样本 D 了？顺手点一下</strong>
+        <span class="rc-sync-note" data-sync-note="D">与页首评分实时同步，自动带入总评</span>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">1. 读完情况（单选）</div>
+        <div class="rc-choice-grid"><button type="button" class="rc-choice" data-rate-read="D" data-val="quit">看开头就不想读</button><button type="button" class="rc-choice" data-rate-read="D" data-val="skim">跳着扫完了</button><button type="button" class="rc-choice" data-rate-read="D" data-val="smooth">顺畅读完了</button><button type="button" class="rc-choice" data-rate-read="D" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">2. 整体打分（1 分最差，5 分最好）</div>
+        <div class="rc-score-grid"><button type="button" class="rc-score-btn" data-rate-score="D" data-val="1"><span class="rc-score-num">1</span><span class="rc-score-hint">最差</span></button><button type="button" class="rc-score-btn" data-rate-score="D" data-val="2"><span class="rc-score-num">2</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="D" data-val="3"><span class="rc-score-num">3</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="D" data-val="4"><span class="rc-score-num">4</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="D" data-val="5"><span class="rc-score-num">5</span><span class="rc-score-hint">最好</span></button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">3. 最有感的点（可多选，也可不选）</div>
+        <div class="rc-tag-row"><button type="button" class="rc-tag" data-rate-tag="D" data-val="newfact">有以前不知道的新事实</button><button type="button" class="rc-tag" data-rate-tag="D" data-val="lookagain">下次路过会多看一眼</button><button type="button" class="rc-tag" data-rate-tag="D" data-val="visual">图表或结构一眼看懂</button><button type="button" class="rc-tag" data-rate-tag="D" data-val="curious">读完想继续追问别的问题</button><button type="button" class="rc-tag" data-rate-tag="D" data-val="generic">偏常见，平时一搜就有</button><button type="button" class="rc-tag" data-rate-tag="D" data-val="dense">读着有点累或太密</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="bb-panel" id="panel-FB" data-panel="FB" hidden>
+  <section class="fb-wrap">
+    <h1>手指点一点，30 秒完成评价</h1>
+    <p class="fb-sub">不用写长段文字。每篇的评分已自动带入这里，再点一下排序和两个单选就能一键复制发回。</p>
+
+    <div class="fb-card">
+      <div class="fb-card-title">1. 各篇评分一览（漏评的可直接在此点分）</div>
+      <div class="fb-card-hint">1 分最差，5 分最好</div>
+      <div class="fb-sum-list" id="fbSumList"></div>
+    </div>
+
+    <div class="fb-card">
+      <div class="fb-card-title">2. 按喜欢程度从高到低排个序</div>
+      <div class="fb-card-hint">按「最喜欢 → 最不喜欢」依次点击编号，再点已选编号可取消</div>
+      <div class="fb-rank-btns" id="fbRankBtns"></div>
+      <div class="fb-rank-result" id="fbRankResult">还没排序，请依次点击上方编号</div>
+      <div class="fb-rank-tools">
+        <button type="button" class="fb-mini-btn" id="autoRankBtn">按我的打分自动填入</button>
+        <button type="button" class="fb-mini-btn" id="clearRankBtn">清空重排</button>
+      </div>
+    </div>
+
+    <div class="fb-card">
+      <div class="fb-card-title">3. 和平时自己搜索或问常用工具相比（单选）</div>
+      <div class="fb-opt-col" id="fbReplaceOpts">
+        <button type="button" class="fb-opt-btn" data-replace="same">差不多，平时直接搜一下或问常用工具就够了</button>
+        <button type="button" class="fb-opt-btn" data-replace="format">排版更顺眼，但内容本身没拉开太大差距</button>
+        <button type="button" class="fb-opt-btn" data-replace="distinct">有某一篇明显提供了平时很难问到的东西</button>
+      </div>
+      <div class="fb-subpick" id="fbDistinctPick" hidden>
+        <div class="fb-subpick-label">主要是哪一篇？（可多选）</div>
+        <div class="fb-chip-row" id="fbDistinctChips"></div>
+      </div>
+    </div>
+
+    <div class="fb-card">
+      <div class="fb-card-title">4. 读完后，有没有自己冒出想继续问下去的问题？（单选）</div>
+      <div class="fb-opt-col" id="fbCuriousOpts">
+        <button type="button" class="fb-opt-btn" data-curious="no">没有，看完就结束了</button>
+        <button type="button" class="fb-opt-btn" data-curious="yes">有，读完真的冒出了想再查一下的问题</button>
+      </div>
+      <div class="fb-subpick" id="fbCuriousPick" hidden>
+        <div class="fb-subpick-label">主要是哪一篇引发的？（可多选）</div>
+        <div class="fb-chip-row" id="fbCuriousChips"></div>
+      </div>
+    </div>
+
+    <div class="fb-card">
+      <div class="fb-card-title">5. 还有一句想随口补充的吗？（可完全不填）</div>
+      <input type="text" class="fb-note-input" id="fbNote" placeholder="可不填，例如哪一段最劝退或印象最深"/>
+    </div>
+
+    <div class="fb-card">
+      <div class="fb-card-title">打分表总结（实时生成，点按钮直接复制发回）</div>
+      <textarea class="fb-output" id="fbOutput" readonly></textarea>
+      <div class="fb-actions">
+        <button type="button" class="fb-btn" id="copyBtn">一键复制打分表总结</button>
+        <span class="fb-status" id="fbStatus"></span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="bb-bottom-nav" id="bottomNav">
+  <button type="button" class="bb-nav-btn" id="prevBtn">← 上一个样本</button>
+  <button type="button" class="bb-nav-btn" id="nextBtn">下一个样本 →</button>
+</div>
+
+<script>
+
+(function() {
+  const CAMERAS = {"0": {"vb": [656.2, 234.0, 228.0, 182.4], "badge": "01 / 04 · 眼前旧街与全国浪潮的错位", "caption": "今天的水荫路｜不到两公里内，旧围墙与跨时代空间贴身挤在一起"}, "1": {"vb": [245.0, 130.0, 690.0, 552.0], "badge": "02 / 04 · 1932–1980 年代的城市边缘", "caption": "镜头向西拉远｜1932 至 1980 年代，这里是老城东面约四公里外的城郊空地"}, "2": {"vb": [90.0, 120.0, 1020.0, 816.0], "badge": "03 / 04 · 1978–1993 年的双轨时代", "caption": "1978–1993 年｜白天在东郊大院上班，晚上跨城五六公里演出与录音"}, "3": {"vb": [579.2, 184.0, 376.0, 300.8], "badge": "04 / 04 · 1990 年代至今的城市跨步", "caption": "1990 年代至今｜城区越过这里东扩，昔日城郊被夹在老城、批发市场与新城之间"}};
+  const LABELS = [{"steps": [0], "x": 775.7, "y": 244.0, "anchor": "top-center", "dx": 0, "dy": -6, "title": "↑ 路口往北：沙河服装批发车流", "sub": "", "tone": "dashed-tag", "priority": 1}, {"steps": [0], "x": 735.36, "y": 300.66, "anchor": "center-right", "dx": -12, "dy": -2, "title": "1932 · 十九路军陵园", "sub": "纪念上海淞沪抗战的仿古罗马陵园", "tone": "accent", "priority": 1}, {"steps": [0], "x": 771.84, "y": 297.53, "anchor": "bottom-left", "dx": 6, "dy": -14, "title": "中国唱片大楼", "sub": "水荫四横路 9 号 · 中唱广州综合楼", "tone": "slate", "priority": 1}, {"steps": [0], "x": 788.16, "y": 305.88, "anchor": "top-left", "dx": 12, "dy": -4, "title": "广东歌舞剧院", "sub": "1977 紫罗兰 · 1980 香港现代舞团交流演出", "tone": "slate", "priority": 1}, {"steps": [0], "x": 786.24, "y": 331.98, "anchor": "top-left", "dx": 12, "dy": 6, "title": "广东现代舞团", "sub": "水荫横路 13 号 · 内地首个专业现代舞团", "tone": "slate", "priority": 1}, {"steps": [0], "x": 773.76, "y": 382.09, "anchor": "center-right", "dx": -12, "dy": 0, "title": "中段 90 年代步梯旧楼", "sub": "装满外挂电梯的普通街面", "tone": "ink", "priority": 1}, {"steps": [0], "x": 754.2, "y": 342.0, "anchor": "center-right", "dx": -8, "dy": 0, "title": "水荫路主路", "sub": "", "tone": "accent-subtle", "priority": 2}, {"steps": [0], "x": 794.0, "y": 356.0, "anchor": "top-left", "dx": 4, "dy": 14, "title": "东风公园", "sub": "", "tone": "park", "priority": 2}, {"steps": [1], "x": 378.24, "y": 504.76, "anchor": "center", "dx": 0, "dy": 8, "title": "1930 年代广州老城", "sub": "越秀 · 珠江北岸一带", "tone": "ink", "priority": 1}, {"steps": [1], "x": 540.0, "y": 356.0, "anchor": "bottom-right", "dx": -6, "dy": -4, "title": "城东约 4 公里外", "sub": "", "tone": "muted-pill", "priority": 1}, {"steps": [1], "x": 735.36, "y": 300.66, "anchor": "bottom-center", "dx": 8, "dy": -16, "title": "1932 · 十九路军陵园与水荫路北段", "sub": "同期辟建水荫路北段（1986 扩建后约 753 米）", "tone": "accent", "priority": 1}, {"steps": [1], "x": 755.36, "y": 368.0, "anchor": "top-center", "dx": 0, "dy": 4, "title": "1969 年底起：省级文艺大院陆续迁入东郊空地", "sub": "一墙之外直至八九十年代初仍连着空军农场与猪栏", "tone": "slate", "priority": 1}, {"steps": [1], "x": 560.0, "y": 652.0, "anchor": "center", "dx": 0, "dy": 0, "title": "珠 江", "sub": "", "tone": "river", "priority": 2}, {"steps": [2], "x": 536.6, "y": 256.0, "anchor": "bottom-center", "dx": 0, "dy": -10, "title": "约 5 公里｜晚上跨城去茶座「炒更」", "sub": "", "tone": "dashed-tag", "priority": 1}, {"steps": [2], "x": 764.16, "y": 331.98, "anchor": "top-left", "dx": 10, "dy": 4, "title": "东郊｜水荫路—沙河顶", "sub": "白天：文艺大院排练、上班", "tone": "accent", "priority": 1}, {"steps": [2], "x": 309.12, "y": 388.35, "anchor": "bottom-center", "dx": -36, "dy": -14, "title": "流花片区｜东方宾馆音乐茶座", "sub": "1979 全年开放 · 1983 乐队月薪可达 900 元", "tone": "slate", "priority": 1}, {"steps": [2], "x": 381.12, "y": 467.69, "anchor": "top-left", "dx": 10, "dy": -4, "title": "中山纪念堂（1978 轻音乐队首演）", "sub": "", "tone": "subtle", "priority": 2}, {"steps": [2], "x": 884.0, "y": 635.0, "anchor": "center-left", "dx": 14, "dy": 4, "title": "跨过珠江约 6 公里", "sub": "唱片录唱分散在全城", "tone": "slate", "priority": 2}, {"steps": [2], "x": 919.68, "y": 861.27, "anchor": "center-right", "dx": -14, "dy": -2, "title": "海珠｜珠江电影制片厂与白天鹅", "sub": "新港中路 354 号 · 重要唱片录唱据点之一", "tone": "slate", "priority": 1}, {"steps": [2], "x": 598.24, "y": 731.76, "anchor": "center", "dx": 0, "dy": 0, "title": "珠 江", "sub": "", "tone": "river", "priority": 2}, {"steps": [3], "x": 775.7, "y": 226.0, "anchor": "bottom-center", "dx": 0, "dy": 4, "title": "北侧：沙河服装批发街区", "sub": "", "tone": "dashed-tag", "priority": 1}, {"steps": [3], "x": 773.76, "y": 295.96, "anchor": "center-left", "dx": 12, "dy": 0, "title": "水荫四横路（约 419 米）", "sub": "村集体与国有用地交错，断头至 2023 通车", "tone": "slate", "priority": 1}, {"steps": [3], "x": 773.76, "y": 382.09, "anchor": "center-right", "dx": -12, "dy": 6, "title": "水荫路 34 号大院", "sub": "90 年代无电梯步梯楼 · 42 个梯口已连片加梯", "tone": "accent", "priority": 1}, {"steps": [3], "x": 595.0, "y": 315.0, "anchor": "center-left", "dx": 0, "dy": 0, "title": "← 西侧：越秀老城", "sub": "", "tone": "subtle", "priority": 2}, {"steps": [3], "x": 940.0, "y": 390.0, "anchor": "center-right", "dx": 0, "dy": 0, "title": "东/南侧：天河东方向 →", "sub": "", "tone": "subtle", "priority": 2}];
+  const METERS_PER_UNIT = 10.6629;
+
+  const svg = document.getElementById('story-map');
+  const mapCol = document.getElementById('mapCol');
+  const mapFrame = document.getElementById('mapFrame');
+  const labelsRoot = document.getElementById('mapLabels');
+  const badgeEl = document.getElementById('mapBadge');
+  const captionEl = document.getElementById('map-caption-text');
+  const scaleBar = document.getElementById('scale-bar');
+  const scaleLabel = document.getElementById('scale-label');
+  const progressFill = document.getElementById('progressFill');
+  const localRoads = document.getElementById('base-local-roads');
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const dots = Array.from(document.querySelectorAll('.step-dot'));
+  const layers = [0, 1, 2, 3].map(i => document.getElementById('layer-step' + i));
+
+  let currentVB = CAMERAS['0'].vb.slice();
+  let targetVB = CAMERAS['0'].vb.slice();
+  let animFrame = null;
+  let activeStep = -1;
+  let programmaticLockUntil = 0;
+
+  // Create screen-space HTML labels once
+  const labelEls = LABELS.map((item) => {
+    const el = document.createElement('div');
+    el.className = 'ml anc-' + item.anchor + ' tone-' + item.tone + ' prio-' + (item.priority || 1);
+    const inner = document.createElement('div');
+    inner.className = 'ml-inner';
+    const t = document.createElement('span');
+    t.className = 'ml-title';
+    t.textContent = item.title;
+    inner.appendChild(t);
+    if (item.sub) {
+      const s = document.createElement('span');
+      s.className = 'ml-sub';
+      s.textContent = item.sub;
+      inner.appendChild(s);
+    }
+    el.appendChild(inner);
+    labelsRoot.appendChild(el);
+    return { el, item };
+  });
+
+  function syncNarrowMode() {
+    const w = mapFrame.clientWidth || 500;
+    mapFrame.classList.toggle('is-narrow', w < 500);
+  }
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function updateScaleBar(scale) {
+    if (!scale || scale <= 0) return;
+    const metersPerPx = METERS_PER_UNIT / scale;
+    const candidates = [100, 200, 500, 1000, 2000, 3000];
+    let bestMeters = 500;
+    let bestPx = 60;
+    for (const m of candidates) {
+      const px = m / metersPerPx;
+      if (px >= 38 && px <= 112) {
+        bestMeters = m;
+        bestPx = px;
+        break;
+      }
+    }
+    scaleBar.style.width = Math.round(bestPx) + 'px';
+    scaleLabel.textContent = bestMeters >= 1000
+      ? '约 ' + (bestMeters / 1000) + ' 公里'
+      : '约 ' + bestMeters + ' 米';
+  }
+
+  // Exact preserveAspectRatio="xMidYMid meet" world-to-pixel projection + soft clamping
+  function positionLabels(vb) {
+    const rect = mapFrame.getBoundingClientRect();
+    const cw = rect.width;
+    const ch = rect.height;
+    if (!cw || !ch) return;
+
+    const [vx, vy, vw, vh] = vb;
+    const scale = Math.min(cw / vw, ch / vh);
+    const drawnW = vw * scale;
+    const drawnH = vh * scale;
+    const offX = (cw - drawnW) / 2;
+    const offY = (ch - drawnH) / 2;
+
+    updateScaleBar(scale);
+
+    const padX = 8;
+    const padY = 8;
+    const stepIdx = activeStep < 0 ? 0 : activeStep;
+
+    labelEls.forEach(({ el, item }) => {
+      const visible = item.steps.includes(stepIdx);
+      el.classList.toggle('hidden', !visible);
+      if (!visible) return;
+
+      const rawX = offX + (item.x - vx) * scale + (item.dx || 0);
+      const rawY = offY + (item.y - vy) * scale + (item.dy || 0);
+
+      const innerEl = el.firstElementChild || el;
+      const elW = innerEl.offsetWidth || el.offsetWidth || 110;
+      const elH = innerEl.offsetHeight || el.offsetHeight || 26;
+      let left = rawX;
+      let top = rawY;
+
+      let minX = left, maxX = left + elW;
+      if (item.anchor.includes('center') && !item.anchor.includes('left') && !item.anchor.includes('right')) {
+        minX = left - elW / 2; maxX = left + elW / 2;
+      } else if (item.anchor.includes('right')) {
+        minX = left - elW; maxX = left;
+      }
+      if (minX < padX) left += (padX - minX);
+      if (maxX > cw - padX) left -= (maxX - (cw - padX));
+
+      let minY = top, maxY = top + elH;
+      if (item.anchor.startsWith('bottom')) {
+        minY = top - elH; maxY = top;
+      } else if (item.anchor.startsWith('center')) {
+        minY = top - elH / 2; maxY = top + elH / 2;
+      }
+      if (minY < padY) top += (padY - minY);
+      if (maxY > ch - padY) top -= (maxY - (ch - padY));
+
+      el.style.left = left.toFixed(1) + 'px';
+      el.style.top = top.toFixed(1) + 'px';
+    });
+  }
+
+  function animateCamera(nextVB) {
+    if (animFrame) cancelAnimationFrame(animFrame);
+    const startVB = currentVB.slice();
+    targetVB = nextVB.slice();
+    const startTime = performance.now();
+    const duration = 760;
+
+    function tick(now) {
+      const raw = Math.min(1, (now - startTime) / duration);
+      const t = easeInOutCubic(raw);
+      for (let i = 0; i < 4; i++) {
+        currentVB[i] = startVB[i] + (targetVB[i] - startVB[i]) * t;
+      }
+      svg.setAttribute('viewBox', currentVB.map(v => v.toFixed(2)).join(' '));
+      positionLabels(currentVB);
+      if (raw < 1) {
+        animFrame = requestAnimationFrame(tick);
+      } else {
+        animFrame = null;
+      }
+    }
+    animFrame = requestAnimationFrame(tick);
+  }
+
+  function setStep(idx) {
+    if (idx === activeStep || idx < 0 || idx >= steps.length) return;
+    activeStep = idx;
+    const cfg = CAMERAS[String(idx)];
+    if (!cfg) return;
+
+    steps.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+    dots.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+    layers.forEach((el, i) => {
+      if (el) el.classList.toggle('is-visible', i === idx);
+    });
+
+    localRoads.classList.toggle('is-detailed', idx === 0 || idx === 3);
+    badgeEl.textContent = cfg.badge;
+    captionEl.textContent = cfg.caption;
+    progressFill.style.width = ((idx + 1) / steps.length * 100) + '%';
+
+    positionLabels(currentVB);
+    animateCamera(cfg.vb);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    if (Date.now() < programmaticLockUntil) return;
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = parseInt(entry.target.dataset.step, 10);
+        setStep(idx);
+      }
+    });
+  }, {
+    rootMargin: '-34% 0px -44% 0px',
+    threshold: 0.02
+  });
+  steps.forEach(s => observer.observe(s));
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const idx = parseInt(dot.dataset.goto, 10);
+      programmaticLockUntil = Date.now() + 850;
+      setStep(idx);
+      if (window.innerWidth <= 900) {
+        const stageH = mapCol ? mapCol.getBoundingClientRect().height : 340;
+        const y = steps[idx].getBoundingClientRect().top + window.scrollY - stageH - 14;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      } else {
+        steps[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+
+  document.querySelectorAll('.note-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.note;
+      const panel = document.getElementById(id);
+      if (!panel) return;
+      const willOpen = !panel.classList.contains('is-open');
+      panel.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    syncNarrowMode();
+    positionLabels(currentVB);
+  });
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => {
+      syncNarrowMode();
+      positionLabels(currentVB);
+    }).observe(mapFrame);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      syncNarrowMode();
+      positionLabels(currentVB);
+    });
+  }
+
+  syncNarrowMode();
+  setStep(0);
+})();
+
+</script>
+<script>
+(function() {
+  const READ_MAP = {
+    quit: '看开头就不想读',
+    skim: '跳着扫完了',
+    smooth: '顺畅读完了',
+    hooked: '很吸引人，一直读完',
+  };
+  const TAG_MAP = {
+    newfact: '有新事实',
+    lookagain: '下次路过会多看一眼',
+    visual: '图表/结构清晰',
+    curious: '想继续追问',
+    generic: '偏常见套话',
+    dense: '读着有点累',
+  };
+  const REPLACE_MAP = {
+    same: '差不多，平时搜/问常用工具就够了',
+    format: '排版更顺眼，但内容差距不大',
+    distinct: '有明显提供平时难问到的东西',
+  };
+  const CURIOUS_MAP = {
+    no: '没有',
+    yes: '有，冒出了想继续查的问题',
+  };
+
+  const allTabs = Array.from(document.querySelectorAll('.bb-tab'));
+  const allPanels = Array.from(document.querySelectorAll('.bb-panel'));
+  const params = new URLSearchParams(window.location.search);
+  const showParam = params.get('show');
+  let sampleKeys = ['A', 'B', 'C', 'D'];
+  if (showParam) {
+    const req = showParam.toUpperCase().split(',').map(s => s.trim()).filter(Boolean);
+    const valid = req.filter(k => ['A', 'B', 'C', 'D'].includes(k));
+    if (valid.length > 0) {
+      sampleKeys = valid;
+    }
+  }
+  const visibleKeys = [...sampleKeys, 'FB'];
+
+  allTabs.forEach(btn => {
+    if (!visibleKeys.includes(btn.dataset.tab)) {
+      btn.style.display = 'none';
+    }
+  });
+  const promptTitleEl = document.getElementById('promptSummaryTitle');
+  if (promptTitleEl) {
+    promptTitleEl.textContent = `共同提问（点击展开查看这 ${sampleKeys.length} 个版本回答的同一个问题）`;
+  }
+
+  const STORAGE_KEY = 'anon_eval_v2_' + encodeURIComponent('广州水荫路');
+  let state = {
+    ratings: {},
+    ranking: [],
+    replace: '',
+    distinctKeys: [],
+    curious: '',
+    curiousKeys: [],
+    note: '',
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      state = Object.assign(state, saved);
+    }
+  } catch (e) {}
+  sampleKeys.forEach(k => {
+    if (!state.ratings[k]) state.ratings[k] = { score: 0, read: '', tags: [] };
+  });
+  state.ranking = (state.ranking || []).filter(k => sampleKeys.includes(k));
+  state.distinctKeys = (state.distinctKeys || []).filter(k => sampleKeys.includes(k));
+  state.curiousKeys = (state.curiousKeys || []).filter(k => sampleKeys.includes(k));
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function renderSampleUI(k) {
+    const r = state.ratings[k] || { score: 0, read: '', tags: [] };
+    document.querySelectorAll(`[data-rate-score="${k}"]`).forEach(btn => {
+      btn.classList.toggle('is-selected', Number(btn.dataset.val) === r.score);
+    });
+    document.querySelectorAll(`[data-rate-read="${k}"]`).forEach(btn => {
+      btn.classList.toggle('is-selected', btn.dataset.val === r.read);
+    });
+    document.querySelectorAll(`[data-rate-tag="${k}"]`).forEach(btn => {
+      btn.classList.toggle('is-selected', (r.tags || []).includes(btn.dataset.val));
+    });
+    const badge = document.querySelector(`[data-tab-badge="${k}"]`);
+    if (badge) {
+      if (r.score > 0) {
+        badge.textContent = String(r.score);
+        badge.hidden = false;
+      } else if (r.read) {
+        badge.textContent = '✓';
+        badge.hidden = false;
+      } else {
+        badge.hidden = true;
+      }
+    }
+    const noteEl = document.querySelector(`[data-sync-note="${k}"]`);
+    if (noteEl) {
+      const parts = [];
+      if (r.score > 0) parts.push(`${r.score} 分`);
+      if (r.read && READ_MAP[r.read]) parts.push(READ_MAP[r.read]);
+      if (parts.length) {
+        noteEl.textContent = '已记下：' + parts.join(' · ');
+        noteEl.classList.add('is-done');
+      } else {
+        noteEl.textContent = '与页首评分实时同步，自动带入总评';
+        noteEl.classList.remove('is-done');
+      }
+    }
+  }
+
+  function buildSummaryText() {
+    const lines = [`【打分表总结｜广州水荫路】`];
+    sampleKeys.forEach(k => {
+      const r = state.ratings[k] || { score: 0, read: '', tags: [] };
+      const sc = r.score ? `${r.score}/5分` : '未打分';
+      const rd = r.read ? READ_MAP[r.read] : '未选读完情况';
+      const tg = (r.tags && r.tags.length) ? '｜' + r.tags.map(t => TAG_MAP[t] || t).join('、') : '';
+      lines.push(`样本${k}｜${sc}｜${rd}${tg}`);
+    });
+    const rankStr = state.ranking.length ? state.ranking.map(k => '样本' + k).join(' > ') : '未排序';
+    lines.push(`喜欢排序：${rankStr}`);
+    let repStr = state.replace ? REPLACE_MAP[state.replace] : '未选';
+    if (state.replace === 'distinct' && state.distinctKeys.length) {
+      repStr += '（' + state.distinctKeys.map(k => '样本' + k).join('、') + '）';
+    }
+    lines.push(`对比常用工具：${repStr}`);
+    let curStr = state.curious ? CURIOUS_MAP[state.curious] : '未选';
+    if (state.curious === 'yes' && state.curiousKeys.length) {
+      curStr += '（' + state.curiousKeys.map(k => '样本' + k).join('、') + '）';
+    }
+    lines.push(`冒出新问题：${curStr}`);
+    if (state.note && state.note.trim()) {
+      lines.push(`随口补充：${state.note.trim()}`);
+    }
+    return lines.join('\n');
+  }
+
+  function renderSummaryPanel() {
+    // 1. Score overview list (uniform two-row alignment)
+    const sumList = document.getElementById('fbSumList');
+    sumList.innerHTML = '';
+    sampleKeys.forEach(k => {
+      const r = state.ratings[k] || { score: 0, read: '', tags: [] };
+      const row = document.createElement('div');
+      row.className = 'fb-sum-row';
+      const readTxt = r.read ? READ_MAP[r.read] : '未选读完情况';
+      const tagsTxt = (r.tags && r.tags.length) ? ' · ' + r.tags.map(t => TAG_MAP[t] || t).join(' / ') : '';
+      row.innerHTML = `
+        <div class="fb-sum-top">
+          <div class="fb-sum-name">样本 ${k}</div>
+          <div class="rt-score-row">
+            ${[1,2,3,4,5].map(n => `<button type="button" class="rt-score-btn ${r.score === n ? 'is-selected' : ''}" data-sum-score="${k}" data-val="${n}">${n}</button>`).join('')}
+          </div>
+        </div>
+        <div class="fb-sum-meta">${readTxt}${tagsTxt}</div>
+      `;
+      sumList.appendChild(row);
+    });
+
+    // 2. Tap-to-rank buttons
+    const rankBtns = document.getElementById('fbRankBtns');
+    rankBtns.innerHTML = '';
+    sampleKeys.forEach(k => {
+      const idx = state.ranking.indexOf(k);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fb-rank-btn' + (idx >= 0 ? ' is-ranked' : '');
+      btn.dataset.rankKey = k;
+      btn.innerHTML = idx >= 0
+        ? `<span class="fb-rank-num">${idx + 1}</span>样本 ${k}`
+        : `样本 ${k}`;
+      rankBtns.appendChild(btn);
+    });
+    const rankRes = document.getElementById('fbRankResult');
+    if (state.ranking.length > 0) {
+      rankRes.textContent = '当前排序：' + state.ranking.map(k => '样本 ' + k).join('  >  ');
+    } else {
+      rankRes.textContent = '还没排序，按最喜欢到最不喜欢依次点击上方编号';
+    }
+
+    // 3. Replace options
+    document.querySelectorAll('#fbReplaceOpts .fb-opt-btn').forEach(btn => {
+      btn.classList.toggle('is-selected', btn.dataset.replace === state.replace);
+    });
+    const distWrap = document.getElementById('fbDistinctPick');
+    distWrap.hidden = state.replace !== 'distinct';
+    const distChips = document.getElementById('fbDistinctChips');
+    distChips.innerHTML = sampleKeys.map(k =>
+      `<button type="button" class="fb-chip ${state.distinctKeys.includes(k) ? 'is-selected' : ''}" data-distinct-key="${k}">样本 ${k}</button>`
+    ).join('');
+
+    // 4. Curious options
+    document.querySelectorAll('#fbCuriousOpts .fb-opt-btn').forEach(btn => {
+      btn.classList.toggle('is-selected', btn.dataset.curious === state.curious);
+    });
+    const curWrap = document.getElementById('fbCuriousPick');
+    curWrap.hidden = state.curious !== 'yes';
+    const curChips = document.getElementById('fbCuriousChips');
+    curChips.innerHTML = sampleKeys.map(k =>
+      `<button type="button" class="fb-chip ${state.curiousKeys.includes(k) ? 'is-selected' : ''}" data-curious-key="${k}">样本 ${k}</button>`
+    ).join('');
+
+    // 5. Optional note & live summary table preview
+    const noteInput = document.getElementById('fbNote');
+    if (noteInput.value !== state.note) noteInput.value = state.note || '';
+    const out = document.getElementById('fbOutput');
+    if (out) out.value = buildSummaryText();
+  }
+
+  function syncAll() {
+    sampleKeys.forEach(renderSampleUI);
+    renderSummaryPanel();
+    saveState();
+  }
+
+  // Event delegation for per-sample top & bottom controls
+  document.addEventListener('click', (e) => {
+    const scoreBtn = e.target.closest('[data-rate-score]');
+    if (scoreBtn) {
+      const k = scoreBtn.dataset.rateScore;
+      const val = Number(scoreBtn.dataset.val);
+      state.ratings[k].score = state.ratings[k].score === val ? 0 : val;
+      syncAll();
+      return;
+    }
+    const readBtn = e.target.closest('[data-rate-read]');
+    if (readBtn) {
+      const k = readBtn.dataset.rateRead;
+      const val = readBtn.dataset.val;
+      state.ratings[k].read = state.ratings[k].read === val ? '' : val;
+      syncAll();
+      return;
+    }
+    const tagBtn = e.target.closest('[data-rate-tag]');
+    if (tagBtn) {
+      const k = tagBtn.dataset.rateTag;
+      const val = tagBtn.dataset.val;
+      const tags = state.ratings[k].tags || [];
+      const idx = tags.indexOf(val);
+      if (idx >= 0) tags.splice(idx, 1);
+      else tags.push(val);
+      state.ratings[k].tags = tags;
+      syncAll();
+      return;
+    }
+    const toggleQuick = e.target.closest('[data-toggle-quick]');
+    if (toggleQuick) {
+      const k = toggleQuick.dataset.toggleQuick;
+      const drawer = document.querySelector(`[data-quick-drawer="${k}"]`);
+      if (drawer) {
+        const opening = drawer.hidden;
+        drawer.hidden = !opening;
+        toggleQuick.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        toggleQuick.textContent = opening ? '收起 ▴' : '读完情况 ▾';
+      }
+      return;
+    }
+    const sumScore = e.target.closest('[data-sum-score]');
+    if (sumScore) {
+      const k = sumScore.dataset.sumScore;
+      const val = Number(sumScore.dataset.val);
+      state.ratings[k].score = state.ratings[k].score === val ? 0 : val;
+      syncAll();
+      return;
+    }
+    const rankBtn = e.target.closest('[data-rank-key]');
+    if (rankBtn) {
+      const k = rankBtn.dataset.rankKey;
+      const idx = state.ranking.indexOf(k);
+      if (idx >= 0) state.ranking.splice(idx, 1);
+      else state.ranking.push(k);
+      syncAll();
+      return;
+    }
+    const repBtn = e.target.closest('[data-replace]');
+    if (repBtn) {
+      state.replace = repBtn.dataset.replace;
+      syncAll();
+      return;
+    }
+    const distChip = e.target.closest('[data-distinct-key]');
+    if (distChip) {
+      const k = distChip.dataset.distinctKey;
+      const idx = state.distinctKeys.indexOf(k);
+      if (idx >= 0) state.distinctKeys.splice(idx, 1);
+      else state.distinctKeys.push(k);
+      syncAll();
+      return;
+    }
+    const curBtn = e.target.closest('[data-curious]');
+    if (curBtn) {
+      state.curious = curBtn.dataset.curious;
+      syncAll();
+      return;
+    }
+    const curChip = e.target.closest('[data-curious-key]');
+    if (curChip) {
+      const k = curChip.dataset.curiousKey;
+      const idx = state.curiousKeys.indexOf(k);
+      if (idx >= 0) state.curiousKeys.splice(idx, 1);
+      else state.curiousKeys.push(k);
+      syncAll();
+      return;
+    }
+  });
+
+  document.getElementById('autoRankBtn').addEventListener('click', () => {
+    const scored = sampleKeys.filter(k => (state.ratings[k]?.score || 0) > 0);
+    if (!scored.length) {
+      document.getElementById('fbRankResult').textContent = '请先给至少一篇打分，或直接依次点击上方编号排序';
+      return;
+    }
+    scored.sort((a, b) => (state.ratings[b].score || 0) - (state.ratings[a].score || 0));
+    const unscored = sampleKeys.filter(k => !scored.includes(k));
+    state.ranking = [...scored, ...unscored];
+    syncAll();
+  });
+
+  document.getElementById('clearRankBtn').addEventListener('click', () => {
+    state.ranking = [];
+    syncAll();
+  });
+
+  document.getElementById('fbNote').addEventListener('input', (e) => {
+    state.note = e.target.value;
+    const out = document.getElementById('fbOutput');
+    if (out) out.value = buildSummaryText();
+    saveState();
+  });
+
+  let activeKey = visibleKeys[0];
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const bottomNav = document.getElementById('bottomNav');
+
+  function activate(key, scrollTop = true) {
+    if (!visibleKeys.includes(key)) key = visibleKeys[0];
+    activeKey = key;
+    allTabs.forEach(btn => {
+      const on = btn.dataset.tab === key;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    allPanels.forEach(p => {
+      p.hidden = p.dataset.panel !== key;
+    });
+    const idx = visibleKeys.indexOf(key);
+    if (key === 'FB') {
+      bottomNav.style.display = 'none';
+      renderSummaryPanel();
+    } else {
+      bottomNav.style.display = 'flex';
+      prevBtn.style.visibility = idx > 0 ? 'visible' : 'hidden';
+      const nextKey = visibleKeys[idx + 1];
+      nextBtn.textContent = nextKey === 'FB' ? '去总评提交 →' : `看下一个（样本 ${nextKey}）→`;
+    }
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new Event('resize'));
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 120);
+    });
+  }
+
+  allTabs.forEach(btn => btn.addEventListener('click', () => activate(btn.dataset.tab, true)));
+  prevBtn.addEventListener('click', () => {
+    const idx = visibleKeys.indexOf(activeKey);
+    if (idx > 0) activate(visibleKeys[idx - 1], true);
+  });
+  nextBtn.addEventListener('click', () => {
+    const idx = visibleKeys.indexOf(activeKey);
+    if (idx < visibleKeys.length - 1) activate(visibleKeys[idx + 1], true);
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const text = buildSummaryText();
+    const out = document.getElementById('fbOutput');
+    const st = document.getElementById('fbStatus');
+    out.value = text;
+    try {
+      await navigator.clipboard.writeText(text);
+      st.textContent = '已复制打分表总结，直接粘贴发回即可';
+    } catch (e) {
+      out.select();
+      st.textContent = '请长按或全选上方打分表复制发回';
+    }
+  });
+
+  syncAll();
+  activate(visibleKeys[0], false);
+})();
+</script>
+</body>
+</html>

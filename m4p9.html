@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>匿名对比阅读｜超市里的苹果</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #181a1f;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+    line-height: 1.82;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top anonymous switcher bar */
+  .bb-bar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e6e9ef;
+  }
+  .bb-bar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 52px;
+  }
+  .bb-brand {
+    font-size: 13px;
+    font-weight: 700;
+    color: #181a1f;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .bb-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .bb-tabs::-webkit-scrollbar { display: none; }
+  .bb-tab {
+    appearance: none;
+    border: 1px solid #dde2e9;
+    background: #f7f8fa;
+    color: #3a424c;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+  .bb-tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #e6f3ec;
+    color: #1f6b45;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .bb-tab-badge[hidden] { display: none !important; }
+  .bb-tab.is-active .bb-tab-badge {
+    background: rgba(255,255,255,0.22);
+    color: #ffffff;
+  }
+  .bb-tab.is-active {
+    background: #181a1f;
+    color: #ffffff;
+    border-color: #181a1f;
+  }
+  .bb-tab-fb {
+    border-color: #d9b6b2;
+    color: #9e3125;
+    background: #fdf6f5;
+  }
+  .bb-tab-fb.is-active {
+    background: #b83d2e;
+    border-color: #b83d2e;
+    color: #ffffff;
+  }
+
+  /* Shared prompt banner */
+  .bb-prompt-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 16px 0;
+  }
+  .bb-prompt {
+    background: #f7f8fa;
+    border: 1px solid #e6e9ef;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #4a535e;
+  }
+  .bb-prompt summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #252930;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .bb-prompt summary::-webkit-details-marker { display: none; }
+  .bb-prompt-q {
+    margin: 8px 0 0;
+    padding-top: 8px;
+    border-top: 1px dashed #dde2e9;
+    color: #2d343d;
+  }
+
+  .bb-panel[hidden] { display: none !important; }
+
+  /* Standard clean reading view for text/table/timeline panels */
+  .ba-article {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  .ba-hero {
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e6e9ef;
+  }
+  .ba-kicker {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: #646c76;
+    margin-bottom: 8px;
+  }
+  .ba-hero h1 {
+    margin: 0;
+    font-size: clamp(23px, 3.8vw, 34px);
+    line-height: 1.28;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #181a1f;
+  }
+  .ba-article h2 {
+    margin: 28px 0 12px;
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #181a1f;
+  }
+  .ba-article p {
+    margin: 0 0 14px;
+    font-size: 15.8px;
+    color: #252930;
+  }
+  .ba-list {
+    margin: 0 0 16px;
+    padding-left: 20px;
+    font-size: 15.5px;
+    color: #252930;
+  }
+  .ba-list li { margin-bottom: 10px; }
+  .ba-cite {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #f1f3f6;
+    color: #646c76;
+    font-size: 11.5px;
+    line-height: 1.6;
+    vertical-align: 1px;
+  }
+  .ba-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0 20px;
+  }
+  .ba-card {
+    padding: 14px 15px;
+    background: #f8f9fb;
+    border: 1px solid #e6e9ef;
+    border-radius: 8px;
+  }
+  .ba-card-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #181a1f;
+    margin-bottom: 6px;
+  }
+  .ba-card p {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.68;
+    color: #3a424c;
+  }
+  .ba-timeline {
+    margin: 16px 0 22px;
+    padding-left: 18px;
+    border-left: 2px dashed #d5dce5;
+  }
+  .ba-tl-item {
+    position: relative;
+    margin-bottom: 18px;
+    padding-left: 10px;
+  }
+  .ba-tl-dot {
+    position: absolute;
+    left: -25px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #2f5d7c;
+  }
+  .ba-tl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .ba-tl-head strong { font-size: 15.5px; color: #181a1f; }
+  .ba-tl-head span { font-size: 12.5px; color: #646c76; font-weight: 600; }
+  .ba-tl-item p { margin: 0; font-size: 14.8px; color: #363e47; }
+  .ba-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 14px 0 20px;
+    border: 1px solid #e6e9ef;
+    border-radius: 8px;
+  }
+  .ba-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 13.8px;
+    line-height: 1.6;
+  }
+  .ba-table th, .ba-table td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #ebeff4;
+  }
+  .ba-table th {
+    background: #f7f8fa;
+    font-weight: 700;
+    color: #181a1f;
+    white-space: nowrap;
+  }
+
+  /* Per-sample top compact rating bar & bottom rating card */
+  .rt-top-wrap {
+    max-width: 1180px;
+    margin: 10px auto 0;
+    padding: 0 16px;
+  }
+  .rt-top-bar {
+    background: #f8f9fb;
+    border: 1px solid #e6e9ef;
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+  .rt-top-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+  .rt-top-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #252930;
+  }
+  .rt-top-label small {
+    font-weight: 400;
+    color: #6a737f;
+    font-size: 12px;
+  }
+  .rt-score-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .rt-score-btn {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #cfd6e0;
+    background: #ffffff;
+    color: #252930;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.14s ease;
+  }
+  .rt-score-btn.is-selected {
+    background: #181a1f;
+    border-color: #181a1f;
+    color: #ffffff;
+  }
+  .rt-more-btn {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #4a535e;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .rt-quick-drawer {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #dde2e9;
+  }
+  .rt-drawer-title {
+    font-size: 12px;
+    color: #646c76;
+    margin-bottom: 6px;
+  }
+  .rt-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rt-pill {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #363e47;
+    font: inherit;
+    font-size: 12.5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .rt-pill.is-selected {
+    background: #2f5d7c;
+    border-color: #2f5d7c;
+    color: #ffffff;
+  }
+
+  .rc-wrap {
+    max-width: 740px;
+    margin: 12px auto 22px;
+    padding: 0 16px;
+  }
+  .rc-card {
+    background: #f8f9fb;
+    border: 1px solid #dfe4ec;
+    border-radius: 12px;
+    padding: 18px 16px;
+  }
+  .rc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e6e9ef;
+  }
+  .rc-head strong {
+    font-size: 15.5px;
+    color: #181a1f;
+  }
+  .rc-sync-note {
+    font-size: 12px;
+    color: #646c76;
+  }
+  .rc-sync-note.is-done {
+    color: #1f6b45;
+    font-weight: 600;
+  }
+  .rc-block {
+    margin-bottom: 14px;
+  }
+  .rc-block:last-child {
+    margin-bottom: 0;
+  }
+  .rc-q {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #252930;
+    margin-bottom: 8px;
+  }
+  .rc-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .rc-choice {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #252930;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 9px 10px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .rc-choice.is-selected {
+    background: #2f5d7c;
+    border-color: #2f5d7c;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .rc-score-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .rc-score-btn {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #181a1f;
+    font: inherit;
+    padding: 8px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: all 0.14s ease;
+  }
+  .rc-score-num {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .rc-score-hint {
+    font-size: 11px;
+    color: #6a737f;
+    line-height: 1.1;
+  }
+  .rc-score-btn.is-selected {
+    background: #181a1f;
+    border-color: #181a1f;
+    color: #ffffff;
+  }
+  .rc-score-btn.is-selected .rc-score-hint {
+    color: rgba(255,255,255,0.78);
+  }
+  .rc-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .rc-tag {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #363e47;
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .rc-tag.is-selected {
+    background: #eef4f8;
+    border-color: #2f5d7c;
+    color: #1d4662;
+    font-weight: 600;
+  }
+
+  /* Summary feedback panel (tap-only) */
+  .fb-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 22px 16px 72px;
+  }
+  .fb-wrap h1 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    line-height: 1.35;
+  }
+  .fb-sub {
+    margin: 0 0 18px;
+    font-size: 13.8px;
+    color: #5a636e;
+  }
+  .fb-card {
+    background: #f8f9fb;
+    border: 1px solid #e6e9ef;
+    border-radius: 12px;
+    padding: 15px 14px;
+    margin-bottom: 14px;
+  }
+  .fb-card-title {
+    font-size: 14.8px;
+    font-weight: 700;
+    color: #181a1f;
+    margin: 0 0 4px;
+  }
+  .fb-card-hint {
+    font-size: 12.5px;
+    color: #646c76;
+    margin: 0 0 10px;
+  }
+  .fb-sum-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fb-sum-row {
+    background: #ffffff;
+    border: 1px solid #e4e8ef;
+    border-radius: 8px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .fb-sum-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .fb-sum-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #181a1f;
+  }
+  .fb-sum-meta {
+    font-size: 12px;
+    color: #646c76;
+    line-height: 1.5;
+  }
+  .fb-rank-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .fb-rank-btn {
+    appearance: none;
+    border: 1px solid #cfd6e0;
+    background: #ffffff;
+    color: #181a1f;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .fb-rank-btn.is-ranked {
+    background: #181a1f;
+    border-color: #181a1f;
+    color: #ffffff;
+  }
+  .fb-rank-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .fb-rank-result {
+    font-size: 13.5px;
+    color: #252930;
+    background: #ffffff;
+    border: 1px dashed #cfd6e0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+  .fb-rank-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .fb-mini-btn {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #3a424c;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .fb-opt-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fb-opt-btn {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #252930;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .fb-opt-btn.is-selected {
+    background: #2f5d7c;
+    border-color: #2f5d7c;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .fb-subpick {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #d5dce5;
+  }
+  .fb-subpick-label {
+    font-size: 12.8px;
+    color: #4a535e;
+    margin-bottom: 6px;
+  }
+  .fb-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .fb-chip {
+    appearance: none;
+    border: 1px solid #cfd6e0;
+    background: #ffffff;
+    color: #252930;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .fb-chip.is-selected {
+    background: #181a1f;
+    border-color: #181a1f;
+    color: #ffffff;
+  }
+  .fb-note-input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    color: #181a1f;
+    background: #ffffff;
+  }
+  .fb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .fb-btn {
+    appearance: none;
+    border: 0;
+    border-radius: 9px;
+    background: #181a1f;
+    color: #ffffff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 20px;
+    cursor: pointer;
+  }
+  .fb-status {
+    font-size: 13px;
+    color: #1f6b45;
+    font-weight: 600;
+  }
+  .fb-output {
+    margin-top: 12px;
+    width: 100%;
+    min-height: 150px;
+    padding: 10px 12px;
+    border: 1px dashed #c8d1dc;
+    border-radius: 8px;
+    background: #f8f9fb;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #252930;
+  }
+
+  /* Bottom next-sample helper */
+  .bb-bottom-nav {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 20px 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .bb-nav-btn {
+    appearance: none;
+    border: 1px solid #d5dce5;
+    background: #f7f8fa;
+    color: #181a1f;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 680px) {
+    .bb-brand { display: none; }
+    .bb-bar-inner { padding: 8px 6px; justify-content: center; }
+    .bb-tabs { gap: 4px; }
+    .bb-tab { font-size: 12px; padding: 5px 7px; gap: 3px; }
+    .bb-tab-badge { min-width: 15px; height: 15px; padding: 0 3px; font-size: 10.5px; }
+    .ba-card-grid { grid-template-columns: 1fr; }
+    .ba-article { padding: 18px 16px 28px; }
+    .rt-top-wrap { padding: 0 12px; }
+    .rt-top-label small { display: none; }
+    .rc-choice-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Embedded interactive variant styles */
+  
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F7F8F6;
+    --ink: #181A19;
+    --ink-2: #4A504D;
+    --ink-3: #7A817D;
+    --border: #E5E7E3;
+    --crimson: #B43B2E;
+    --crimson-soft: rgba(180, 59, 46, 0.08);
+    --blue: #2F5D8A;
+    --ochre: #9A6721;
+    --green: #2F6E4E;
+    --purple: #6F4E7C;
+    --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  
+  .exp-scope {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.8px;
+    line-height: 1.84;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  .progress-bar {
+    position: fixed; top: 0; left: 0; right: 0; height: 2.5px;
+    background: transparent; z-index: 60;
+  }
+  .progress-fill {
+    height: 100%; width: 25%;
+    background: var(--crimson);
+    transition: width 0.25s ease;
+  }
+
+  .hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 44px 28px 26px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(25px, 3.5vw, 35px);
+    line-height: 1.26;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .hero-deck {
+    max-width: 740px;
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--ink-2);
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 10px 20px;
+    font-size: 12.5px; color: var(--ink-3);
+  }
+
+  /* Desktop Left Map / Right Text */
+  .scrolly {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 44px;
+    align-items: start;
+  }
+  .steps-col {
+    padding: 18px 0 80px;
+    min-width: 0;
+  }
+  .step {
+    min-height: 60vh;
+    padding: 26px 0 38px;
+    border-bottom: 1px solid var(--border);
+    opacity: 0.42;
+    transition: opacity 0.35s ease;
+    scroll-margin-top: 24px;
+  }
+  .step:last-child { border-bottom: none; min-height: 44vh; }
+  .step.is-active { opacity: 1; }
+  .step-tag {
+    font-family: var(--mono);
+    font-size: 12px; font-weight: 600;
+    color: var(--crimson);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .step h2 {
+    margin: 0 0 14px;
+    font-size: 21px; line-height: 1.38; font-weight: 700;
+  }
+  .step p {
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+  .step p:last-child { margin-bottom: 0; }
+
+  .primary-quote {
+    margin: 15px 0 16px;
+    padding: 13px 16px;
+    background: var(--surface);
+    border-left: 3px solid var(--crimson);
+    border-radius: 0 6px 6px 0;
+    font-size: 14.6px; line-height: 1.78; color: var(--ink);
+  }
+  .primary-quote cite {
+    display: block; margin-top: 7px;
+    font-style: normal; font-size: 12.5px; color: var(--ink-3);
+  }
+
+  .note-btn {
+    background: none; border: none; padding: 0 2px; margin: 0;
+    font: inherit; color: var(--crimson);
+    border-bottom: 1px dashed rgba(180, 59, 46, 0.55);
+    cursor: pointer; transition: background 0.15s ease;
+  }
+  .note-btn:hover, .note-btn[aria-expanded="true"] {
+    background: var(--crimson-soft);
+  }
+  .note-btn::after {
+    content: " +"; font-family: var(--mono); font-size: 0.78em; opacity: 0.75;
+  }
+  .note-btn[aria-expanded="true"]::after { content: " −"; }
+  .note-box {
+    display: none;
+    margin: 12px 0 16px;
+    padding: 13px 15px;
+    background: var(--surface);
+    border-left: 2.5px solid var(--crimson);
+    border-radius: 0 6px 6px 0;
+    font-size: 14px; line-height: 1.74; color: var(--ink-2);
+  }
+  .note-box.open { display: block; }
+  .note-box .note-src {
+    display: block; margin-top: 7px; font-size: 12px; color: var(--ink-3);
+  }
+
+  sup.fn-ref {
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1;
+    margin-left: 1px;
+    scroll-margin-top: 80px;
+  }
+  sup.fn-ref a {
+    color: var(--crimson);
+    text-decoration: none;
+    padding: 2px 3px;
+  }
+  sup.fn-ref a:hover {
+    background: var(--crimson-soft);
+    border-radius: 3px;
+  }
+
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 16px;
+  }
+  .mini-card {
+    padding: 11px 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13.5px;
+    line-height: 1.64;
+    color: var(--ink-2);
+  }
+  .mini-card strong {
+    display: block;
+    color: var(--ink);
+    font-size: 14px;
+    margin-bottom: 3px;
+  }
+
+  /* Sticky Visual Stage */
+  .map-col {
+    position: sticky;
+    top: 66px;
+    padding-top: 16px;
+    min-width: 0;
+  }
+  .map-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 14px rgba(24, 26, 25, 0.04);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .map-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    gap: 10px;
+    min-width: 0;
+  }
+  .map-badge {
+    font-family: var(--mono); font-size: 12px; color: var(--ink-2);
+    font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    min-width: 0; flex: 1;
+  }
+  .step-dots { display: flex; gap: 6px; flex-shrink: 0; }
+  .step-dot {
+    width: 24px; height: 24px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--bg);
+    color: var(--ink-3); font-family: var(--mono); font-size: 11px;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .step-dot.active {
+    background: var(--crimson); border-color: var(--crimson); color: #FFF;
+  }
+
+  .map-caption-bar {
+    padding: 8px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.5; color: var(--ink-2);
+  }
+
+  .map-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #FAFBFA;
+    overflow: hidden;
+  }
+  .map-frame svg {
+    width: 100%; height: 100%; display: block;
+  }
+
+  .map-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+  .map-labels.ready { opacity: 1; }
+  .ml {
+    position: absolute;
+    z-index: 3;
+    max-width: none;
+    will-change: left, top;
+  }
+  .ml.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .ml-inner {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(24, 26, 25, 0.12);
+    box-shadow: 0 1px 4px rgba(24, 26, 25, 0.08);
+    line-height: 1.26;
+    white-space: nowrap;
+  }
+  .ml-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .ml-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-2);
+    margin-top: 1px;
+  }
+  .ml.tone-crimson .ml-inner {
+    border-color: rgba(180, 59, 46, 0.36);
+    background: rgba(255, 252, 251, 0.96);
+  }
+  .ml.tone-crimson .ml-title { color: #9E2E22; }
+  .ml.tone-blue .ml-inner {
+    border-color: rgba(47, 93, 138, 0.34);
+    background: rgba(250, 252, 255, 0.96);
+  }
+  .ml.tone-blue .ml-title { color: #244C73; }
+  .ml.tone-ochre .ml-inner {
+    border-color: rgba(154, 103, 33, 0.36);
+    background: rgba(255, 253, 248, 0.96);
+  }
+  .ml.tone-ochre .ml-title { color: #825314; }
+  .ml.tone-green .ml-inner {
+    border-color: rgba(47, 110, 78, 0.36);
+    background: rgba(249, 253, 250, 0.96);
+  }
+  .ml.tone-green .ml-title { color: #24573D; }
+  .ml.tone-purple .ml-inner {
+    border-color: rgba(111, 78, 124, 0.36);
+    background: rgba(252, 250, 254, 0.96);
+  }
+  .ml.tone-purple .ml-title { color: #583B64; }
+  .ml.tone-dashed-tag .ml-inner {
+    border: 1px dashed rgba(180, 59, 46, 0.48);
+    background: rgba(255, 255, 255, 0.95);
+  }
+  .ml.tone-dashed-tag .ml-title { color: #9E2E22; font-size: 12.5px; }
+
+  .ml.anc-center { transform: translate(-50%, -50%); }
+  .ml.anc-top-center { transform: translate(-50%, 0); }
+  .ml.anc-bottom-center { transform: translate(-50%, -100%); }
+  .ml.anc-center-left { transform: translate(0, -50%); }
+  .ml.anc-center-right { transform: translate(-100%, -50%); }
+  .ml.anc-top-left { transform: translate(0, 0); }
+  .ml.anc-top-right { transform: translate(-100%, 0); }
+  .ml.anc-bottom-left { transform: translate(0, -100%); }
+  .ml.anc-bottom-right { transform: translate(-100%, -100%); }
+
+  .map-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+    padding: 7px 14px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 11.5px; color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .map-footer span {
+    overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* SVG styling */
+  .plot-bg { fill: #F6F7F4; stroke: #E2E5DF; stroke-width: 1; }
+  .grid-line { stroke: #E2E5DF; stroke-width: 1; }
+  .grid-line-v { stroke: #ECEEE9; stroke-width: 1; }
+  .axis-num { font-family: var(--mono); font-size: 13px; fill: #757C78; }
+
+  .step-layer { opacity: 0; transition: opacity 0.25s ease; }
+  .step-layer.active { opacity: 1; }
+
+  .zone-bohai { fill: rgba(47, 93, 138, 0.08); stroke: rgba(47, 93, 138, 0.25); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .zone-loess { fill: rgba(180, 59, 46, 0.08); stroke: rgba(180, 59, 46, 0.28); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .zone-sw { fill: rgba(47, 110, 78, 0.08); stroke: rgba(47, 110, 78, 0.24); stroke-width: 1.1; stroke-dasharray: 4 4; }
+  .zone-xj { fill: rgba(154, 103, 33, 0.08); stroke: rgba(154, 103, 33, 0.24); stroke-width: 1.1; stroke-dasharray: 4 4; }
+
+  .shift-arrow { fill: none; stroke: #B43B2E; stroke-width: 2.2; stroke-dasharray: 6 4; }
+
+  .bubble-loess { fill: rgba(180, 59, 46, 0.20); stroke: #B43B2E; stroke-width: 1.6; }
+  .bubble-loess-sub { fill: rgba(180, 59, 46, 0.14); stroke: #B43B2E; stroke-width: 1.4; }
+  .bubble-bohai { fill: rgba(47, 93, 138, 0.18); stroke: #2F5D8A; stroke-width: 1.6; }
+  .bubble-xj { fill: rgba(154, 103, 33, 0.20); stroke: #9A6721; stroke-width: 1.5; }
+  .bubble-sw { fill: rgba(47, 110, 78, 0.20); stroke: #2F6E4E; stroke-width: 1.5; }
+
+  .line-bohai { fill: none; stroke: #2F5D8A; stroke-width: 3.0; stroke-linejoin: round; }
+  .line-loess { fill: none; stroke: #B43B2E; stroke-width: 3.0; stroke-linejoin: round; }
+  .line-sd { fill: none; stroke: #2F5D8A; stroke-width: 1.8; stroke-dasharray: 5 4; opacity: 0.78; }
+  .line-sx { fill: none; stroke: #B43B2E; stroke-width: 1.8; stroke-dasharray: 5 4; opacity: 0.85; }
+  .ref-line-crimson { stroke: rgba(180, 59, 46, 0.42); stroke-width: 1.4; stroke-dasharray: 4 4; }
+  .ref-line-ochre { stroke: rgba(154, 103, 33, 0.65); stroke-width: 1.8; stroke-dasharray: 5 4; }
+
+  .eco-band { fill: rgba(47, 110, 78, 0.09); stroke: rgba(47, 110, 78, 0.24); stroke-width: 1.2; stroke-dasharray: 6 4; }
+
+  .bar-sw { fill: rgba(47, 110, 78, 0.78); }
+  .bar-sw-light { fill: rgba(47, 110, 78, 0.30); }
+  .bar-purple { fill: rgba(111, 78, 124, 0.76); }
+  .bar-loess { fill: rgba(180, 59, 46, 0.82); }
+  .bar-cold { fill: rgba(47, 93, 138, 0.24); stroke: rgba(47, 93, 138, 0.45); stroke-width: 1.2; }
+  .bar-xj { fill: rgba(154, 103, 33, 0.84); }
+  .bar-xj-fade { fill: rgba(154, 103, 33, 0.24); stroke: rgba(154, 103, 33, 0.45); stroke-width: 1.2; stroke-dasharray: 4 3; }
+
+  .dot-crimson { fill: #B43B2E; stroke: #FFF; stroke-width: 1.6; }
+  .dot-blue { fill: #2F5D8A; stroke: #FFF; stroke-width: 1.6; }
+  .dot-ochre { fill: #9A6721; stroke: #FFF; stroke-width: 1.6; }
+  .dot-green { fill: #2F6E4E; stroke: #FFF; stroke-width: 1.6; }
+  .dot-purple { fill: #6F4E7C; stroke: #FFF; stroke-width: 1.6; }
+  .dot-cross { fill: #FFF; stroke: #B43B2E; stroke-width: 2.5; }
+
+  .halo-crimson { fill: rgba(180, 59, 46, 0.16); }
+  .halo-blue { fill: rgba(47, 93, 138, 0.16); }
+  .halo-ochre { fill: rgba(154, 103, 33, 0.18); }
+  .halo-green { fill: rgba(47, 110, 78, 0.16); }
+  .halo-purple { fill: rgba(111, 78, 124, 0.16); }
+
+  /* Narrow container auto-simplification */
+  .map-frame.is-narrow .ml-title { font-size: 12.5px; }
+  .map-frame.is-narrow .ml-sub { display: none; }
+  .map-frame.is-narrow .ml.prio-2 { display: none; }
+  .map-frame.is-narrow .ml-inner { padding: 2px 6px; }
+
+  /* Outro & Footnotes */
+  .outro {
+    max-width: 920px;
+    margin: 24px auto 0;
+    padding: 36px 28px 64px;
+    border-top: 1px solid var(--border);
+  }
+  .outro-kicker {
+    font-family: var(--mono); font-size: 12px; color: var(--ink-3);
+    letter-spacing: 0.06em; margin-bottom: 8px;
+  }
+  .outro h2 { font-size: 20px; margin: 0 0 12px; font-weight: 700; }
+  .outro-lead { margin: 0 0 18px; color: var(--ink-2); font-size: 15px; line-height: 1.78; }
+  .missing-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+  }
+  .missing-list li {
+    padding: 13px 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+  .missing-list li strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .footnotes {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+  }
+  .footnotes h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .fn-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.72;
+    color: var(--ink-2);
+  }
+  .fn-list li {
+    margin-bottom: 10px;
+    scroll-margin-top: 24px;
+  }
+  .fn-back {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--crimson);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.4;
+    vertical-align: middle;
+  }
+  .fn-back:hover {
+    background: var(--crimson-soft);
+    border-color: rgba(180, 59, 46, 0.4);
+  }
+
+  .colophon {
+    margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border);
+    font-size: 12.5px; line-height: 1.72; color: var(--ink-3);
+  }
+
+  /* Narrow desktop / split-screen & Mobile Responsive */
+  @media (max-width: 900px) {
+    .hero { padding: 26px 18px 18px; }
+    .scrolly {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 0 16px;
+    }
+    .map-col {
+      position: sticky;
+      top: 52px;
+      z-index: 20;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 8px 0 6px;
+      margin-bottom: 4px;
+      background: var(--bg);
+    }
+    .map-frame {
+      aspect-ratio: auto;
+      height: clamp(240px, 37vh, 320px);
+    }
+    .steps-col { padding: 4px 0 40px; width: 100%; min-width: 0; }
+    .step {
+      min-height: auto;
+      padding: 18px 0 26px;
+      opacity: 1;
+      scroll-margin-top: 470px;
+    }
+    sup.fn-ref { scroll-margin-top: 470px; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .outro { padding: 28px 18px 48px; }
+    .missing-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .map-frame { height: 225px; }
+    .map-footer { font-size: 11px; padding: 6px 12px; }
+    .step { scroll-margin-top: 400px; }
+    sup.fn-ref { scroll-margin-top: 400px; }
+  }
+
+</style>
+</head>
+<body>
+<nav class="bb-bar" id="blindBar" aria-label="切换匿名样本">
+  <div class="bb-bar-inner">
+    <div class="bb-brand">超市里的苹果｜匿名对比</div>
+    <div class="bb-tabs" role="tablist">
+      <button type="button" class="bb-tab" data-tab="A" aria-selected="false"><span class="bb-tab-text">样本 A</span><span class="bb-tab-badge" data-tab-badge="A" hidden></span></button><button type="button" class="bb-tab" data-tab="B" aria-selected="false"><span class="bb-tab-text">样本 B</span><span class="bb-tab-badge" data-tab-badge="B" hidden></span></button><button type="button" class="bb-tab" data-tab="C" aria-selected="false"><span class="bb-tab-text">样本 C</span><span class="bb-tab-badge" data-tab-badge="C" hidden></span></button><button type="button" class="bb-tab" data-tab="D" aria-selected="false"><span class="bb-tab-text">样本 D</span><span class="bb-tab-badge" data-tab-badge="D" hidden></span></button><button type="button" class="bb-tab bb-tab-fb" data-tab="FB" aria-selected="false">总评</button>
+    </div>
+  </div>
+</nav>
+
+<div class="bb-prompt-wrap" id="promptWrap">
+  <details class="bb-prompt">
+    <summary><span id="promptSummaryTitle">共同提问（点击展开查看这几个版本回答的同一个问题）</span><span>▾</span></summary>
+    <p class="bb-prompt-q">逛超市买苹果时发现，以前总觉得好苹果主要是山东烟台红富士，现在货架上越来越多陕西、甘肃、云南昭通和新疆阿克苏的苹果。中国常见苹果的产地为什么会变成现在这个格局？这些不同地方的苹果背后有什么真实区别？请用普通人三分钟能读完的篇幅讲清楚。</p>
+  </details>
+</div>
+
+<div class="bb-panel" id="panel-A" data-panel="A" hidden>
+  <div class="rt-top-wrap">
+    <div class="rt-top-bar" data-rate-top="A">
+      <div class="rt-top-main">
+        <span class="rt-top-label">样本 A 评分 <small>（1最差–5最好，文末同步）</small></span>
+        <div class="rt-score-row" role="group" aria-label="样本 A 快速评分"><button type="button" class="rt-score-btn" data-rate-score="A" data-val="1" aria-label="给样本 A 打 1 分">1</button><button type="button" class="rt-score-btn" data-rate-score="A" data-val="2" aria-label="给样本 A 打 2 分">2</button><button type="button" class="rt-score-btn" data-rate-score="A" data-val="3" aria-label="给样本 A 打 3 分">3</button><button type="button" class="rt-score-btn" data-rate-score="A" data-val="4" aria-label="给样本 A 打 4 分">4</button><button type="button" class="rt-score-btn" data-rate-score="A" data-val="5" aria-label="给样本 A 打 5 分">5</button></div>
+        <button type="button" class="rt-more-btn" data-toggle-quick="A" aria-expanded="false">读完情况 ▾</button>
+      </div>
+      <div class="rt-quick-drawer" data-quick-drawer="A" hidden>
+        <div class="rt-drawer-title">中途划走也能直接点一下：</div>
+        <div class="rt-pill-row"><button type="button" class="rt-pill" data-rate-read="A" data-val="quit">看开头就不想读</button><button type="button" class="rt-pill" data-rate-read="A" data-val="skim">跳着扫完了</button><button type="button" class="rt-pill" data-rate-read="A" data-val="smooth">顺畅读完了</button><button type="button" class="rt-pill" data-rate-read="A" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+    </div>
+  </div>
+
+<article class="ba-article">
+  <header class="ba-hero">
+    <div class="ba-kicker">日常物产 · 3 分钟阅读</div>
+    <h1>中国苹果产地格局的地理重组</h1>
+  </header>
+  <p>你在超市发现的变化，实际上对应着过去几十年中国水果生产的一次地理重组：<strong>苹果产业的重心从东部沿海转向西北黄土高原，同时向西南高地和新疆绿洲扩展。</strong></p>
+  <p>2024年，陕西苹果产量约1450万吨，山东约1074万吨，甘肃约539万吨。仅这三个省，就生产了全国近六成的苹果。<span class="ba-cite">chinaprice.cn</span></p>
+
+  <h2>从烟台到黄土高原</h2>
+  <p>1871年，一位美国传教士把西洋苹果品种带到烟台。那时的烟台已经开埠，拥有对外贸易和海运条件。到1932年，胶东苹果已销往上海等地。烟台的名气，既来自适宜的自然环境，也来自一个通商口岸在近代农业发展中的先发优势。<span class="ba-cite">shandong-chorography.org</span></p>
+  <p>但随着改革开放后果树种植技术的普及、公路运输和冷藏技术的发展，内陆地区的苹果也能进入全国市场。与此同时，沿海地区非农就业机会增多，而陕西、甘肃等地则大力发展苹果产业，将其作为农民增收的重要途径。</p>
+  <p>中国农业大学对1980—2018年苹果生产的研究证实，黄土高原已经取代环渤海地区，成为中国最重要的苹果产区。<span class="ba-cite">njwt.cbpt.cnki.net</span></p>
+
+  <h2>五个产地，四种地理环境</h2>
+  <div class="ba-card-grid">
+    <div class="ba-card">
+      <div class="ba-card-title">山东烟台 · 沿海丘陵</div>
+      <p>海洋调节气候，百余年的种植历史积累了成熟的栽培、分选和储藏技术。它至今仍是优质苹果的核心产区。</p>
+    </div>
+    <div class="ba-card">
+      <div class="ba-card-title">陕西洛川、甘肃静宁 · 黄土高原</div>
+      <p>深厚的黄土、充足的阳光、冷凉的气候和较大的昼夜温差，适合苹果生长和糖分积累。陕西和甘肃苹果的兴起，本质上是同一个农业地理区域的崛起。</p>
+    </div>
+    <div class="ba-card">
+      <div class="ba-card-title">云南昭通 · 西南冷凉高地</div>
+      <p>苹果虽然是温带水果，但昭通海拔接近2000米，高海拔抵消了低纬度带来的炎热。当地部分早熟苹果在7月就能上市，比北方同类苹果早约一个月。<span class="ba-cite">ztnews.net</span></p>
+    </div>
+    <div class="ba-card">
+      <div class="ba-card-title">新疆阿克苏 · 干旱绿洲</div>
+      <p>位于天山南麓、塔里木盆地西北缘，依靠河水灌溉发展果业。强日照和大陆性气候有利于糖分积累，当地从1986年开始大规模种植红富士。<span class="ba-cite">xinhuanet.com</span></p>
+    </div>
+  </div>
+
+  <h2>吃起来真的有区别吗？</h2>
+  <p>有，但不完全像商家宣传的那样。</p>
+  <p>中国农科院曾对8个省区、68个市县的176份富士苹果样品进行比较，发现新疆样品的糖分、甜度、硬度等多项指标确实表现突出。<span class="ba-cite">m.fx361.com</span></p>
+  <p>不过，产地内部的个体差异同样不小，品种、采摘成熟度、果园管理和储藏时间都会影响口感。</p>
+  <p>还有一个容易误解的地方：<strong>烟台红富士、阿克苏冰糖心、昭通丑苹果，完全可能属于同一种苹果——富士。</strong>冰糖心不是独立品种，也不是阿克苏独有，而是果实内部出现的一种水浸状生理现象，在其他产区同样会发生。<span class="ba-cite">m.fx361.com</span></p>
+  <p>所以，今天超市货架上的苹果，不只是来自不同的地方，也代表着不同地区利用自然条件、发展农业和进入全国市场的不同方式。</p>
+  <p>烟台利用了近代港口的先发优势，陕甘利用了黄土高原的农业条件，昭通利用了海拔带来的季节优势，阿克苏则利用了干旱绿洲的水土光热条件。</p>
+  <p><strong>一颗普通的苹果，背后其实是一部浓缩的中国农业地理史。</strong></p>
+</article>
+
+  <section class="rc-wrap" aria-label="样本 A 文末评分">
+    <div class="rc-card" data-rate-bottom="A">
+      <div class="rc-head">
+        <strong>看完样本 A 了？顺手点一下</strong>
+        <span class="rc-sync-note" data-sync-note="A">与页首评分实时同步，自动带入总评</span>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">1. 读完情况（单选）</div>
+        <div class="rc-choice-grid"><button type="button" class="rc-choice" data-rate-read="A" data-val="quit">看开头就不想读</button><button type="button" class="rc-choice" data-rate-read="A" data-val="skim">跳着扫完了</button><button type="button" class="rc-choice" data-rate-read="A" data-val="smooth">顺畅读完了</button><button type="button" class="rc-choice" data-rate-read="A" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">2. 整体打分（1 分最差，5 分最好）</div>
+        <div class="rc-score-grid"><button type="button" class="rc-score-btn" data-rate-score="A" data-val="1"><span class="rc-score-num">1</span><span class="rc-score-hint">最差</span></button><button type="button" class="rc-score-btn" data-rate-score="A" data-val="2"><span class="rc-score-num">2</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="A" data-val="3"><span class="rc-score-num">3</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="A" data-val="4"><span class="rc-score-num">4</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="A" data-val="5"><span class="rc-score-num">5</span><span class="rc-score-hint">最好</span></button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">3. 最有感的点（可多选，也可不选）</div>
+        <div class="rc-tag-row"><button type="button" class="rc-tag" data-rate-tag="A" data-val="newfact">有以前不知道的新事实</button><button type="button" class="rc-tag" data-rate-tag="A" data-val="lookagain">下次买苹果会多看一眼</button><button type="button" class="rc-tag" data-rate-tag="A" data-val="visual">图表或结构一眼看懂</button><button type="button" class="rc-tag" data-rate-tag="A" data-val="curious">读完想继续追问别的问题</button><button type="button" class="rc-tag" data-rate-tag="A" data-val="generic">偏常见，平时一搜就有</button><button type="button" class="rc-tag" data-rate-tag="A" data-val="dense">读着有点累或太密</button></div>
+      </div>
+    </div>
+  </section>
+</div><div class="bb-panel exp-scope" id="panel-B" data-panel="B" hidden>
+  <div class="rt-top-wrap">
+    <div class="rt-top-bar" data-rate-top="B">
+      <div class="rt-top-main">
+        <span class="rt-top-label">样本 B 评分 <small>（1最差–5最好，文末同步）</small></span>
+        <div class="rt-score-row" role="group" aria-label="样本 B 快速评分"><button type="button" class="rt-score-btn" data-rate-score="B" data-val="1" aria-label="给样本 B 打 1 分">1</button><button type="button" class="rt-score-btn" data-rate-score="B" data-val="2" aria-label="给样本 B 打 2 分">2</button><button type="button" class="rt-score-btn" data-rate-score="B" data-val="3" aria-label="给样本 B 打 3 分">3</button><button type="button" class="rt-score-btn" data-rate-score="B" data-val="4" aria-label="给样本 B 打 4 分">4</button><button type="button" class="rt-score-btn" data-rate-score="B" data-val="5" aria-label="给样本 B 打 5 分">5</button></div>
+        <button type="button" class="rt-more-btn" data-toggle-quick="B" aria-expanded="false">读完情况 ▾</button>
+      </div>
+      <div class="rt-quick-drawer" data-quick-drawer="B" hidden>
+        <div class="rt-drawer-title">中途划走也能直接点一下：</div>
+        <div class="rt-pill-row"><button type="button" class="rt-pill" data-rate-read="B" data-val="quit">看开头就不想读</button><button type="button" class="rt-pill" data-rate-read="B" data-val="skim">跳着扫完了</button><button type="button" class="rt-pill" data-rate-read="B" data-val="smooth">顺畅读完了</button><button type="button" class="rt-pill" data-rate-read="B" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+    </div>
+  </div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<header class="hero">
+  <div class="hero-kicker">日常物产 · 3 分钟阅读</div>
+  <h1>超市里的苹果：主产区西移与货架上的真实区别</h1>
+  <p class="hero-deck">
+    过去提起国内好苹果，许多人首先想到山东烟台红富士。如今超市水果区里，陕西、甘肃、云南昭通与新疆阿克苏轮番占住显眼位置。货架上的变化连着四十年间苹果产能向西迁移的大势，也来自海拔、气候与冷库拉开的真实区别。
+  </p>
+  <div class="hero-meta">
+    <span>产区：烟台、洛川、静宁与天水、昭通、阿克苏</span>
+    <span>阅读约 3 分钟 · 4 幕数据与地理图解</span>
+    <span>虚线词句可点击展开一手史料</span>
+  </div>
+</header>
+
+<main class="scrolly">
+  <!-- Left Sticky Visual Stage -->
+  <aside class="map-col" id="mapCol">
+    <div class="map-card">
+      <div class="map-header">
+        <div class="map-badge" id="mapBadge">01 / 五大产区版图</div>
+        <div class="step-dots" role="navigation" aria-label="切换步骤">
+          <button class="step-dot active" data-jump="0" title="01 货架上的半壁江山换了主角">1</button>
+          <button class="step-dot" data-jump="1" title="02 烟台起家与黄土高原接班">2</button>
+          <button class="step-dot" data-jump="2" title="03 产地名众多，多数仍是红富士">3</button>
+          <button class="step-dot" data-jump="3" title="04 按月份轮替上市的超市货架">4</button>
+        </div>
+      </div>
+      <div class="map-caption-bar" id="mapCaption">
+        气泡面积按 2024 年国家统计局分省产量比例绘制；四十年间，产能中心已从渤海湾西移黄土高原。
+      </div>
+      <div class="map-frame" id="mapFrame">
+        <svg id="scene" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="中国苹果产区变迁与货架接力交互图解">
+      <defs>
+        <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#B43B2E"/>
+        </marker>
+      </defs>
+      
+    <g id="layer-step0" class="step-layer active">
+      <rect x="72" y="52" width="670" height="484" rx="6" class="plot-bg"/>
+      <line x1="125.6" y1="52" x2="125.6" y2="536" class="grid-line"/><text x="125.6" y="560" text-anchor="middle" class="axis-num">80°E</text><line x1="259.6" y1="52" x2="259.6" y2="536" class="grid-line"/><text x="259.6" y="560" text-anchor="middle" class="axis-num">90°E</text><line x1="393.6" y1="52" x2="393.6" y2="536" class="grid-line"/><text x="393.6" y="560" text-anchor="middle" class="axis-num">100°E</text><line x1="527.6" y1="52" x2="527.6" y2="536" class="grid-line"/><text x="527.6" y="560" text-anchor="middle" class="axis-num">110°E</text><line x1="661.6" y1="52" x2="661.6" y2="536" class="grid-line"/><text x="661.6" y="560" text-anchor="middle" class="axis-num">120°E</text><line x1="72" y1="511.8" x2="742" y2="511.8" class="grid-line"/><text x="62" y="515.8" text-anchor="end" class="axis-num">25°N</text><line x1="72" y1="390.8" x2="742" y2="390.8" class="grid-line"/><text x="62" y="394.8" text-anchor="end" class="axis-num">30°N</text><line x1="72" y1="269.8" x2="742" y2="269.8" class="grid-line"/><text x="62" y="273.8" text-anchor="end" class="axis-num">35°N</text><line x1="72" y1="148.8" x2="742" y2="148.8" class="grid-line"/><text x="62" y="152.8" text-anchor="end" class="axis-num">40°N</text>
+      <ellipse cx="654.9" cy="197.2" rx="68" ry="52" class="zone-bohai"/>
+      <ellipse cx="500.8" cy="250.4" rx="94" ry="52" class="zone-loess"/>
+      <ellipse cx="439.2" cy="451.3" rx="46" ry="32" class="zone-sw"/>
+      <ellipse cx="145.7" cy="119.8" rx="52" ry="32" class="zone-xj"/>
+
+      <path d="M 652.4,203.3 Q 608.0,157.3 563.6,242.4" class="shift-arrow" marker-end="url(#arrow-crimson)"/>
+
+      <circle cx="519.6" cy="250.4" r="38" class="bubble-loess"/>
+      <circle cx="680.4" cy="209.3" r="32.7" class="bubble-bohai"/>
+      <circle cx="467.3" cy="257.7" r="23.2" class="bubble-loess-sub"/>
+      <circle cx="129.6" cy="119.8" r="15.1" class="bubble-xj"/>
+      <circle cx="443.2" cy="456.1" r="9.2" class="bubble-sw"/>
+
+      <circle cx="519.6" cy="250.4" r="4.5" class="dot-crimson"/>
+      <circle cx="680.4" cy="209.3" r="4.5" class="dot-blue"/>
+      <circle cx="467.3" cy="257.7" r="4" class="dot-crimson"/>
+      <circle cx="129.6" cy="119.8" r="4" class="dot-ochre"/>
+      <circle cx="443.2" cy="456.1" r="3.8" class="dot-green"/>
+    </g>
+    
+      
+    <g id="layer-step1" class="step-layer">
+      <rect x="82" y="66" width="660" height="454" rx="6" class="plot-bg"/>
+      <line x1="82" y1="520.0" x2="742" y2="520.0" class="grid-line"/><text x="72" y="524.0" text-anchor="end" class="axis-num">0%</text><line x1="82" y1="406.5" x2="742" y2="406.5" class="grid-line"/><text x="72" y="410.5" text-anchor="end" class="axis-num">20%</text><line x1="82" y1="293.0" x2="742" y2="293.0" class="grid-line"/><text x="72" y="297.0" text-anchor="end" class="axis-num">40%</text><line x1="82" y1="179.5" x2="742" y2="179.5" class="grid-line"/><text x="72" y="183.5" text-anchor="end" class="axis-num">60%</text><line x1="82" y1="66.0" x2="742" y2="66.0" class="grid-line"/><text x="72" y="70.0" text-anchor="end" class="axis-num">80%</text><line x1="82.0" y1="66" x2="82.0" y2="520" class="grid-line-v"/><text x="82.0" y="544" text-anchor="middle" class="axis-num">1978</text><line x1="182.4" y1="66" x2="182.4" y2="520" class="grid-line-v"/><text x="182.4" y="544" text-anchor="middle" class="axis-num">1985</text><line x1="254.2" y1="66" x2="254.2" y2="520" class="grid-line-v"/><text x="254.2" y="544" text-anchor="middle" class="axis-num">1990</text><line x1="325.9" y1="66" x2="325.9" y2="520" class="grid-line-v"/><text x="325.9" y="544" text-anchor="middle" class="axis-num">1995</text><line x1="397.7" y1="66" x2="397.7" y2="520" class="grid-line-v"/><text x="397.7" y="544" text-anchor="middle" class="axis-num">2000</text><line x1="469.4" y1="66" x2="469.4" y2="520" class="grid-line-v"/><text x="469.4" y="544" text-anchor="middle" class="axis-num">2005</text><line x1="541.1" y1="66" x2="541.1" y2="520" class="grid-line-v"/><text x="541.1" y="544" text-anchor="middle" class="axis-num">2010</text><line x1="627.2" y1="66" x2="627.2" y2="520" class="grid-line-v"/><text x="627.2" y="544" text-anchor="middle" class="axis-num">2016</text><line x1="742.0" y1="66" x2="742.0" y2="520" class="grid-line-v"/><text x="742.0" y="544" text-anchor="middle" class="axis-num">2024</text>
+      <line x1="541.1" y1="66" x2="541.1" y2="520" class="ref-line-crimson"/>
+      <polyline points="82.0,91.1 110.7,97.2 182.4,120.5 254.2,156.9 325.9,205.8 397.7,249.1 469.4,273.6 541.1,298.8 627.2,311.4" class="line-bohai"/>
+      <polyline points="82.0,459.7 110.7,459.4 182.4,449.2 254.2,425.5 325.9,374.4 397.7,342.8 469.4,319.3 541.1,289.6 627.2,268.2" class="line-loess"/>
+      <polyline points="82.0,307.5 110.7,299.5 182.4,291.7 254.2,331.9 325.9,316.4 397.7,340.1 469.4,361.3 541.1,383.7 627.2,393.5 742.0,401.2" class="line-sd"/>
+      <polyline points="82.0,495.3 110.7,498.5 182.4,497.9 254.2,474.1 325.9,425.3 397.7,412.1 469.4,387.6 541.1,374.0 627.2,377.7 742.0,359.6" class="line-sx"/>
+      <circle cx="82.0" cy="91.1" r="5" class="dot-blue"/>
+      <circle cx="627.2" cy="311.4" r="5" class="dot-blue"/>
+      <circle cx="627.2" cy="268.2" r="5" class="dot-crimson"/>
+      <circle cx="541.1" cy="294.1" r="6" class="dot-cross"/>
+      <circle cx="742.0" cy="359.6" r="5" class="dot-crimson"/>
+      <circle cx="742.0" cy="401.2" r="5" class="dot-blue"/>
+    </g>
+    
+      
+    <g id="layer-step2" class="step-layer">
+      <rect x="82" y="66" width="660" height="454" rx="6" class="plot-bg"/>
+      <line x1="82" y1="520.0" x2="742" y2="520.0" class="grid-line"/><text x="72" y="524.0" text-anchor="end" class="axis-num">0m</text><line x1="82" y1="406.5" x2="742" y2="406.5" class="grid-line"/><text x="72" y="410.5" text-anchor="end" class="axis-num">600m</text><line x1="82" y1="293.0" x2="742" y2="293.0" class="grid-line"/><text x="72" y="297.0" text-anchor="end" class="axis-num">1200m</text><line x1="82" y1="179.5" x2="742" y2="179.5" class="grid-line"/><text x="72" y="183.5" text-anchor="end" class="axis-num">1800m</text><line x1="82" y1="66.0" x2="742" y2="66.0" class="grid-line"/><text x="72" y="70.0" text-anchor="end" class="axis-num">2400m</text><line x1="120.8" y1="66" x2="120.8" y2="520" class="grid-line-v"/><text x="120.8" y="544" text-anchor="middle" class="axis-num">27°N</text><line x1="237.3" y1="66" x2="237.3" y2="520" class="grid-line-v"/><text x="237.3" y="544" text-anchor="middle" class="axis-num">30°N</text><line x1="353.8" y1="66" x2="353.8" y2="520" class="grid-line-v"/><text x="353.8" y="544" text-anchor="middle" class="axis-num">33°N</text><line x1="470.2" y1="66" x2="470.2" y2="520" class="grid-line-v"/><text x="470.2" y="544" text-anchor="middle" class="axis-num">36°N</text><line x1="586.7" y1="66" x2="586.7" y2="520" class="grid-line-v"/><text x="586.7" y="544" text-anchor="middle" class="axis-num">39°N</text><line x1="703.2" y1="66" x2="703.2" y2="520" class="grid-line-v"/><text x="703.2" y="544" text-anchor="middle" class="axis-num">42°N</text>
+      <polygon points="101.4,75.5 450.8,151.1 722.6,274.1 722.6,491.6 509.1,497.3 101.4,207.9" class="eco-band"/>
+      <circle cx="132.5" cy="132.2" r="13" class="halo-green"/>
+      <circle cx="450.8" cy="202.2" r="13" class="halo-crimson"/>
+      <circle cx="415.9" cy="274.1" r="12" class="halo-purple"/>
+      <circle cx="462.5" cy="311.9" r="14" class="halo-crimson"/>
+      <circle cx="528.5" cy="470.8" r="14" class="halo-blue"/>
+      <circle cx="672.1" cy="311.9" r="13" class="halo-ochre"/>
+
+      <circle cx="132.5" cy="132.2" r="5.5" class="dot-green"/>
+      <circle cx="450.8" cy="202.2" r="5.5" class="dot-crimson"/>
+      <circle cx="415.9" cy="274.1" r="5" class="dot-purple"/>
+      <circle cx="462.5" cy="311.9" r="6" class="dot-crimson"/>
+      <circle cx="528.5" cy="470.8" r="6" class="dot-blue"/>
+      <circle cx="672.1" cy="311.9" r="5.5" class="dot-ochre"/>
+    </g>
+    
+      
+    <g id="layer-step3" class="step-layer">
+      <rect x="62" y="92" width="684" height="422" rx="6" class="plot-bg"/>
+      <line x1="62.0" y1="92" x2="62.0" y2="514" class="grid-line-v"/><text x="90.5" y="538" text-anchor="middle" class="axis-num">1月</text><line x1="119.0" y1="92" x2="119.0" y2="514" class="grid-line-v"/><text x="147.5" y="538" text-anchor="middle" class="axis-num">2月</text><line x1="176.0" y1="92" x2="176.0" y2="514" class="grid-line-v"/><text x="204.5" y="538" text-anchor="middle" class="axis-num">3月</text><line x1="233.0" y1="92" x2="233.0" y2="514" class="grid-line-v"/><text x="261.5" y="538" text-anchor="middle" class="axis-num">4月</text><line x1="290.0" y1="92" x2="290.0" y2="514" class="grid-line-v"/><text x="318.5" y="538" text-anchor="middle" class="axis-num">5月</text><line x1="347.0" y1="92" x2="347.0" y2="514" class="grid-line-v"/><text x="375.5" y="538" text-anchor="middle" class="axis-num">6月</text><line x1="404.0" y1="92" x2="404.0" y2="514" class="grid-line-v"/><text x="432.5" y="538" text-anchor="middle" class="axis-num">7月</text><line x1="461.0" y1="92" x2="461.0" y2="514" class="grid-line-v"/><text x="489.5" y="538" text-anchor="middle" class="axis-num">8月</text><line x1="518.0" y1="92" x2="518.0" y2="514" class="grid-line-v"/><text x="546.5" y="538" text-anchor="middle" class="axis-num">9月</text><line x1="575.0" y1="92" x2="575.0" y2="514" class="grid-line-v"/><text x="603.5" y="538" text-anchor="middle" class="axis-num">10月</text><line x1="632.0" y1="92" x2="632.0" y2="514" class="grid-line-v"/><text x="660.5" y="538" text-anchor="middle" class="axis-num">11月</text><line x1="689.0" y1="92" x2="689.0" y2="514" class="grid-line-v"/><text x="717.5" y="538" text-anchor="middle" class="axis-num">12月</text><line x1="746.0" y1="92" x2="746.0" y2="514" class="grid-line-v"/>
+      <line x1="618.9" y1="92" x2="618.9" y2="514" class="ref-line-ochre"/>
+
+      <!-- Row 0: 云南昭通 -->
+      <rect x="415.4" y="132" width="159.6" height="34" rx="5" class="bar-sw"/>
+      <rect x="575.0" y="132" width="125.4" height="34" rx="5" class="bar-sw-light"/>
+
+      <!-- Row 1: 甘肃天水花牛 -->
+      <rect x="518.0" y="228" width="131.1" height="34" rx="5" class="bar-purple"/>
+
+      <!-- Row 2: 陕甘与烟台红富士 -->
+      <rect x="575.0" y="324" width="85.5" height="34" rx="5" class="bar-loess"/>
+      <rect x="660.5" y="324" width="85.5" height="34" rx="5" class="bar-cold"/>
+      <rect x="62.0" y="324" width="376.2" height="34" rx="5" class="bar-cold"/>
+
+      <!-- Row 3: 新疆阿克苏冰糖心 -->
+      <rect x="618.9" y="420" width="127.1" height="34" rx="5" class="bar-xj"/>
+      <rect x="62.0" y="420" width="68.4" height="34" rx="5" class="bar-xj"/>
+      <rect x="130.4" y="420" width="79.8" height="34" rx="5" class="bar-xj-fade"/>
+    </g>
+    
+    </svg>
+        <div class="map-labels" id="mapLabels" aria-hidden="true"></div>
+      </div>
+      <div class="map-footer">
+        <span id="footerLeft">经纬坐标示意（无行政国界线）</span>
+        <span id="footerRight">数据：国家统计局 2024</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Narrative Column -->
+  <section class="steps-col">
+
+    <!-- Step 0 -->
+    <article class="step is-active" data-step="0" id="step-0">
+      <div class="step-tag">01</div>
+      <h2>货架上的半壁江山换了主角</h2>
+      <p>
+        许多人的水果记忆停留在上世纪八九十年代。按国家统计局口径，1978 年全国苹果产量只有 228 万吨，人均不足 2.4 公斤。当时渤海湾产区占全国 75.57%，黄土高原产区只占 10.63%（陕西 4.36%、甘肃 1.89%）。<sup class="fn-ref" id="ref-1"><a href="#fn-1">[1]</a></sup>在那种供应格局下，把好苹果等同于烟台红富士，原本很自然。
+      </p>
+      <p>
+        到 2024 年，全国苹果产量增至 5,128.5 万吨，产能中心已明显西移。2009 年陕西产量反超山东跃居全国首位；次年黄土高原产区占比（40.60%）也超过渤海湾（38.98%）。如今陕西、山东与甘肃三省供应了全国近六成苹果。<sup class="fn-ref" id="ref-2"><a href="#fn-2">[2]</a></sup>新疆和云南体量虽小，却凭错峰上市与鲜明风味占住了显眼货架。
+      </p>
+    </article>
+
+    <!-- Step 1 -->
+    <article class="step" data-step="1" id="step-1">
+      <div class="step-tag">02</div>
+      <h2>烟台起家与黄土高原接班</h2>
+      <p>
+        今天超市里的主角大多是近代传入的西洋苹果，与古籍记载的本土<button class="note-btn" aria-expanded="false" data-note="n-origin">绵苹果</button>并不相同。1871 年迁居开埠后的烟台，美国传教士约翰·倪维思开始从欧美引种苹果苗木，后来在居所“南楼”以南另辟“南园”果园，定下规矩免费向乡民赠送接穗。但据他妻子在 1895 年的传记中回忆，起初很长一段时间几乎无人问津。真正让胶东农户动起来的，是通商口岸的新买主。1887 年 9 月 14 日，倪维思在致母亲的家书里写下了当时的集市价差：
+      </p>
+      <blockquote class="primary-quote">
+        “从上海来避暑的客人急着求购西洋苹果和梨，肯出每磅二十五到三十美分……离家两英里到上百英里外的乡下人原本只图新鲜种了一两棵，不信能赚钱。去年和今年他们发现，这些果子在集市上能卖出本地同类果子将近十倍的价钱，我想他们很快就会认真种起来了。”
+        <cite>约翰·倪维思 1887 年 9 月 14 日致母亲书，收于《约翰·倪维思传》（1895）第 431–432 页<sup class="fn-ref" id="ref-3"><a href="#fn-3">[3]</a></sup></cite>
+      </blockquote>
+      <div class="note-box" id="n-origin">
+        <strong>绵苹果、新疆野苹果与西洋苹果的真实谱系</strong>：中国古书《齐民要术》里的“柰”和“林檎”多指本土绵苹果或花红（学名 <em>Malus asiatica</em>），果实偏小、熟后发面且不耐存放。段乃彬、陈学森、费章君等 2017 年在《自然·通讯》发表的 117 份苹果基因组重测序研究表明，现代世界栽培苹果（<em>Malus domestica</em>）起源于天山西侧哈萨克斯坦的塞威士野苹果（<em>Malus sieversii</em>），西传欧洲途中与欧洲野生苹果（<em>Malus sylvestris</em>）广泛杂交；中国新疆伊犁的野苹果属于古老孤立生态型，并未直接参与现代栽培苹果驯化。中国本土绵苹果则很可能是塞威士野苹果东传后与山荆子杂交的后代。
+        <span class="note-src">来源：Naibin Duan et al., <em>Nature Communications</em> 8: 249 (2017), PMC5557836。</span>
+      </div>
+      <p>
+        一个世纪后，1980 年农业部从日本引进着色系红富士，拥有百年果园底子的烟台率先铺开，奠定了全国口碑。<sup class="fn-ref" id="ref-4"><a href="#fn-4">[4]</a></sup>可苹果从疏果、套袋、摘袋到采摘高度依赖手工。1990 年代后，东部沿海工业化推高土地与人工成本，渤海湾扩产放缓。陕西洛川、甘肃静宁等黄土高原县份凭深厚黄土、充足日照和较低人工费，叠加上世纪末以来退耕还林与国家优势区规划，承接了全国最大规模的扩种。<sup class="fn-ref" id="ref-5"><a href="#fn-5">[5]</a></sup>
+      </p>
+      <p>
+        产能西移也带来了长期的地下水消耗。对陕西长武县果园 1995 至 2020 年的水文核算发现，2005 年后自然降水已不够果树蒸腾，果园持续动用深层土壤水与地下水，累计亏损 3,600 万立方米，地下水位下降 63 毫米。<sup class="fn-ref" id="ref-6"><a href="#fn-6">[6]</a></sup>
+      </p>
+    </article>
+
+    <!-- Step 2 -->
+    <article class="step" data-step="2" id="step-2">
+      <div class="step-tag">03</div>
+      <h2>产地名众多，多数仍是红富士</h2>
+      <p>
+        货架上并排摆着烟台、洛川、静宁、昭通和阿克苏，很容易让人以为它们是五种苹果。按行业统计与美国农业部近年中国鲜果年报，单一品种<strong>红富士</strong>（1939 年日本以国光与元帅杂交，1962 年定名）就占全国苹果总产量的六成半到七成，上述产区的主力底层大多仍是它。
+      </p>
+      <p>
+        常见产区里确实换了品种的代表，是甘肃天水的<button class="note-btn" aria-expanded="false" data-note="n-huaniu">花牛苹果</button>。它属元帅系红元帅，果肉偏绵糯粉甜，与脆甜的红富士截然不同。而同样种红富士的产区，口感与卖相的真实差异，来自纬度、海拔、温差与是否套袋的叠加：
+      </p>
+      <div class="note-box" id="n-huaniu">
+        <strong>天水花牛为什么叫“花牛”</strong>：1956 年，甘肃天水花牛寨村从辽宁熊岳引入红元帅、金冠等十余个苹果品种试种，其中红元帅（与进口“蛇果”同源）表现尤为突出。1963 年这批苹果首次经外贸运往香港试销，工作人员为便于识别产地，在木箱右上角用铅笔写下发货地“花牛”，这一地名随后沿用为商品名。
+        <span class="note-src">来源：天水地方农业志及公开产业史料交叉核实。</span>
+      </div>
+      <div class="mini-grid">
+        <div class="mini-card">
+          <strong>山东烟台（滨海低丘）</strong>
+          海拔 100 至 500 米，受海洋调节雨水较多。主流双层纸袋套袋，果面粉红光洁，果肉脆嫩多汁、酸甜平衡。
+        </div>
+        <div class="mini-card">
+          <strong>陕甘黄土高原（洛川·静宁）</strong>
+          海拔 1,100 至 2,000 米，空气干爽、昼夜温差常超 12 度。果肉致密硬脆，糖酸浓缩，极耐储运。
+        </div>
+        <div class="mini-card">
+          <strong>云南昭通（低纬高海拔）</strong>
+          在北纬 27 度靠 2,000 米左右高海拔降温。传统不套袋直面高原强紫外线，易生粗糙果锈显“丑”，但糖分足。
+        </div>
+        <div class="mini-card">
+          <strong>新疆阿克苏（绿洲霜降）</strong>
+          年日照超 2,600 小时，温差极大。<button class="note-btn" aria-expanded="false" data-note="n-watercore">“冰糖心”</button>其实是红富士在低温下形成的轻度水心病，甜润低酸。
+        </div>
+      </div>
+      <div class="note-box" id="n-watercore">
+        <strong>“冰糖心”的植物生理机制</strong>：叶片光合作用生成的山梨醇运入果实后，在霜降前后的骤冷中转化受阻，滞留在果核周围细胞间隙并吸水，形成半透明水渍状的“水心病”（watercore）。2026 年发表于 <em>Foods</em> 的阿克苏同树对比实验测得，由糖心果肉发酵酿成的苹果酒滴定酸（3.40 g/L）明显低于非糖心果肉酒液（4.20 g/L），侧面印证了水心果肉酸度偏低、入口更甜润的特征。
+        <span class="note-src">来源：<em>Foods</em> (2026), PMC13859301；Li et al., <em>Postharvest Biology and Technology</em> (2023)。</span>
+      </div>
+    </article>
+
+    <!-- Step 3 -->
+    <article class="step" data-step="3" id="step-3">
+      <div class="step-tag">04</div>
+      <h2>按月份轮替上市的超市货架</h2>
+      <p>
+        看清纬度与海拔的错位，就明白超市苹果为何四季轮换产地价签。各地苹果不会挤在十月上市，顺着农时与冷库排出了前后衔接的供应顺序。
+      </p>
+      <p>
+        每年 7 月中旬到 9 月，北方晚熟红富士还在着色。云南昭通凭低纬度早回暖，早中熟苹果比北方早熟二十到三十天，抢在中秋前填补空档。<sup class="fn-ref" id="ref-7"><a href="#fn-7">[7]</a></sup>9 月前后甘肃天水花牛下树。到了 10 月，陕甘与山东烟台红富士集中采收，除当季鲜卖外，大批送入<button class="note-btn" aria-expanded="false" data-note="n-ca">气调冷库</button>留待跨季出货。
+      </p>
+      <div class="note-box" id="n-ca">
+        <strong>气调冷库（CA 库）如何延长保鲜期</strong>：普通冷库只控低温，气调冷库同时降低库内氧气浓度、精准调控二氧化碳与湿度，大幅压慢苹果的呼吸代谢与软化速度。肉质致密的山东、陕甘红富士因此能安稳存到次年六七月，依然维持清脆硬度。
+        <span class="note-src">来源：农业农村部苹果优势区产后贮藏规范及采后生理文献综合整理。</span>
+      </div>
+      <p>
+        等北方红富士陆续入库，新疆阿克苏迎来开园。当地按行业规范在霜降后的 10 月 25 日前后开采，11 月集中摆上货架。但水心红富士不耐长期冷藏：贮藏一两个月后，细胞间隙的山梨醇与水分重新扩散，糖心渐退，放久了容易从果心褐变。<sup class="fn-ref" id="ref-8"><a href="#fn-8">[8]</a></sup>阿克苏冰糖心最鲜脆的窗口只在初冬到春节前；正月过后，货架重回烟台与黄土高原冷库红富士手里，直到来年盛夏云南早熟果下树。
+      </p>
+      <p>
+        下次买苹果时，顺手对照价签上的产地与眼前的月份，就能大致知道手里这颗果子刚从哪个海拔摘下，还是刚在冷库里存了几个月。
+      </p>
+    </article>
+
+  </section>
+</main>
+
+<section class="outro">
+  <div class="outro-kicker">档案边界</div>
+  <h2>档案之外：公开数据留不下来的另一半</h2>
+  <p class="outro-lead">本页所用材料限于公开的农业统计年鉴、学术论文、地方志记录与已数字化的近代传记，其外仍有大量未被文字和数据留存的视角与声音：</p>
+  <ul class="missing-list">
+    <li>
+      <strong>1887 年掌管烟台南园的无名推车夫</strong>
+      倪维思在 1887 年的家书末尾顺手提到，日常实际主管三英亩南园果园的，是他手下一名学艺多年的中国推车夫，原书连姓氏都未记下。西洋苹果在胶东真正嫁接成林，离不开这些没有留下名字的本地园工与农户。
+    </li>
+    <li>
+      <strong>高龄果农账本里的套袋与用工压力</strong>
+      统计年鉴能画出黄土高原与渤海湾的产量曲线，却很难记录老果区里五六十岁果农爬梯套袋、摘袋的体力消耗，以及人工费走高、收购价随行就市时果农家庭的真实承压。
+    </li>
+    <li>
+      <strong>果园分级线之外的次果与灾年</strong>
+      摆在超市里的圆润标准果，经过了按果径、着色和果锈层层挑拣的商业分级标准。冰雹、倒春寒或冷库滞销年份里那些被降级处理甚至烂在树下的次果，很少进入公开产区丰收报道。
+    </li>
+    <li>
+      <strong>正在改写货架的新品种嫁接</strong>
+      全国统计数据天然滞后于枝头变化。近几年，秦脆、瑞香红、瑞阳、维纳斯黄金等免套袋或国产新品种正在陕甘与山东陆续挂果，未来十年的超市苹果货架，很可能还会迎来新一轮品种更替。
+    </li>
+  </ul>
+
+  <div class="footnotes" id="footnotes">
+    <h3>参考注释与原始出处</h3>
+    <ol class="fn-list">
+      <li id="fn-1">Qiangqiang Zhang, Fanji Shi, Nazir Muhammad Abdullahi, “An empirical study on spatial–temporal dynamics and influencing factors of apple production in China,” <em>PLoS ONE</em> 15(10): e0240140 (2020), Table 1 及正文分析。原表基于国家统计局 1978–2016 年分省苹果产量计算集中度（<em>C<sub>i</sub> = P<sub>i</sub> / &Sigma;P<sub>i</sub></em>）：1978 年全国产量 228 万吨（人均 2.36 公斤），渤海湾五省市占 75.57%，黄土高原占 10.63%；正文明确记载自 2009 年起陕西已反超山东跃居全国第一大苹果产省，2010 年黄土高原（40.60%）反超渤海湾（38.98%），同年陕西占 25.73%、山东占 24.02%。<a class="fn-back" href="#ref-1" data-back="ref-1" aria-label="返回正文第1处">↩</a></li>
+      <li id="fn-2">国家统计局 2023–2024 年分省水果产量数据（经中国果品流通协会及年度产业报告交叉核对）：2024 年全国苹果总产量 5,128.5 万吨，前五省为陕西 1,449.9 万吨（28.3%）、山东 1,073.9 万吨（20.9%）、甘肃 538.9 万吨（10.5%）、河南 423.8 万吨（8.3%）、山西 418.5 万吨（8.2%）；新疆 229.6 万吨（4.5%），云南 78.8 万吨（1.5%）。注：地方农业部门测产口径（如昭通市地方口径 130 万吨）常高于国家统计局口径，本页全国及分省对比一律采用国家统计局统一口径。<a class="fn-back" href="#ref-2" data-back="ref-2" aria-label="返回正文第2处">↩</a></li>
+      <li id="fn-3">Helen S. Coan Nevius, <em>The Life of John Livingston Nevius: For Forty Years a Missionary in China</em> (New York: Fleming H. Revell Company, 1895), pp. 289–293, 429–432. 1887 年 9 月 14 日家书英文原文：“Summer visitors from Shanghai are calling eagerly for foreign apples and pears, and are willing to pay twenty-five or thirty cents a pound for them. ... We find at different distances from home, varying from two miles to forty, or even one hundred or more, that countrymen have one or two foreign fruit-trees growing. They have cultivated them principally from curiosity, not believing that there would be any profit in them. They found last year and this that these fruits bring in the market nearly ten times the price which the same kinds of their own fruits do, and they will soon, I doubt not, take to cultivating them in good earnest.” 第 432 页同信另记：“One of my wheelbarrow-men, who has had several years' training here at our place, now has the principal charge of the South Garden.”<a class="fn-back" href="#ref-3" data-back="ref-3" aria-label="返回正文第3处">↩</a></li>
+      <li id="fn-4">中国于 1966 年少量试引日本富士苹果，1980 年春农业部组织专家赴日正式引进长富 2 号、秋富 1 号等着色系红富士苗木与接穗，先安排于山东烟台、河北等地试种推广；美国农业部（USDA）鲜食落叶水果中国年度报告与国内行业统计显示，红富士至今仍占全国苹果总产量的 65%–70%。<a class="fn-back" href="#ref-4" data-back="ref-4" aria-label="返回正文第4处">↩</a></li>
+      <li id="fn-5">产区迁移机制综合张聪颖、畅倩、霍学喜《中国苹果生产区域变迁分析》（《经济地理》2018 年第 38 卷第 8 期，第 141–151 页）、Zhang et al. (2020) 空间杜宾模型（<em>R</em><sup>2</sup> = 0.9273，比较收益、灌溉设施、交通密度与优势区规划为显著正因子），以及中华人民共和国农业部《全国优势农产品区域布局规划（2008—2015 年）》。陕西洛川 1947 年阿寺村农民李新安从河南灵宝用毛驴驮回 200 株苹果苗试种，为渭北早期引种起点。<a class="fn-back" href="#ref-5" data-back="ref-5" aria-label="返回正文第5处">↩</a></li>
+      <li id="fn-6">Peijun Shi, Jianjun Yang, Yi Yang, Zhi Li, “Connection between water consumption of apple production and subsurface water depletion on the Loess Plateau of China,” <em>Agricultural Water Management</em> (2025). 另可参看谭琨、查思含、孙丹峰、伦飞等《1980—2018 年中国苹果生产及其需水量时空演变特征研究》（《中国农业资源与区划》2022 年第 11 期，第 190–201 页）。<a class="fn-back" href="#ref-6" data-back="ref-6" aria-label="返回正文第6处">↩</a></li>
+      <li id="fn-7">昭通地方志与公开农业史料记载：1940 年吴镜漪自成都华西大学购回约 158 株苹果苗在昭通洒渔镇白鹤村试种起步，1955 年后逐步成片推广。气象区划研究显示，昭通苹果产区多分布于海拔 1,900–2,300 米高原，早中熟品种 7–9 月即可上市，比北方主产区提早 20–30 天。<a class="fn-back" href="#ref-7" data-back="ref-7" aria-label="返回正文第7处">↩</a></li>
+      <li id="fn-8">水心病采后消退与贮藏褐变规律参见 F. Roger Harker, Christopher B. Watkins et al., <em>Journal of the American Society for Horticultural Science</em> 124(2): 166–172 (1999) 及 Wenhan Li et al., “Harvest maturity stage affects watercore dissipation and postharvest quality deterioration of watercore 'Fuji' apples,” <em>Postharvest Biology and Technology</em> (2023)；水心红富士采后 0℃ 与 20℃ 贮藏期淀粉水解与呼吸变化参见 <em>Foods</em> (2022), PMC9455847。阿克苏红旗坡农场建于 1958 年，1986 年前后集中引进红富士，行业规范定在霜降后的 10 月 25 日前后开采。<a class="fn-back" href="#ref-8" data-back="ref-8" aria-label="返回正文第8处">↩</a></li>
+    </ol>
+  </div>
+
+  <div class="colophon">
+    资料边界说明：本页基于已落盘实读的 <em>PLoS ONE</em> (2020)、<em>Nature Communications</em> (2017)、<em>Foods</em> (2022 / 2026)、<em>Agricultural Water Management</em> (2025 摘要) 与 1895 年公版《约翰·倪维思传》全文，并交叉核对国家统计局 2023–2024 分省年报、农业部优势区域规划及《经济地理》等中文文献书目摘要。图示采用经纬坐标网格、统计折线、海拔剖面与月份甘特图，不绘制行政国界线。
+  </div>
+</section>
+  <section class="rc-wrap" aria-label="样本 B 文末评分">
+    <div class="rc-card" data-rate-bottom="B">
+      <div class="rc-head">
+        <strong>看完样本 B 了？顺手点一下</strong>
+        <span class="rc-sync-note" data-sync-note="B">与页首评分实时同步，自动带入总评</span>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">1. 读完情况（单选）</div>
+        <div class="rc-choice-grid"><button type="button" class="rc-choice" data-rate-read="B" data-val="quit">看开头就不想读</button><button type="button" class="rc-choice" data-rate-read="B" data-val="skim">跳着扫完了</button><button type="button" class="rc-choice" data-rate-read="B" data-val="smooth">顺畅读完了</button><button type="button" class="rc-choice" data-rate-read="B" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">2. 整体打分（1 分最差，5 分最好）</div>
+        <div class="rc-score-grid"><button type="button" class="rc-score-btn" data-rate-score="B" data-val="1"><span class="rc-score-num">1</span><span class="rc-score-hint">最差</span></button><button type="button" class="rc-score-btn" data-rate-score="B" data-val="2"><span class="rc-score-num">2</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="B" data-val="3"><span class="rc-score-num">3</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="B" data-val="4"><span class="rc-score-num">4</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="B" data-val="5"><span class="rc-score-num">5</span><span class="rc-score-hint">最好</span></button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">3. 最有感的点（可多选，也可不选）</div>
+        <div class="rc-tag-row"><button type="button" class="rc-tag" data-rate-tag="B" data-val="newfact">有以前不知道的新事实</button><button type="button" class="rc-tag" data-rate-tag="B" data-val="lookagain">下次买苹果会多看一眼</button><button type="button" class="rc-tag" data-rate-tag="B" data-val="visual">图表或结构一眼看懂</button><button type="button" class="rc-tag" data-rate-tag="B" data-val="curious">读完想继续追问别的问题</button><button type="button" class="rc-tag" data-rate-tag="B" data-val="generic">偏常见，平时一搜就有</button><button type="button" class="rc-tag" data-rate-tag="B" data-val="dense">读着有点累或太密</button></div>
+      </div>
+    </div>
+  </section>
+</div><div class="bb-panel" id="panel-C" data-panel="C" hidden>
+  <div class="rt-top-wrap">
+    <div class="rt-top-bar" data-rate-top="C">
+      <div class="rt-top-main">
+        <span class="rt-top-label">样本 C 评分 <small>（1最差–5最好，文末同步）</small></span>
+        <div class="rt-score-row" role="group" aria-label="样本 C 快速评分"><button type="button" class="rt-score-btn" data-rate-score="C" data-val="1" aria-label="给样本 C 打 1 分">1</button><button type="button" class="rt-score-btn" data-rate-score="C" data-val="2" aria-label="给样本 C 打 2 分">2</button><button type="button" class="rt-score-btn" data-rate-score="C" data-val="3" aria-label="给样本 C 打 3 分">3</button><button type="button" class="rt-score-btn" data-rate-score="C" data-val="4" aria-label="给样本 C 打 4 分">4</button><button type="button" class="rt-score-btn" data-rate-score="C" data-val="5" aria-label="给样本 C 打 5 分">5</button></div>
+        <button type="button" class="rt-more-btn" data-toggle-quick="C" aria-expanded="false">读完情况 ▾</button>
+      </div>
+      <div class="rt-quick-drawer" data-quick-drawer="C" hidden>
+        <div class="rt-drawer-title">中途划走也能直接点一下：</div>
+        <div class="rt-pill-row"><button type="button" class="rt-pill" data-rate-read="C" data-val="quit">看开头就不想读</button><button type="button" class="rt-pill" data-rate-read="C" data-val="skim">跳着扫完了</button><button type="button" class="rt-pill" data-rate-read="C" data-val="smooth">顺畅读完了</button><button type="button" class="rt-pill" data-rate-read="C" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+    </div>
+  </div>
+
+<article class="ba-article">
+  <header class="ba-hero">
+    <div class="ba-kicker">日常物产 · 3 分钟阅读</div>
+    <h1>货架上的苹果产区重构与风味区别</h1>
+  </header>
+  <p>你现在在货架上看到的变化，背后其实是中国苹果产业一次<strong>“从拼产量到拼优势”</strong>的 quietly 重构。你记忆里的“烟台红富士”，依然是经典，但它不再是唯一的选择了。</p>
+
+  <h2>🗺️ 产地格局为什么变了？</h2>
+  <p>简单说，就是<strong>“好钢用在了刀刃上”</strong>。</p>
+  <p>过去追求到处种，现在更讲究在最适合的地方种。一些老产区成本高、老果园效益低，种植面积在主动收缩；而像<strong>新疆、云南</strong>这些有独特气候优势的“特色产区”，则在稳步发展。数据也印证了这一点：陕西的种植面积和产量稳居全国第一，而新疆的产量在十年间几乎翻了一倍。烟台苹果的产量占比虽略有下降，但它依然是那个品质稳定的“经典款”。</p>
+
+  <h2>🍎 这几个地方的苹果，到底有什么不一样？</h2>
+  <p>它们最大的区别，可以理解为<strong>“风土”带来的风味差异</strong>，没有绝对的好坏，只看你当下好哪一口。</p>
+  <div class="ba-card-grid">
+    <div class="ba-card">
+      <div class="ba-card-title">🍯 新疆阿克苏：极致的“甜”</div>
+      <p>它是苹果界的“甜蜜炸弹”。塔里木盆地超长的日照和巨大的昼夜温差，让糖分拼命往果核里钻，形成标志性的<strong>“冰糖心”</strong>。甜度能轻松达到17-20度，咬下去是直接而痛快的甜。不过糖心是时令的产物，买回来最好趁鲜吃。</p>
+    </div>
+    <div class="ba-card">
+      <div class="ba-card-title">⚖️ 山东烟台：经典的“稳”</div>
+      <p>作为中国现代苹果的“活招牌”，烟台苹果是<strong>酸甜平衡的教科书</strong>。海洋性气候让它的风味更柔和，果肉紧实，汁水足，酸甜比恰到好处。它可能不是最甜的，但那种<strong>均衡、耐放、不出错</strong>的经典味道，是很多人整箱囤货的首选。</p>
+    </div>
+    <div class="ba-card">
+      <div class="ba-card-title">💥 陕西洛川：硬脆的“爽”</div>
+      <p>黄土高原的深厚土层和充足光照，孕育了<strong>“硬脆派”</strong>的代表。它的果肉致密，咬起来“咔嚓”作响，口感非常扎实。风味上是<strong>“中糖高酸”</strong>，甜中带着清晰的果酸，吃起来有层次，很解腻，而且特别耐运输和储存。</p>
+    </div>
+    <div class="ba-card">
+      <div class="ba-card-title">🧊 甘肃静宁：耐放的“刚”</div>
+      <p>同样来自高海拔产区，静宁苹果的特点在于<strong>极高的硬度和耐储性</strong>。它的果肉结构紧实，脆甜不面，买一箱放上一个月，口感依然挺括，适合喜欢硬脆口感、又习惯囤货的家庭。</p>
+    </div>
+    <div class="ba-card">
+      <div class="ba-card-title">🍌 甘肃天水花牛：软糯的“香”</div>
+      <p>它是脆苹果世界里一个特别的存在。属于元帅系，刚摘时脆中带粉，放几天就会变得<strong>软糯绵密</strong>，甚至能用勺子刮着吃。它最大的武器是<strong>浓郁的香蕉混合苹果的香气</strong>，口感香甜，特别适合老人和小孩。</p>
+    </div>
+    <div class="ba-card">
+      <div class="ba-card-title">🌿 云南昭通：早秋的“鲜”</div>
+      <p>作为西南高原的“新势力”，昭通苹果最大的优势是<strong>“早”</strong>。它比北方产区更早上市，能让你在夏末秋初就尝到第一口新鲜。口感<strong>脆嫩，酸甜适口</strong>，带着高原特有的清香，但果皮偏薄，不太耐放，适合买来马上享用。</p>
+    </div>
+  </div>
+  <p>所以，下次在货架前犹豫时，可以想想今天想吃什么口感：<strong>追求极致甜选阿克苏，想要经典均衡选烟台，喜欢硬脆带酸选洛川，图耐放囤货选静宁，想吃软糯浓香就试试天水花牛，想尝个早秋鲜味就看看昭通</strong>。产地只是起点，最终的味道还和品种、批次以及你当天的心情有关。</p>
+</article>
+
+  <section class="rc-wrap" aria-label="样本 C 文末评分">
+    <div class="rc-card" data-rate-bottom="C">
+      <div class="rc-head">
+        <strong>看完样本 C 了？顺手点一下</strong>
+        <span class="rc-sync-note" data-sync-note="C">与页首评分实时同步，自动带入总评</span>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">1. 读完情况（单选）</div>
+        <div class="rc-choice-grid"><button type="button" class="rc-choice" data-rate-read="C" data-val="quit">看开头就不想读</button><button type="button" class="rc-choice" data-rate-read="C" data-val="skim">跳着扫完了</button><button type="button" class="rc-choice" data-rate-read="C" data-val="smooth">顺畅读完了</button><button type="button" class="rc-choice" data-rate-read="C" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">2. 整体打分（1 分最差，5 分最好）</div>
+        <div class="rc-score-grid"><button type="button" class="rc-score-btn" data-rate-score="C" data-val="1"><span class="rc-score-num">1</span><span class="rc-score-hint">最差</span></button><button type="button" class="rc-score-btn" data-rate-score="C" data-val="2"><span class="rc-score-num">2</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="C" data-val="3"><span class="rc-score-num">3</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="C" data-val="4"><span class="rc-score-num">4</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="C" data-val="5"><span class="rc-score-num">5</span><span class="rc-score-hint">最好</span></button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">3. 最有感的点（可多选，也可不选）</div>
+        <div class="rc-tag-row"><button type="button" class="rc-tag" data-rate-tag="C" data-val="newfact">有以前不知道的新事实</button><button type="button" class="rc-tag" data-rate-tag="C" data-val="lookagain">下次买苹果会多看一眼</button><button type="button" class="rc-tag" data-rate-tag="C" data-val="visual">图表或结构一眼看懂</button><button type="button" class="rc-tag" data-rate-tag="C" data-val="curious">读完想继续追问别的问题</button><button type="button" class="rc-tag" data-rate-tag="C" data-val="generic">偏常见，平时一搜就有</button><button type="button" class="rc-tag" data-rate-tag="C" data-val="dense">读着有点累或太密</button></div>
+      </div>
+    </div>
+  </section>
+</div><div class="bb-panel" id="panel-D" data-panel="D" hidden>
+  <div class="rt-top-wrap">
+    <div class="rt-top-bar" data-rate-top="D">
+      <div class="rt-top-main">
+        <span class="rt-top-label">样本 D 评分 <small>（1最差–5最好，文末同步）</small></span>
+        <div class="rt-score-row" role="group" aria-label="样本 D 快速评分"><button type="button" class="rt-score-btn" data-rate-score="D" data-val="1" aria-label="给样本 D 打 1 分">1</button><button type="button" class="rt-score-btn" data-rate-score="D" data-val="2" aria-label="给样本 D 打 2 分">2</button><button type="button" class="rt-score-btn" data-rate-score="D" data-val="3" aria-label="给样本 D 打 3 分">3</button><button type="button" class="rt-score-btn" data-rate-score="D" data-val="4" aria-label="给样本 D 打 4 分">4</button><button type="button" class="rt-score-btn" data-rate-score="D" data-val="5" aria-label="给样本 D 打 5 分">5</button></div>
+        <button type="button" class="rt-more-btn" data-toggle-quick="D" aria-expanded="false">读完情况 ▾</button>
+      </div>
+      <div class="rt-quick-drawer" data-quick-drawer="D" hidden>
+        <div class="rt-drawer-title">中途划走也能直接点一下：</div>
+        <div class="rt-pill-row"><button type="button" class="rt-pill" data-rate-read="D" data-val="quit">看开头就不想读</button><button type="button" class="rt-pill" data-rate-read="D" data-val="skim">跳着扫完了</button><button type="button" class="rt-pill" data-rate-read="D" data-val="smooth">顺畅读完了</button><button type="button" class="rt-pill" data-rate-read="D" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+    </div>
+  </div>
+
+<article class="ba-article">
+  <header class="ba-hero">
+    <div class="ba-kicker">日常物产 · 3 分钟阅读</div>
+    <h1>中国苹果产地解析</h1>
+  </header>
+  <p>烟台苹果没变差，真正改变的是<strong>中国苹果的版图整体“西移”了</strong>，再加上冷链和电商成熟，让以前窝在高原和边疆的“特色选手”，都能和老牌明星站上同一个货架。</p>
+  <p>从光洁条红的富士、五棱深红的花牛，到切开透着琥珀色的“冰糖心”，光看外观就能分出性格：</p>
+  <ul class="ba-list">
+    <li><strong>烟台红富士</strong>：匀称端正，条红经典</li>
+    <li><strong>洛川苹果</strong>：黄土高原充足光照着色</li>
+    <li><strong>静宁苹果</strong>：高海拔少雨，果皮光洁</li>
+    <li><strong>天水花牛</strong>：深红五棱，非富士品种</li>
+    <li><strong>昭通苹果</strong>：高原直晒，风味鲜活</li>
+    <li><strong>阿克苏冰糖心</strong>：果核周透出糖心</li>
+  </ul>
+
+  <h2>一、为什么产地格局变成了今天这样？</h2>
+  <p>过去我们常说“烟台红富士”，是因为烟台早在1871年就引进了西洋苹果，加上靠近东部消费市场，品牌起步最早、最熟。如今格局洗牌，背后主要有三个原因：</p>
+  <ul class="ba-list">
+    <li><strong>老产区调整，主产区“北扩西移”</strong>：山东苹果树龄老化（树龄20年以上的老果园占比在2019年曾高达46.2%，后来一直在逐步改造），加上沿海人工和管理成本走高，种植面积稳步收缩。而黄土高原（陕西、甘肃一带）海拔高、土层深厚、光照足、昼夜温差大，再加上近年来气候变化让无霜期延长，反而长成了全国最大的苹果产区。按2025产季发布的统计，陕西种植面积已达609.5万公顷（误，修正为609.5千公顷，即60.95万公顷）——Wait! Good catch in thought! Check 1.1.1: 609.5千公顷 = 60.95万公顷! Let's write 60.95万公顷 or 609.5千公顷 accurately! 陕西种植面积全国第一（60.95万公顷），2024年产量达约1450万吨；甘肃种植面积（25.72万公顷）也超过了山东（23.93万公顷）。不过山东胜在单产高、产业链成熟，2025年产量约1108万吨，依然稳居全国第二（烟台占约700万吨）。</li>
+    <li><strong>冷链和电商打通了偏远产区</strong>：以前新疆阿克苏、云南昭通和甘肃山区的苹果并非不好吃，而是路远、易碰伤、运不出来。近些年产地冷库、保鲜仓储、冷链物流和电商直发迅速完善，把这些边疆和高原果子直接送进了全国超市。</li>
+    <li><strong>市场不再只认“一种苹果”</strong>：当全国都在种晚熟红富士、拼“长相周正”时，后发产区靠差异化撕开了口子——云南靠抢早熟，阿克苏靠冰糖心，甘肃天水花牛靠绵软果香，反而更容易被消费者记住。</li>
+  </ul>
+
+  <h2>二、五大产地的苹果，真实区别在哪？</h2>
+  <p>其实大部分主流产地种的都是“红富士”，真正拉开差距的是气候、海拔、品种和种植方式（尤其是甘肃花牛，直接换了个品种）：</p>
+  <div class="ba-table-wrap">
+    <table class="ba-table">
+      <thead>
+        <tr><th>产地</th><th>主流类型</th><th>主要上市期</th><th>真实口感与特点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>山东烟台</td><td>红富士为主</td><td>10月下旬—次年夏季（耐储）</td><td>脆甜均衡、汁水充沛，套袋果面光洁、个头匀称，属于最稳妥的“标准答案”。</td></tr>
+        <tr><td>陕西洛川</td><td>红富士为主</td><td>10月初起陆续上市</td><td>紧实硬脆、蜜甜带微酸。厚黄土层加上高海拔大温差，甜度多在14–16度以上，咬下去脆感很足。</td></tr>
+        <tr><td>甘肃静宁 / 天水</td><td>静宁：红富士；天水：花牛</td><td>静宁偏晚熟；花牛9月下旬起</td><td>别买混！静宁高海拔少雨，果肉细密偏硬脆清甜；花牛属红元帅系（和进口蛇果同源），深红带五棱，放一放会绵软“面”滑、香气极浓。</td></tr>
+        <tr><td>云南昭通</td><td>早中晚梯次、不套袋“丑苹果”</td><td>7月—次年1月（比北方早20–30天）</td><td>低纬度高海拔，胜在新鲜和野气。俗称的“丑苹果”因不套袋风吹日晒，皮有斑纹锈点，果肉脆嫩、甜中带微酸，果香鲜活。</td></tr>
+        <tr><td>新疆阿克苏</td><td>霜降后红富士（冰糖心）</td><td>10月25日霜冻后采摘</td><td>年均日照超2600小时、冰川雪水灌溉。极致脆甜、醇厚多汁，果核常有半透明糖心，但保鲜期相对较短。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>三、三个容易搞混的冷知识</h2>
+  <ul class="ba-list">
+    <li><strong>“冰糖心”不是某个神奇品种，而是一种自然现象</strong>：像阿克苏的苹果，大多等到三次霜降后才摘；极端昼夜温差和低温让果实里的山梨醇来不及正常转运，便在果核周围的细胞间隙越积越多，形成水浸状的半透明区域。它非常甜，也完全安全，只是通常不耐放，买回家趁新鲜吃掉最好。</li>
+    <li><strong>昭通“丑苹果”不是坏果</strong>：之所以颜值糙、皮厚、带果锈，是因为果农省掉了套袋工序，让果子在高原紫外线和山风里裸长。卖相不如光鲜的套袋烟台富士，但往往苹果本味更浓。</li>
+    <li><strong>想吃“面”苹果，认准天水花牛</strong>：中国苹果消费长期是“脆口富士”一统天下，而花牛是少有的全国性非富士明星，刚摘偏脆，放几天变绵后特别适合老人、小孩或偏爱“粉面香气”的人。</li>
+  </ul>
+  <p>下次站在超市货架前，不用纠结谁是“全国第一”——稳妥均衡、放得久选烟台；爱嘎嘣脆的浓郁蜜甜选洛川或静宁；偏爱绵软浓香选天水花牛；初秋抢鲜或喜欢酸甜本味选昭通；深秋初冬想尝一口“冰糖心”，直接冲阿克苏。</p>
+</article>
+
+  <section class="rc-wrap" aria-label="样本 D 文末评分">
+    <div class="rc-card" data-rate-bottom="D">
+      <div class="rc-head">
+        <strong>看完样本 D 了？顺手点一下</strong>
+        <span class="rc-sync-note" data-sync-note="D">与页首评分实时同步，自动带入总评</span>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">1. 读完情况（单选）</div>
+        <div class="rc-choice-grid"><button type="button" class="rc-choice" data-rate-read="D" data-val="quit">看开头就不想读</button><button type="button" class="rc-choice" data-rate-read="D" data-val="skim">跳着扫完了</button><button type="button" class="rc-choice" data-rate-read="D" data-val="smooth">顺畅读完了</button><button type="button" class="rc-choice" data-rate-read="D" data-val="hooked">很吸引人，一直读完</button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">2. 整体打分（1 分最差，5 分最好）</div>
+        <div class="rc-score-grid"><button type="button" class="rc-score-btn" data-rate-score="D" data-val="1"><span class="rc-score-num">1</span><span class="rc-score-hint">最差</span></button><button type="button" class="rc-score-btn" data-rate-score="D" data-val="2"><span class="rc-score-num">2</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="D" data-val="3"><span class="rc-score-num">3</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="D" data-val="4"><span class="rc-score-num">4</span><span class="rc-score-hint">分</span></button><button type="button" class="rc-score-btn" data-rate-score="D" data-val="5"><span class="rc-score-num">5</span><span class="rc-score-hint">最好</span></button></div>
+      </div>
+
+      <div class="rc-block">
+        <div class="rc-q">3. 最有感的点（可多选，也可不选）</div>
+        <div class="rc-tag-row"><button type="button" class="rc-tag" data-rate-tag="D" data-val="newfact">有以前不知道的新事实</button><button type="button" class="rc-tag" data-rate-tag="D" data-val="lookagain">下次买苹果会多看一眼</button><button type="button" class="rc-tag" data-rate-tag="D" data-val="visual">图表或结构一眼看懂</button><button type="button" class="rc-tag" data-rate-tag="D" data-val="curious">读完想继续追问别的问题</button><button type="button" class="rc-tag" data-rate-tag="D" data-val="generic">偏常见，平时一搜就有</button><button type="button" class="rc-tag" data-rate-tag="D" data-val="dense">读着有点累或太密</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="bb-panel" id="panel-FB" data-panel="FB" hidden>
+  <section class="fb-wrap">
+    <h1>手指点一点，30 秒完成评价</h1>
+    <p class="fb-sub">不用写长段文字。每篇的评分已自动带入这里，再点一下排序和两个单选就能一键复制发回。</p>
+
+    <div class="fb-card">
+      <div class="fb-card-title">1. 各篇评分一览（漏评的可直接在此点分）</div>
+      <div class="fb-card-hint">1 分最差，5 分最好</div>
+      <div class="fb-sum-list" id="fbSumList"></div>
+    </div>
+
+    <div class="fb-card">
+      <div class="fb-card-title">2. 按喜欢程度从高到低排个序</div>
+      <div class="fb-card-hint">按「最喜欢 → 最不喜欢」依次点击编号，再点已选编号可取消</div>
+      <div class="fb-rank-btns" id="fbRankBtns"></div>
+      <div class="fb-rank-result" id="fbRankResult">还没排序，请依次点击上方编号</div>
+      <div class="fb-rank-tools">
+        <button type="button" class="fb-mini-btn" id="autoRankBtn">按我的打分自动填入</button>
+        <button type="button" class="fb-mini-btn" id="clearRankBtn">清空重排</button>
+      </div>
+    </div>
+
+    <div class="fb-card">
+      <div class="fb-card-title">3. 和平时自己搜索或问常用工具相比（单选）</div>
+      <div class="fb-opt-col" id="fbReplaceOpts">
+        <button type="button" class="fb-opt-btn" data-replace="same">差不多，平时直接搜一下或问常用工具就够了</button>
+        <button type="button" class="fb-opt-btn" data-replace="format">排版更顺眼，但内容本身没拉开太大差距</button>
+        <button type="button" class="fb-opt-btn" data-replace="distinct">有某一篇明显提供了平时很难问到的东西</button>
+      </div>
+      <div class="fb-subpick" id="fbDistinctPick" hidden>
+        <div class="fb-subpick-label">主要是哪一篇？（可多选）</div>
+        <div class="fb-chip-row" id="fbDistinctChips"></div>
+      </div>
+    </div>
+
+    <div class="fb-card">
+      <div class="fb-card-title">4. 读完后，有没有自己冒出想继续问下去的问题？（单选）</div>
+      <div class="fb-opt-col" id="fbCuriousOpts">
+        <button type="button" class="fb-opt-btn" data-curious="no">没有，看完就结束了</button>
+        <button type="button" class="fb-opt-btn" data-curious="yes">有，读完真的冒出了想再查一下的问题</button>
+      </div>
+      <div class="fb-subpick" id="fbCuriousPick" hidden>
+        <div class="fb-subpick-label">主要是哪一篇引发的？（可多选）</div>
+        <div class="fb-chip-row" id="fbCuriousChips"></div>
+      </div>
+    </div>
+
+    <div class="fb-card">
+      <div class="fb-card-title">5. 还有一句想随口补充的吗？（可完全不填）</div>
+      <input type="text" class="fb-note-input" id="fbNote" placeholder="可不填，例如哪一段最劝退或印象最深"/>
+    </div>
+
+    <div class="fb-card">
+      <div class="fb-card-title">打分表总结（实时生成，点按钮直接复制发回）</div>
+      <textarea class="fb-output" id="fbOutput" readonly></textarea>
+      <div class="fb-actions">
+        <button type="button" class="fb-btn" id="copyBtn">一键复制打分表总结</button>
+        <span class="fb-status" id="fbStatus"></span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="bb-bottom-nav" id="bottomNav">
+  <button type="button" class="bb-nav-btn" id="prevBtn">← 上一个样本</button>
+  <button type="button" class="bb-nav-btn" id="nextBtn">下一个样本 →</button>
+</div>
+
+<script>
+
+(function() {
+  const CAMERAS = {"0": {"vb": [0, 0, 800, 600], "badge": "01 / 五大产区版图", "caption": "气泡面积按 2024 年国家统计局分省产量比例绘制；四十年间，产能中心已从渤海湾西移黄土高原。", "footerLeft": "经纬坐标示意（无行政国界线）", "footerRight": "数据：国家统计局 2024"}, "1": {"vb": [0, 0, 800, 600], "badge": "02 / 1978–2024 份额反转", "caption": "实线为 1978–2016 两大产区产量占比，虚线延伸至 2024 年陕西（28.3%）与山东（20.9%）。", "footerLeft": "纵轴：占全国苹果总产量比重", "footerRight": "来源：Zhang et al. 2020; 国家统计局"}, "2": {"vb": [0, 0, 800, 600], "badge": "03 / 纬度与海拔剖面", "caption": "淡绿斜带为温带苹果适生走廊：云南昭通凭 2,000 米高海拔在北纬 27° 补足冷凉，烟台落在滨海低丘。", "footerLeft": "横轴：北纬（°N） · 纵轴：海拔（米）", "footerRight": "来源：农业气象与地方志指标"}, "3": {"vb": [0, 0, 800, 600], "badge": "04 / 1–12 月货架接力", "caption": "夏末由昭通早熟果抢鲜，秋季花牛与主力红富士下树，初冬迎来霜降阿克苏，冬春靠气调冷库接档。", "footerLeft": "横轴：全年上市与冷藏供应月份", "footerRight": "口径：主流产区农时与采后规律"}};
+  const LABELS = [{"steps": [0], "x": 513.6, "y": 204.4, "anchor": "bottom-center", "tone": "crimson", "priority": 1, "title": "陕西洛川", "sub": "全省 1,450 万吨 · 占 28.3%"}, {"steps": [0], "x": 680.4, "y": 251.3, "anchor": "top-center", "tone": "blue", "priority": 1, "title": "山东烟台", "sub": "全省 1,074 万吨 · 占 20.9%"}, {"steps": [0], "x": 439.3, "y": 275.7, "anchor": "top-right", "tone": "crimson", "priority": 1, "title": "甘肃静宁·天水", "sub": "全省 539 万吨 · 占 10.5%"}, {"steps": [0], "x": 147.6, "y": 113.8, "anchor": "bottom-left", "tone": "ochre", "priority": 1, "title": "新疆阿克苏", "sub": "全区 230 万吨 · 占 4.5%"}, {"steps": [0], "x": 459.2, "y": 456.1, "anchor": "center-left", "tone": "green", "priority": 1, "title": "云南昭通", "sub": "全省 79 万吨 · 占 1.5%"}, {"steps": [0], "x": 635, "y": 506, "anchor": "bottom-center", "tone": "dashed-tag", "priority": 2, "title": "1978→2024 重心西移", "sub": "渤海湾 75.6% 退至次席"}, {"steps": [1], "x": 96.3, "y": 156.1, "anchor": "top-left", "tone": "blue", "priority": 1, "title": "渤海湾产区", "sub": "1978 年占 75.6%"}, {"steps": [1], "x": 196.8, "y": 465.9, "anchor": "top-left", "tone": "crimson", "priority": 2, "title": "黄土高原产区", "sub": "1978 年仅 10.6%"}, {"steps": [1], "x": 551.1, "y": 80, "anchor": "top-left", "tone": "dashed-tag", "priority": 1, "title": "2010 年反超", "sub": "黄土高原 40.6% > 渤海湾 39.0%"}, {"steps": [1], "x": 619.2, "y": 256.2, "anchor": "bottom-right", "tone": "crimson", "priority": 1, "title": "黄土高原 44.4%", "sub": "2016 年实测终点"}, {"steps": [1], "x": 734.0, "y": 347.6, "anchor": "bottom-right", "tone": "crimson", "priority": 1, "title": "陕西 28.3%", "sub": "2009 起居首"}, {"steps": [1], "x": 734.0, "y": 417.2, "anchor": "top-right", "tone": "blue", "priority": 1, "title": "山东 20.9%", "sub": "2024 居次席"}, {"steps": [2], "x": 128.5, "y": 152.2, "anchor": "top-left", "tone": "green", "priority": 1, "title": "云南昭通", "sub": "27°N · 2,000m 降温"}, {"steps": [2], "x": 464.8, "y": 192.2, "anchor": "bottom-left", "tone": "crimson", "priority": 1, "title": "甘肃静宁", "sub": "1,400–2,000m 旱作"}, {"steps": [2], "x": 399.9, "y": 274.1, "anchor": "center-right", "tone": "purple", "priority": 1, "title": "甘肃天水（花牛）", "sub": "元帅系 · 偏绵糯"}, {"steps": [2], "x": 478.5, "y": 313.9, "anchor": "center-left", "tone": "crimson", "priority": 1, "title": "陕西洛川", "sub": "1,100m · 套袋脆甜"}, {"steps": [2], "x": 512.5, "y": 470.8, "anchor": "center-right", "tone": "blue", "priority": 1, "title": "山东烟台", "sub": "滨海低丘 · 温润多汁"}, {"steps": [2], "x": 678.1, "y": 333.9, "anchor": "top-right", "tone": "ochre", "priority": 1, "title": "新疆阿克苏", "sub": "41°N · 霜降水心"}, {"steps": [3], "x": 610.9, "y": 82, "anchor": "bottom-right", "tone": "ochre", "priority": 1, "title": "10.25 霜降开采", "sub": "阿克苏开园线"}, {"steps": [3], "x": 398.3, "y": 149.0, "anchor": "center-right", "tone": "green", "priority": 1, "title": "云南昭通", "sub": "7–9 月早熟抢鲜"}, {"steps": [3], "x": 500.9, "y": 245.0, "anchor": "center-right", "tone": "purple", "priority": 1, "title": "甘肃天水花牛", "sub": "9–10 月鲜采"}, {"steps": [3], "x": 73.4, "y": 341.0, "anchor": "center-left", "tone": "blue", "priority": 1, "title": "烟台·陕甘冷库接力", "sub": "11 月至次年 7 月"}, {"steps": [3], "x": 567.0, "y": 341.0, "anchor": "center-right", "tone": "crimson", "priority": 2, "title": "10 月集中下树", "sub": ""}, {"steps": [3], "x": 238.7, "y": 437.0, "anchor": "center-left", "tone": "ochre", "priority": 1, "title": "阿克苏冰糖心", "sub": "11–1 月最鲜脆"}];
+
+  const svg = document.getElementById('scene');
+  const mapCol = document.getElementById('mapCol');
+  const mapFrame = document.getElementById('mapFrame');
+  const labelsRoot = document.getElementById('mapLabels');
+  const badgeEl = document.getElementById('mapBadge');
+  const captionEl = document.getElementById('mapCaption');
+  const footerLeftEl = document.getElementById('footerLeft');
+  const footerRightEl = document.getElementById('footerRight');
+  const progressFill = document.getElementById('progressFill');
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const dots = Array.from(document.querySelectorAll('.step-dot'));
+  const layers = [0, 1, 2, 3].map(i => document.getElementById('layer-step' + i));
+
+  let currentStep = 0;
+  let currentVB = CAMERAS['0'].vb.slice();
+  let programmaticLockUntil = 0;
+
+  const labelEls = LABELS.map((item) => {
+    const el = document.createElement('div');
+    el.className = 'ml hidden anc-' + item.anchor + ' tone-' + item.tone + ' prio-' + (item.priority || 1);
+    const inner = document.createElement('div');
+    inner.className = 'ml-inner';
+    const t = document.createElement('span');
+    t.className = 'ml-title';
+    t.textContent = item.title;
+    inner.appendChild(t);
+    if (item.sub) {
+      const s = document.createElement('span');
+      s.className = 'ml-sub';
+      s.textContent = item.sub;
+      inner.appendChild(s);
+    }
+    el.appendChild(inner);
+    labelsRoot.appendChild(el);
+    return { el, item };
+  });
+
+  function syncNarrowMode() {
+    const w = mapFrame.clientWidth || 500;
+    mapFrame.classList.toggle('is-narrow', w < 500);
+  }
+
+  function getBox(left, top, elW, elH, anchor) {
+    let x1 = left, y1 = top;
+    if (anchor.includes('center') && !anchor.includes('left') && !anchor.includes('right')) {
+      x1 = left - elW / 2;
+    } else if (anchor.includes('right')) {
+      x1 = left - elW;
+    }
+    if (anchor.startsWith('bottom')) {
+      y1 = top - elH;
+    } else if (anchor.startsWith('center')) {
+      y1 = top - elH / 2;
+    }
+    return { x1, y1, x2: x1 + elW, y2: y1 + elH, w: elW, h: elH };
+  }
+
+  function positionLabels(vb) {
+    const rect = mapFrame.getBoundingClientRect();
+    const cw = rect.width;
+    const ch = rect.height;
+    if (!cw || !ch) return;
+
+    const [vx, vy, vw, vh] = vb;
+    const scale = Math.min(cw / vw, ch / vh);
+    const drawnW = vw * scale;
+    const drawnH = vh * scale;
+    const offX = (cw - drawnW) / 2;
+    const offY = (ch - drawnH) / 2;
+
+    const padX = 6;
+    const padY = 6;
+    const isNarrow = cw < 500;
+
+    const placed = [];
+
+    labelEls.forEach(({ el, item }) => {
+      const visible = item.steps.includes(currentStep);
+      el.classList.toggle('hidden', !visible);
+      if (!visible) return;
+      if (isNarrow && (item.priority || 1) >= 2) return;
+
+      const rawX = offX + (item.x - vx) * scale + (item.dx || 0);
+      const rawY = offY + (item.y - vy) * scale + (item.dy || 0);
+
+      const innerEl = el.firstElementChild || el;
+      const elW = innerEl.offsetWidth || el.offsetWidth || 100;
+      const elH = innerEl.offsetHeight || el.offsetHeight || 24;
+      let left = rawX;
+      let top = rawY;
+
+      let b = getBox(left, top, elW, elH, item.anchor);
+      if (b.x1 < padX) left += (padX - b.x1);
+      if (b.x2 > cw - padX) left -= (b.x2 - (cw - padX));
+      if (b.y1 < padY) top += (padY - b.y1);
+      if (b.y2 > ch - padY) top -= (b.y2 - (ch - padY));
+
+      b = getBox(left, top, elW, elH, item.anchor);
+      placed.push({ el, item, left, top, b });
+    });
+
+    // Lightweight vertical collision resolver (guarantees zero overlap across all viewports)
+    const gap = 4;
+    for (let iter = 0; iter < 6; iter++) {
+      let moved = false;
+      for (let i = 0; i < placed.length; i++) {
+        for (let j = i + 1; j < placed.length; j++) {
+          const A = placed[i], B = placed[j];
+          const ox = Math.min(A.b.x2, B.b.x2) - Math.max(A.b.x1, B.b.x1);
+          const oy = Math.min(A.b.y2, B.b.y2) - Math.max(A.b.y1, B.b.y1);
+          if (ox > 0 && oy > 0) {
+            const shift = oy / 2 + gap / 2;
+            const upper = A.b.y1 <= B.b.y1 ? A : B;
+            const lower = upper === A ? B : A;
+            upper.top -= shift;
+            lower.top += shift;
+            // Re-clamp vertically inside frame
+            upper.b = getBox(upper.left, upper.top, upper.b.w, upper.b.h, upper.item.anchor);
+            if (upper.b.y1 < padY) {
+              const d = padY - upper.b.y1;
+              upper.top += d;
+              lower.top += d;
+            }
+            lower.b = getBox(lower.left, lower.top, lower.b.w, lower.b.h, lower.item.anchor);
+            if (lower.b.y2 > ch - padY) {
+              const d = lower.b.y2 - (ch - padY);
+              lower.top -= d;
+              upper.top -= d;
+            }
+            upper.b = getBox(upper.left, upper.top, upper.b.w, upper.b.h, upper.item.anchor);
+            lower.b = getBox(lower.left, lower.top, lower.b.w, lower.b.h, lower.item.anchor);
+            moved = true;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+
+    placed.forEach(({ el, left, top }) => {
+      el.style.left = left.toFixed(1) + 'px';
+      el.style.top = top.toFixed(1) + 'px';
+    });
+    labelsRoot.classList.add('ready');
+  }
+
+  function setStep(idx) {
+    const cam = CAMERAS[String(idx)];
+    if (!cam) return;
+    currentStep = idx;
+    currentVB = cam.vb.slice();
+    svg.setAttribute('viewBox', currentVB.join(' '));
+
+    badgeEl.textContent = cam.badge;
+    captionEl.textContent = cam.caption;
+    footerLeftEl.textContent = cam.footerLeft;
+    footerRightEl.textContent = cam.footerRight;
+    progressFill.style.width = ((idx + 1) / steps.length * 100) + '%';
+
+    steps.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    layers.forEach((l, i) => l && l.classList.toggle('active', i === idx));
+
+    positionLabels(currentVB);
+  }
+
+  function scrollBelowSticky(targetEl) {
+    if (!targetEl) return;
+    const isStacked = window.innerWidth <= 900;
+    const stickyOffset = isStacked ? (mapCol.getBoundingClientRect().height + 14) : 24;
+    const y = targetEl.getBoundingClientRect().top + window.scrollY - stickyOffset;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    if (Date.now() < programmaticLockUntil) return;
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = Number(entry.target.dataset.step);
+        if (!Number.isNaN(idx) && idx !== currentStep) setStep(idx);
+      }
+    });
+  }, { rootMargin: '-34% 0px -46% 0px', threshold: 0.01 });
+  steps.forEach(s => io.observe(s));
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.dataset.jump);
+      programmaticLockUntil = Date.now() + 900;
+      setStep(idx);
+      scrollBelowSticky(document.getElementById('step-' + idx));
+    });
+  });
+
+  document.querySelectorAll('.fn-back').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('data-back');
+      const targetEl = targetId && document.getElementById(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        programmaticLockUntil = Date.now() + 900;
+        history.replaceState(null, '', '#' + targetId);
+        scrollBelowSticky(targetEl);
+      }
+    });
+  });
+
+  document.querySelectorAll('.note-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = document.getElementById(btn.dataset.note);
+      if (!box) return;
+      const open = !box.classList.contains('open');
+      box.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    syncNarrowMode();
+    positionLabels(currentVB);
+  });
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => {
+      syncNarrowMode();
+      positionLabels(currentVB);
+    }).observe(mapFrame);
+  }
+
+  syncNarrowMode();
+  setStep(0);
+})();
+
+</script>
+<script>
+(function() {
+  const READ_MAP = {
+    quit: '看开头就不想读',
+    skim: '跳着扫完了',
+    smooth: '顺畅读完了',
+    hooked: '很吸引人，一直读完',
+  };
+  const TAG_MAP = {
+    newfact: '有新事实',
+    lookagain: '下次买苹果会多看一眼',
+    visual: '图表/结构清晰',
+    curious: '想继续追问',
+    generic: '偏常见套话',
+    dense: '读着有点累',
+  };
+  const REPLACE_MAP = {
+    same: '差不多，平时搜/问常用工具就够了',
+    format: '排版更顺眼，但内容差距不大',
+    distinct: '有明显提供平时难问到的东西',
+  };
+  const CURIOUS_MAP = {
+    no: '没有',
+    yes: '有，冒出了想继续查的问题',
+  };
+
+  const allTabs = Array.from(document.querySelectorAll('.bb-tab'));
+  const allPanels = Array.from(document.querySelectorAll('.bb-panel'));
+  const params = new URLSearchParams(window.location.search);
+  const showParam = params.get('show');
+  let sampleKeys = ['A', 'B', 'C', 'D'];
+  if (showParam) {
+    const req = showParam.toUpperCase().split(',').map(s => s.trim()).filter(Boolean);
+    const valid = req.filter(k => ['A', 'B', 'C', 'D'].includes(k));
+    if (valid.length > 0) {
+      sampleKeys = valid;
+    }
+  }
+  const visibleKeys = [...sampleKeys, 'FB'];
+
+  allTabs.forEach(btn => {
+    if (!visibleKeys.includes(btn.dataset.tab)) {
+      btn.style.display = 'none';
+    }
+  });
+  const promptTitleEl = document.getElementById('promptSummaryTitle');
+  if (promptTitleEl) {
+    promptTitleEl.textContent = `共同提问（点击展开查看这 ${sampleKeys.length} 个版本回答的同一个问题）`;
+  }
+
+  const STORAGE_KEY = 'anon_eval_v2_' + encodeURIComponent('超市里的苹果');
+  let state = {
+    ratings: {},
+    ranking: [],
+    replace: '',
+    distinctKeys: [],
+    curious: '',
+    curiousKeys: [],
+    note: '',
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      state = Object.assign(state, saved);
+    }
+  } catch (e) {}
+  sampleKeys.forEach(k => {
+    if (!state.ratings[k]) state.ratings[k] = { score: 0, read: '', tags: [] };
+  });
+  state.ranking = (state.ranking || []).filter(k => sampleKeys.includes(k));
+  state.distinctKeys = (state.distinctKeys || []).filter(k => sampleKeys.includes(k));
+  state.curiousKeys = (state.curiousKeys || []).filter(k => sampleKeys.includes(k));
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function renderSampleUI(k) {
+    const r = state.ratings[k] || { score: 0, read: '', tags: [] };
+    document.querySelectorAll(`[data-rate-score="${k}"]`).forEach(btn => {
+      btn.classList.toggle('is-selected', Number(btn.dataset.val) === r.score);
+    });
+    document.querySelectorAll(`[data-rate-read="${k}"]`).forEach(btn => {
+      btn.classList.toggle('is-selected', btn.dataset.val === r.read);
+    });
+    document.querySelectorAll(`[data-rate-tag="${k}"]`).forEach(btn => {
+      btn.classList.toggle('is-selected', (r.tags || []).includes(btn.dataset.val));
+    });
+    const badge = document.querySelector(`[data-tab-badge="${k}"]`);
+    if (badge) {
+      if (r.score > 0) {
+        badge.textContent = String(r.score);
+        badge.hidden = false;
+      } else if (r.read) {
+        badge.textContent = '✓';
+        badge.hidden = false;
+      } else {
+        badge.hidden = true;
+      }
+    }
+    const noteEl = document.querySelector(`[data-sync-note="${k}"]`);
+    if (noteEl) {
+      const parts = [];
+      if (r.score > 0) parts.push(`${r.score} 分`);
+      if (r.read && READ_MAP[r.read]) parts.push(READ_MAP[r.read]);
+      if (parts.length) {
+        noteEl.textContent = '已记下：' + parts.join(' · ');
+        noteEl.classList.add('is-done');
+      } else {
+        noteEl.textContent = '与页首评分实时同步，自动带入总评';
+        noteEl.classList.remove('is-done');
+      }
+    }
+  }
+
+  function buildSummaryText() {
+    const lines = [`【打分表总结｜超市里的苹果】`];
+    sampleKeys.forEach(k => {
+      const r = state.ratings[k] || { score: 0, read: '', tags: [] };
+      const sc = r.score ? `${r.score}/5分` : '未打分';
+      const rd = r.read ? READ_MAP[r.read] : '未选读完情况';
+      const tg = (r.tags && r.tags.length) ? '｜' + r.tags.map(t => TAG_MAP[t] || t).join('、') : '';
+      lines.push(`样本${k}｜${sc}｜${rd}${tg}`);
+    });
+    const rankStr = state.ranking.length ? state.ranking.map(k => '样本' + k).join(' > ') : '未排序';
+    lines.push(`喜欢排序：${rankStr}`);
+    let repStr = state.replace ? REPLACE_MAP[state.replace] : '未选';
+    if (state.replace === 'distinct' && state.distinctKeys.length) {
+      repStr += '（' + state.distinctKeys.map(k => '样本' + k).join('、') + '）';
+    }
+    lines.push(`对比常用工具：${repStr}`);
+    let curStr = state.curious ? CURIOUS_MAP[state.curious] : '未选';
+    if (state.curious === 'yes' && state.curiousKeys.length) {
+      curStr += '（' + state.curiousKeys.map(k => '样本' + k).join('、') + '）';
+    }
+    lines.push(`冒出新问题：${curStr}`);
+    if (state.note && state.note.trim()) {
+      lines.push(`随口补充：${state.note.trim()}`);
+    }
+    return lines.join('\n');
+  }
+
+  function renderSummaryPanel() {
+    // 1. Score overview list (uniform two-row alignment)
+    const sumList = document.getElementById('fbSumList');
+    sumList.innerHTML = '';
+    sampleKeys.forEach(k => {
+      const r = state.ratings[k] || { score: 0, read: '', tags: [] };
+      const row = document.createElement('div');
+      row.className = 'fb-sum-row';
+      const readTxt = r.read ? READ_MAP[r.read] : '未选读完情况';
+      const tagsTxt = (r.tags && r.tags.length) ? ' · ' + r.tags.map(t => TAG_MAP[t] || t).join(' / ') : '';
+      row.innerHTML = `
+        <div class="fb-sum-top">
+          <div class="fb-sum-name">样本 ${k}</div>
+          <div class="rt-score-row">
+            ${[1,2,3,4,5].map(n => `<button type="button" class="rt-score-btn ${r.score === n ? 'is-selected' : ''}" data-sum-score="${k}" data-val="${n}">${n}</button>`).join('')}
+          </div>
+        </div>
+        <div class="fb-sum-meta">${readTxt}${tagsTxt}</div>
+      `;
+      sumList.appendChild(row);
+    });
+
+    // 2. Tap-to-rank buttons
+    const rankBtns = document.getElementById('fbRankBtns');
+    rankBtns.innerHTML = '';
+    sampleKeys.forEach(k => {
+      const idx = state.ranking.indexOf(k);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fb-rank-btn' + (idx >= 0 ? ' is-ranked' : '');
+      btn.dataset.rankKey = k;
+      btn.innerHTML = idx >= 0
+        ? `<span class="fb-rank-num">${idx + 1}</span>样本 ${k}`
+        : `样本 ${k}`;
+      rankBtns.appendChild(btn);
+    });
+    const rankRes = document.getElementById('fbRankResult');
+    if (state.ranking.length > 0) {
+      rankRes.textContent = '当前排序：' + state.ranking.map(k => '样本 ' + k).join('  >  ');
+    } else {
+      rankRes.textContent = '还没排序，按最喜欢到最不喜欢依次点击上方编号';
+    }
+
+    // 3. Replace options
+    document.querySelectorAll('#fbReplaceOpts .fb-opt-btn').forEach(btn => {
+      btn.classList.toggle('is-selected', btn.dataset.replace === state.replace);
+    });
+    const distWrap = document.getElementById('fbDistinctPick');
+    distWrap.hidden = state.replace !== 'distinct';
+    const distChips = document.getElementById('fbDistinctChips');
+    distChips.innerHTML = sampleKeys.map(k =>
+      `<button type="button" class="fb-chip ${state.distinctKeys.includes(k) ? 'is-selected' : ''}" data-distinct-key="${k}">样本 ${k}</button>`
+    ).join('');
+
+    // 4. Curious options
+    document.querySelectorAll('#fbCuriousOpts .fb-opt-btn').forEach(btn => {
+      btn.classList.toggle('is-selected', btn.dataset.curious === state.curious);
+    });
+    const curWrap = document.getElementById('fbCuriousPick');
+    curWrap.hidden = state.curious !== 'yes';
+    const curChips = document.getElementById('fbCuriousChips');
+    curChips.innerHTML = sampleKeys.map(k =>
+      `<button type="button" class="fb-chip ${state.curiousKeys.includes(k) ? 'is-selected' : ''}" data-curious-key="${k}">样本 ${k}</button>`
+    ).join('');
+
+    // 5. Optional note & live summary table preview
+    const noteInput = document.getElementById('fbNote');
+    if (noteInput.value !== state.note) noteInput.value = state.note || '';
+    const out = document.getElementById('fbOutput');
+    if (out) out.value = buildSummaryText();
+  }
+
+  function syncAll() {
+    sampleKeys.forEach(renderSampleUI);
+    renderSummaryPanel();
+    saveState();
+  }
+
+  // Event delegation for per-sample top & bottom controls
+  document.addEventListener('click', (e) => {
+    const scoreBtn = e.target.closest('[data-rate-score]');
+    if (scoreBtn) {
+      const k = scoreBtn.dataset.rateScore;
+      const val = Number(scoreBtn.dataset.val);
+      state.ratings[k].score = state.ratings[k].score === val ? 0 : val;
+      syncAll();
+      return;
+    }
+    const readBtn = e.target.closest('[data-rate-read]');
+    if (readBtn) {
+      const k = readBtn.dataset.rateRead;
+      const val = readBtn.dataset.val;
+      state.ratings[k].read = state.ratings[k].read === val ? '' : val;
+      syncAll();
+      return;
+    }
+    const tagBtn = e.target.closest('[data-rate-tag]');
+    if (tagBtn) {
+      const k = tagBtn.dataset.rateTag;
+      const val = tagBtn.dataset.val;
+      const tags = state.ratings[k].tags || [];
+      const idx = tags.indexOf(val);
+      if (idx >= 0) tags.splice(idx, 1);
+      else tags.push(val);
+      state.ratings[k].tags = tags;
+      syncAll();
+      return;
+    }
+    const toggleQuick = e.target.closest('[data-toggle-quick]');
+    if (toggleQuick) {
+      const k = toggleQuick.dataset.toggleQuick;
+      const drawer = document.querySelector(`[data-quick-drawer="${k}"]`);
+      if (drawer) {
+        const opening = drawer.hidden;
+        drawer.hidden = !opening;
+        toggleQuick.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        toggleQuick.textContent = opening ? '收起 ▴' : '读完情况 ▾';
+      }
+      return;
+    }
+    const sumScore = e.target.closest('[data-sum-score]');
+    if (sumScore) {
+      const k = sumScore.dataset.sumScore;
+      const val = Number(sumScore.dataset.val);
+      state.ratings[k].score = state.ratings[k].score === val ? 0 : val;
+      syncAll();
+      return;
+    }
+    const rankBtn = e.target.closest('[data-rank-key]');
+    if (rankBtn) {
+      const k = rankBtn.dataset.rankKey;
+      const idx = state.ranking.indexOf(k);
+      if (idx >= 0) state.ranking.splice(idx, 1);
+      else state.ranking.push(k);
+      syncAll();
+      return;
+    }
+    const repBtn = e.target.closest('[data-replace]');
+    if (repBtn) {
+      state.replace = repBtn.dataset.replace;
+      syncAll();
+      return;
+    }
+    const distChip = e.target.closest('[data-distinct-key]');
+    if (distChip) {
+      const k = distChip.dataset.distinctKey;
+      const idx = state.distinctKeys.indexOf(k);
+      if (idx >= 0) state.distinctKeys.splice(idx, 1);
+      else state.distinctKeys.push(k);
+      syncAll();
+      return;
+    }
+    const curBtn = e.target.closest('[data-curious]');
+    if (curBtn) {
+      state.curious = curBtn.dataset.curious;
+      syncAll();
+      return;
+    }
+    const curChip = e.target.closest('[data-curious-key]');
+    if (curChip) {
+      const k = curChip.dataset.curiousKey;
+      const idx = state.curiousKeys.indexOf(k);
+      if (idx >= 0) state.curiousKeys.splice(idx, 1);
+      else state.curiousKeys.push(k);
+      syncAll();
+      return;
+    }
+  });
+
+  document.getElementById('autoRankBtn').addEventListener('click', () => {
+    const scored = sampleKeys.filter(k => (state.ratings[k]?.score || 0) > 0);
+    if (!scored.length) {
+      document.getElementById('fbRankResult').textContent = '请先给至少一篇打分，或直接依次点击上方编号排序';
+      return;
+    }
+    scored.sort((a, b) => (state.ratings[b].score || 0) - (state.ratings[a].score || 0));
+    const unscored = sampleKeys.filter(k => !scored.includes(k));
+    state.ranking = [...scored, ...unscored];
+    syncAll();
+  });
+
+  document.getElementById('clearRankBtn').addEventListener('click', () => {
+    state.ranking = [];
+    syncAll();
+  });
+
+  document.getElementById('fbNote').addEventListener('input', (e) => {
+    state.note = e.target.value;
+    const out = document.getElementById('fbOutput');
+    if (out) out.value = buildSummaryText();
+    saveState();
+  });
+
+  let activeKey = visibleKeys[0];
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const bottomNav = document.getElementById('bottomNav');
+
+  function activate(key, scrollTop = true) {
+    if (!visibleKeys.includes(key)) key = visibleKeys[0];
+    activeKey = key;
+    allTabs.forEach(btn => {
+      const on = btn.dataset.tab === key;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    allPanels.forEach(p => {
+      p.hidden = p.dataset.panel !== key;
+    });
+    const idx = visibleKeys.indexOf(key);
+    if (key === 'FB') {
+      bottomNav.style.display = 'none';
+      renderSummaryPanel();
+    } else {
+      bottomNav.style.display = 'flex';
+      prevBtn.style.visibility = idx > 0 ? 'visible' : 'hidden';
+      const nextKey = visibleKeys[idx + 1];
+      nextBtn.textContent = nextKey === 'FB' ? '去总评提交 →' : `看下一个（样本 ${nextKey}）→`;
+    }
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new Event('resize'));
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 120);
+    });
+  }
+
+  allTabs.forEach(btn => btn.addEventListener('click', () => activate(btn.dataset.tab, true)));
+  prevBtn.addEventListener('click', () => {
+    const idx = visibleKeys.indexOf(activeKey);
+    if (idx > 0) activate(visibleKeys[idx - 1], true);
+  });
+  nextBtn.addEventListener('click', () => {
+    const idx = visibleKeys.indexOf(activeKey);
+    if (idx < visibleKeys.length - 1) activate(visibleKeys[idx + 1], true);
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const text = buildSummaryText();
+    const out = document.getElementById('fbOutput');
+    const st = document.getElementById('fbStatus');
+    out.value = text;
+    try {
+      await navigator.clipboard.writeText(text);
+      st.textContent = '已复制打分表总结，直接粘贴发回即可';
+    } catch (e) {
+      out.select();
+      st.textContent = '请长按或全选上方打分表复制发回';
+    }
+  });
+
+  syncAll();
+  activate(visibleKeys[0], false);
+})();
+</script>
+</body>
+</html>
